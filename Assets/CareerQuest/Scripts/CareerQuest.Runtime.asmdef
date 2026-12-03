@@ -1,0 +1,18 @@
+{
+  "name": "CareerQuest.Runtime",
+  "rootNamespace": "CareerQuest",
+  "references": [
+    "Unity.TextMeshPro",
+    "Unity.InputSystem",
+    "Unity.2D.PixelPerfect"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

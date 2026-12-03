@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>CareerQuest — Try the role. Discover your path.</title>
+  <link rel="stylesheet" href="TemplateData/style.css" />
+</head>
+<body>
+  <div id="cq-shell">
+    <header id="cq-topbar">
+      <div class="cq-brand">
+        <span class="cq-logo">CQ</span>
+        <div>
+          <h1>CareerQuest</h1>
+          <p class="cq-tagline">Try the role. Discover your path.</p>
+        </div>
+      </div>
+      <div class="cq-actions">
+        <span class="cq-pill">Guest Mode • No Account Needed</span>
+        <button id="cq-fullscreen-btn" type="button" aria-label="Toggle Fullscreen">Fullscreen</button>
+      </div>
+    </header>
+
+    <main id="unity-container">
+      <canvas id="unity-canvas" tabindex="0"></canvas>
+      <div id="unity-loading-bar">
+        <div class="cq-loader-card">
+          <h2>Opening CareerQuest HQ...</h2>
+          <p>Loading retro 2D office assets and career fair booths.</p>
+          <div id="unity-progress-bar-empty">
+            <div id="unity-progress-bar-full"></div>
+          </div>
+          <span id="cq-loading-pct">0%</span>
+        </div>
+      </div>
+      <div id="unity-warning" role="alert" hidden></div>
+    </main>
+
+    <footer id="cq-footer">
+      <span>Move: WASD / Arrow Keys or Touch D-Pad • Interact: E or Tap Booth</span>
+      <span>Fictional career exploration simulation — Group 2 (ITS120P/CM8)</span>
+    </footer>
+  </div>
+
+  <script>
+    const canvas = document.querySelector("#unity-canvas");
+    const loadingBar = document.querySelector("#unity-loading-bar");
+    const progressBarFull = document.querySelector("#unity-progress-bar-full");
+    const loadingPct = document.querySelector("#cq-loading-pct");
+    const warningBanner = document.querySelector("#unity-warning");
+    const fullscreenBtn = document.querySelector("#cq-fullscreen-btn");
+
+    function unityShowBanner(msg, type) {
+      warningBanner.hidden = false;
+      warningBanner.textContent = msg;
+      warningBanner.className = type === "error" ? "cq-error" : "cq-warn";
+    }
+
+    const buildUrl = "Build";
+    const loaderUrl = buildUrl + "/{{{ LOADER_FILENAME }}}";
+    const config = {
+      dataUrl: buildUrl + "/{{{ DATA_FILENAME }}}",
+      frameworkUrl: buildUrl + "/{{{ FRAMEWORK_FILENAME }}}",
+      codeUrl: buildUrl + "/{{{ CODE_FILENAME }}}",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "{{{ COMPANY_NAME }}}",
+      productName: "{{{ PRODUCT_NAME }}}",
+      productVersion: "{{{ PRODUCT_VERSION }}}",
+      showBanner: unityShowBanner,
+    };
+
+    const script = document.createElement("script");
+    script.src = loaderUrl;
+    script.onload = () => {
+      createUnityInstance(canvas, config, (progress) => {
+        const pct = Math.round(progress * 100);
+        progressBarFull.style.width = pct + "%";
+        loadingPct.textContent = pct + "%";
+      }).then((unityInstance) => {
+        loadingBar.style.display = "none";
+        fullscreenBtn.onclick = () => unityInstance.SetFullscreen(1);
+      }).catch((message) => {
+        unityShowBanner("Unable to start CareerQuest WebGL: " + message, "error");
+      });
+    };
+    script.onerror = () => {
+      unityShowBanner("Could not load CareerQuest WebGL build files. Serve over HTTP/HTTPS.", "error");
+    };
+    document.body.appendChild(script);
+  </script>
+</body>
+</html>
