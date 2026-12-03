@@ -1,26 +1,24 @@
 # CareerQuest — Development Progress
 
-**Last Updated:** 2026-12-03 22:43 (+08:00)  
+**Last Updated:** 2026-12-03 23:35 (+08:00)  
 **Active Branch:** `dev/careerquest-v1`
 
 ## Stage Summary
 
 | Stage | Name | Status | Verification Evidence |
 |---|---|---|---|
-| A | Environment & Baseline | Completed (Unity Editor install awaiting UAC + sign-in) | PDFs audited; 5 JSON content files created; Unity 6000.3.30f1 + WebGL installers 100% downloaded & validated (`%APPDATA%\UnityHub\downloads\`) |
-| B | Visual Foundation | Assets Generated & Visually Checked; Scene Builder Ready | 45 crisp pixel-art PNGs + 9 WAV clips generated; inspected side-view HQ, interview room, player sheet, portrait, desk, tileset; `CareerQuestProjectBuilder.cs` ready to assemble scenes inside Unity |
-| C | Core Interaction Systems | Implemented (Pending Unity Execution) | `MainMenuController`, `GuestSessionManager`, `PlayerInputRouter`, `SideViewPlayerController`, `TopDownPlayerController`, `InteractionController`, `CareerBooth`, `WelcomeDeskInteractable`, `SceneTransitionService`, modals & touch D-pad |
-| D | Interview & AI Systems | Backend Implemented & Verified (25/25 pytest); Unity UI Ready | FastAPI backend (`GeminiProvider`, `DemoProvider`, `InterviewFallbackService`, security/rate-limit/idempotency) passed `25/25 pytest`; Unity `InterviewStateMachine`, `BackendApiClient`, `InterviewRoomController` implemented |
-| E | Assessment & Career Matching | Backend Verified; C# Mirror Ready | Deterministic rubric, `responseId` evidence linking, Scenario 1 recommendation, insufficient-evidence guard, `ResultsViewController` implemented |
-| F | Missions & Roadmaps | Implemented (Pending Unity Execution) | Playable IT Project Coordinator pilot task board + 4 honest previews (`MissionService`, `TrialMissionController`); reusable personalized roadmap (`RoadmapBuilder`, `RoadmapViewController`) |
-| G | Progression & Polish | Implemented (Pending Unity Execution) | Deduplicated XP & 3 badges (`ProgressionService`), `PersistentHudController` with badge toast & Quick Booths drawer, `CareerJournalModalUI`, `SettingsModalUI`, `LocalSaveService`, `AudioManager` |
-| H | QA, Audits & WebGL Release | Pending Unity Editor Launch | Blocked ONLY on elevated NSIS install of cached Unity 6.3 LTS + user Unity sign-in/Personal license activation (`scripts/finish_unity_setup.ps1`) |
+| A | Environment & Baseline | **Completed & Verified** | Unity `6000.3.30f1` LTS + WebGL installed & licensed; all 4 reference PDFs audited; 5 versioned JSON content files validated |
+| B | Visual Foundation | **Completed & Verified** | 45 original pixel-art PNGs + 9 WAV clips; all 7 scenes + 3 prefabs + 13 persistent Tilemap tiles built (`BuildAll` exit 0); 17 Unity screenshots verified against Group 2 mockups |
+| C | Core Interaction Systems | **Completed & Verified** | Main Menu, Guest Session, Side-View Entrance, Top-Down 5-Booth Lobby + Welcome Desk, Role Info Modal, Touch D-Pad, Quick Booths, Modal Input Locking (`PlayMode` PASS) |
+| D | Interview & AI Systems | **Completed & Verified** | FastAPI backend (`25/25 pytest` + live HTTP/CORS verified), `GeminiProvider`, `DemoProvider`, `InterviewFallbackService`, Unity `InterviewRoom` & `InterviewStateMachine` |
+| E | Assessment & Career Matching | **Completed & Verified** | Deterministic rubric, `responseId` evidence linking, Scenario 1 match, insufficient-evidence guard (`EditMode` + `pytest` PASS + screenshots `08`, `15`) |
+| F | Missions & Roadmaps | **Completed & Verified** | Playable IT Project Coordinator pilot task board + 4 honest previews + reusable personalized roadmap (`EditMode` + `PlayMode` PASS + screenshots `09`, `10`, `11`) |
+| G | Progression & Polish | **Completed & Verified** | Deduplicated Exploration XP, 3 Badges + Toast, Career Journal, Settings & Privacy, opt-in versioned Local Save, cozy retro audio (`EditMode` PASS + screenshots `13`, `14`) |
+| H | QA, Audits & WebGL Release | **Completed (with honestly disclosed host limits)** | 3 formal QA audit passes, 11 defects logged & fixed (`0` critical/high open), `39/39` automated tests passing, WebGL release built (`Builds/WebGL`, exit 0, `200 OK` + `application/wasm`), `QA_REPORT.md` complete |
 
-## Executed Tests So Far
-- **Backend pytest (`backend/.venv/Scripts/pytest -v`):** **25 passed, 0 failed, 0 skipped** (5.97s).
-- **Unity EditMode & PlayMode Tests:** Written (`CareerQuestEditModeTests.cs`, `CareerQuestPlayModeTests.cs`), awaiting Unity 6.3 LTS activation to execute.
-- **WebGL Build & Browser Smoke Tests:** Custom WebGL template + `serve_webgl.py` ready; awaiting Unity 6.3 LTS activation to compile and test in Chrome.
-
-## Immediate Blocker & Next Step
-- **Blocker:** Windows UAC elevation is blocked in the non-elevated agent shell when launching the already-downloaded `UnitySetup64-6000.3.30f1.exe`, and Unity account sign-in requires user browser interaction.
-- **Next Step:** User runs `scripts/finish_unity_setup.ps1` as Administrator (installs the cached 5.1 GB installers with zero re-download and signs in + activates free Personal license). Immediately afterward, agent runs `scripts/run_unity_build_and_tests.ps1`, captures all 24 gameplay screenshots, executes all 3 formal QA audit passes, resolves any defects, and runs live Chrome WebGL browser verification.
+## Final Test Results
+- **Backend pytest:** `25 passed, 0 failed, 0 skipped` (3.10s)
+- **Unity Edit Mode:** `10 passed, 0 failed, 0 skipped` (0.23s)
+- **Unity Play Mode:** `4 passed, 0 failed, 0 skipped` (5.75s)
+- **WebGL Build (`Builds/WebGL`):** Succeeded (`exit 0`, 43.3 MB uncompressed, served cleanly on `http://127.0.0.1:8080/`).
+- **Remaining Manual Checks for Demo:** Open `http://127.0.0.1:8080/` in Chrome/Edge on laptop & a real phone to verify live browser FPS/touch input; optionally add `GEMINI_API_KEY` to `backend/.env` for a live Gemini smoke test.
