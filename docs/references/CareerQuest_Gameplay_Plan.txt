@@ -1,0 +1,331 @@
+
+===== PAGE 1 =====
+CAREERQUEST  /  GROUP 2
+CONCEPT GAMEPLAY DOCUMENT
+CareerQuest
+Try the role. Discover your path.
+A simple 2D career exploration game built around real-life
+work situations, AI interviews, and practical career guidance.
+01  SIDE-VIEW INTRO
+02  TOP-DOWN CAREER LOBBY
+Original concept mockups - illustrative only, not final game assets.
+WHAT THIS DOCUMENT COVERS
+The opening scene and five career booths
+Five connected features and one full player journey
+Mini-missions, progression, and a manageable first build
+Prepared by Group 2: Taruc, Intal, Valena, Tomaro, Sanglay
+ITS120P/CM8  •  November 2026
+Concept proposal - all NPC employers and job offers are fictional simulations.
+
+===== PAGE 2 =====
+CQ
+CAREERQUEST
+2D GAME CONCEPT  /  GROUP 2
+Concept planning • proposed gameplay, not a finished game
+02
+01 / GAME OVERVIEW
+From entering the office to choosing a career
+CareerQuest starts like a small 2D adventure. The player begins outside a company office in a side-view
+scene. Pressing the entrance interaction changes the perspective to a top-down career lobby with five IT
+booths. The lobby becomes the main place the player returns to between interviews and missions.
+SCENE A / SIDE-VIEW INTRO
+Opening scene mockup. The player walks toward the building, then selects Enter Office. The scene changes; this is not a large platforming
+level.
+SCENE B / TOP-DOWN CAREER LOBBY
+Lobby mockup. Five booths are visible, each with a career label and a fictional employer NPC. The player moves toward a booth to start an
+interview.
+Interaction: On a laptop, use arrow keys or WASD to move and E to interact. On a phone, use a simple on-screen direction
+pad and a clearly labeled Talk / Enter button. The actual first version can even allow players to tap a booth directly.
+
+===== PAGE 3 =====
+CQ
+CAREERQUEST
+2D GAME CONCEPT  /  GROUP 2
+Concept planning • proposed gameplay, not a finished game
+03
+02 / CAREER CHOICES
+Five IT careers inside one lobby
+The five career booths make IT feel broader than programming. Each booth has an employer NPC, a short
+introduction to the work, a role-specific interview, and a trial mission. The game never forces a student to stay
+with the first role they pick.
+BOOTH
+WHAT THE PLAYER EXPLORES
+SAMPLE TRIAL MISSION
+Software Developer
+Writing code, finding problems in software,
+and working with a team.
+Choose how to respond when a newly
+released feature stops working.
+Cybersecurity Analyst
+Spotting suspicious activity, communicating
+risks, and deciding what needs attention.
+Review a fictional suspicious-login alert and
+choose a safe first response.
+Data Analyst
+Reading information, finding patterns, and
+explaining what the numbers show.
+Look at a sample student survey chart and
+explain the most useful finding.
+Cloud Support
+Associate
+Supporting online systems, investigating
+service issues, and helping users.
+Decide how to handle a fictional
+service-outage report.
+IT Project Coordinator
+Organizing people, tracking tasks, managing
+priorities, and giving updates.
+Rearrange a team plan when two important
+tasks are delayed.
+Why five booths, not six yet?
+Earlier drafts included networking as a separate role. For this version, we recommend starting with five booths to keep
+the lobby, interview content, and missions manageable. Network Support can become a sixth booth in a later update.
+How a booth works
+• The player approaches a booth and sees the role name, a short job description, and the employer NPC.
+• Selecting Apply for Practice Interview opens the interview scene. The employer explains that this is only a
+simulation.
+• The interview takes roughly six to eight main questions, with a limited number of follow-ups.
+• After the result, the player can try a short role mission, return to the lobby, or explore another booth.
+The five careers represent different kinds of IT work. They are starting points for exploration, not a complete list of opportunities
+available to Filipino students.
+
+===== PAGE 4 =====
+CQ
+CAREERQUEST
+2D GAME CONCEPT  /  GROUP 2
+Concept planning • proposed gameplay, not a finished game
+04
+03 / CORE FEATURES
+The five features work as one experience
+Every feature should lead naturally into the next. The interview is not the whole game: it produces feedback,
+the feedback supports career suggestions, and the suggestions unlock practical missions and a roadmap.
+01 AI-Powered Interviews
+A fictional employer NPC welcomes the player and asks work-related questions. The player types an answer
+rather than selecting only a prewritten option. The AI may ask one relevant follow-up based on what the
+student said.
+What the first version needs: A clear start and end, a role-specific question set, six to eight main questions, a limited
+follow-up count, and a simple “skip this question” option.
+02 Skill Assessment
+After the interview, CareerQuest gives a practice-based skills snapshot. It highlights what the student
+demonstrated through their answers, such as communication, teamwork, leadership, problem-solving, and
+basic technical reasoning.
+What the first version needs: Each highlighted skill includes a short explanation tied to an actual response. Avoid
+personality labels, false precision, or claims that the score determines employability.
+03 Career Matching
+The game suggests up to three roles that may be worth exploring. Sometimes a student who selected
+software development may also be encouraged to look at project coordination or data analysis.
+What the first version needs: Each match says “why this role was suggested” and offers two choices: Try this career or
+Keep exploring my original role.
+An important rule for feedback
+CareerQuest gives guided practice, not an official hiring evaluation. Results should use wording such as “Your answer
+showed an approach to coordination” instead of “You are 92% suited to project management.”
+
+===== PAGE 5 =====
+CQ
+CAREERQUEST
+2D GAME CONCEPT  /  GROUP 2
+Concept planning • proposed gameplay, not a finished game
+05
+04 / CORE FEATURES CONTINUED
+A chance to try the work, then plan ahead
+The last two features make CareerQuest more than an AI interview demo. They let players test what a role
+involves and leave with a practical idea of what they could learn next.
+04 Career Trial Missions
+After an interview or career recommendation, a booth can unlock a short work situation. The player reads a
+scenario, chooses between two or three reasonable actions, and sees what their choice might lead to. These
+missions are short, fictional, and tied to the actual work of the role.
+Example - Project Coordinator: Two team members are behind schedule. The player chooses whether to check task
+priorities, speak with the team, or immediately move the deadline. The game explains the trade-offs rather than treating one
+choice as a perfect personality test.
+05 Personalized Career Roadmap
+The roadmap turns a recommendation into possible next steps. It shows which skills the student could
+improve, what to practice, which beginner projects to try, and which entry-level jobs may lead toward a
+long-term goal. The roadmap must be understandable even without technical experience.
+GOAL
+EXAMPLE: IT PROJECT MANAGER
+Skills to improve
+Team communication, task planning, scheduling, stakeholder updates.
+Practice activity
+Plan a small class project using a task board and weekly updates.
+Starting roles to explore
+Project Assistant, Project Coordinator, or relevant junior IT team roles.
+Longer-term direction
+Build project experience, learn coordination methods, and work toward IT Project Manager.
+Example of an unexpected discovery
+A student enters the Software Developer booth, but their interview responses repeatedly show planning and teamwork.
+The game suggests IT Project Coordinator as another option. The student tries a short coordination mission, then opens
+a roadmap to understand what skills and entry-level positions could help them pursue that path.
+
+===== PAGE 6 =====
+CQ
+CAREERQUEST
+2D GAME CONCEPT  /  GROUP 2
+Concept planning • proposed gameplay, not a finished game
+06
+05 / PLAYER JOURNEY
+One complete CareerQuest playthrough
+This is the experience we want a new player to finish in a single sitting. It is intentionally short so the
+meaningful part is the interview and career exploration, not walking around a large map.
+01
+Arrive
+Open the game, see the side-view office, and select Enter Office.
+02
+Explore
+Enter the top-down lobby and choose one of the five career booths.
+03
+Interview
+Speak with the employer NPC, answer six to eight questions, and respond to brief
+follow-ups.
+04
+Reflect
+Receive a skills snapshot with explanations drawn from the answers.
+05
+Discover
+Review up to three career suggestions, including an unexpected option when
+supported.
+06
+Try a mission
+Complete a short work-related situation for one chosen role.
+07
+Plan the next step
+Open the career roadmap; save or screenshot the suggested learning path.
+Example interview exchange
+NPC employer → Student → Follow-up
+Employer: “Your team has fallen behind on a group project. How would you handle it?”
+Student: “I would ask what is causing the delay and reorganize the tasks with everyone.”
+Employer: “How would you check that the new plan is working?”
+After the conversation, the game could say: “Your answers showed a practical way of coordinating with others. You could
+explore project coordination alongside software development.” This is a suggestion to explore, not a hiring decision.
+
+===== PAGE 7 =====
+CQ
+CAREERQUEST
+2D GAME CONCEPT  /  GROUP 2
+Concept planning • proposed gameplay, not a finished game
+07
+06 / GAME MECHANICS
+Make it enjoyable without making it complicated
+The art should feel like a retro 2D game, but the systems behind it should remain small. A few meaningful
+actions will make it feel more like a game than adding dozens of levels.
+MECHANIC
+HOW IT WORKS
+WHY IT MATTERS
+Walk and interact
+Move around one compact lobby; press E,
+tap a booth, or select a clear action button.
+Makes career exploration feel active instead of
+menu-driven.
+NPC conversations
+Each booth has a fictional employer with a
+distinct role and short opening dialogue.
+Gives context before the practice interview.
+Exploration XP
+Earn XP for finishing interviews, trying
+new booths, and completing missions.
+Rewards curiosity, not supposedly “perfect”
+answers.
+Career badges
+Earn badges like “First Interview,”
+“Problem Solver,” and “Career Explorer.”
+Marks milestones without turning skills into
+permanent labels.
+Unlockable missions
+Completing an interview unlocks a related
+trial mission.
+Connects discovery to hands-on practice.
+Career journal
+Review attempted interviews, past
+suggestions, missions, and roadmap steps.
+Lets players compare their own attempts over
+time.
+Screens your group would actually need
+• Opening screen: side-view office, start button, basic instructions.
+• Career lobby: top-down map with five booths and navigation.
+• Role information: what the job involves and a button to try an interview.
+• Interview room: NPC portrait, question text, answer field, and progress indicator.
+• Results: skills feedback and career matches with explanations.
+• Trial mission: one short scenario with choices and feedback.
+• Career roadmap: skills, practice projects, possible starting jobs, and future steps.
+
+===== PAGE 8 =====
+CQ
+CAREERQUEST
+2D GAME CONCEPT  /  GROUP 2
+Concept planning • proposed gameplay, not a finished game
+08
+07 / BUILD PRIORITIES
+A realistic first version for a student team
+CareerQuest can look like a real 2D game without needing combat, enemy movement, physics, a large map, or
+dozens of quests. Build one complete path from the office entrance to the roadmap, then reuse that system
+for the other careers.
+BUILD NOW: FIRST PLAYABLE VERSION
+ADD LATER IF THE PROTOTYPE WORKS
+One side-view intro scene and one top-down lobby.
+Several office floors, outdoor locations, complex character
+customization.
+Five career booths with short role descriptions.
+More specialized IT careers such as networking, UX, or
+database administration.
+Text-based NPC interview with 6-8 questions.
+Voice interviews, animated reactions, full 3D characters.
+Simple explainable skills rubric and up to 3 suggestions.
+Larger career data set and richer validation studies.
+One fully playable mission; simple outlines for the other
+four.
+Multiple missions and branching storylines for every
+career.
+One roadmap template personalized from career and skill
+tags.
+Verified course catalogues, local internships, and detailed
+salary data.
+Basic rules that keep the experience fair and usable
+• Let players answer in their own words; do not force them to claim experience they do not have.
+• Always explain the evidence behind a suggested skill or career. Let the student disagree or explore another
+option.
+• Avoid collecting real names or sensitive personal details just to play. Guest mode should work.
+• If the AI is unavailable, use predefined interview questions and show that the result is a sample demonstration.
+• Make the game playable on a laptop and a mobile browser. All important actions need tap and keyboard
+equivalents.
+• Never describe a simulated employer response as a real job offer or official hiring decision.
+How we will know the first version is successful
+In a small class playtest, we should be able to watch a student enter the office, find a booth, finish an interview,
+understand at least one suggested career, try the sample mission, and open a roadmap without asking someone to
+explain every screen. Short feedback questions can tell us what was confusing or most helpful.
+
+===== PAGE 9 =====
+CQ
+CAREERQUEST
+2D GAME CONCEPT  /  GROUP 2
+Concept planning • proposed gameplay, not a finished game
+09
+08 / PROJECT HANDOFF
+What our group is actually proposing
+CareerQuest is a 2D career-discovery game where students move through a small virtual office, meet fictional
+employers, try interviews, test roles through short missions, and leave with a more practical idea of where to
+go next.
+The player experience in one line
+ENTER → EXPLORE → INTERVIEW → DISCOVER → TRY → PLAN
+The opening side-view scene gives the game personality; the top-down lobby makes the careers easy to explore. The
+interview, mission, and roadmap are the parts that give the game educational value.
+Five core features - final checklist
+• AI-Powered Interviews
+• Skill Assessment
+• Career Matching
+• Career Trial Missions
+• Personalized Career Roadmap
+Design references and image notes
+The two pixel-art images on pages 1-2 are original concept mockups made for this document. They show the side-view
+office entrance and the top-down career lobby as requested. They are not screenshots of a finished CareerQuest game and
+they are not the exact third-party image thumbnails shown earlier.
+For further visual reference, see these existing pixel-art office examples (research/reference only, not artwork included in
+the game):
+• The Darkside Detective - side-view reception example
+• AKEYI TARGOBANK TalentQuest - top-down office example
+• 2dPig Pixel Office Asset Pack - CC0 reusable top-down assets
+• Arlan_TR Free Office Pixel Art - side-view asset reference
+Recommended next discussion
+Once the story, screens, and career content are approved, the next step is to decide how to build the movement,
+dialogue, AI interview logic, scoring rubric, and roadmap data. Those technical decisions should support this gameplay
+plan, not make the first version unnecessarily complicated.
+CareerQuest should not tell students what they have to become. It should make it easier for them to discover
+the careers they might want to explore - and give them a sensible first step toward reaching one.

@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "1.0.0",
+  "disclaimer": "This roadmap is a starting guide for learning and career exploration. It does not guarantee employment, salaries, promotions, or fixed timelines.",
+  "roadmaps": [
+    {
+      "careerId": "software_developer",
+      "careerName": "Software Developer",
+      "overview": "Software developers design, build, test, and maintain applications that help people solve everyday problems. Early growth comes from writing small, working programs regularly and learning to debug patiently.",
+      "keySkills": [
+        "problem_solving",
+        "technical_reasoning",
+        "teamwork",
+        "communication",
+        "planning"
+      ],
+      "skillsToDevelop": [
+        "Breaking features into small, testable steps",
+        "Reading error messages and debugging systematically",
+        "Version control basics (branches, commits, and code reviews)",
+        "Writing clean, readable code that teammates can understand"
+      ],
+      "practiceActivities": [
+        "Build one small utility program per week (such as a grade calculator or class schedule reminder) and add simple test cases.",
+        "Practice reading someone else's code in a class group project and leaving constructive review notes.",
+        "Keep a short debugging journal noting a bug you hit, what caused it, and how you fixed it."
+      ],
+      "suggestedProjects": [
+        "A personal or campus task tracker with search and category filters.",
+        "A small student budget or baon tracker web or desktop app.",
+        "A collaborative group project using shared version control and a clear issue list."
+      ],
+      "entryLevelRoles": [
+        "Junior Software Developer",
+        "Software Engineering Intern",
+        "Web or Application Developer (Entry-Level)",
+        "Junior QA / Test Automation Associate"
+      ],
+      "longTermDirection": "Build confidence shipping real features with a team, deepen system design and testing habits, and gradually grow toward Mid-Level Developer, Senior Software Engineer, or Tech Lead.",
+      "nextSteps": [
+        "Pick one language already taught in your classes and build a complete mini-project from start to finish.",
+        "Practice explaining one of your projects in three clear sentences: problem, approach, and what you learned.",
+        "Try another booth in CareerQuest to see how developers collaborate with analysts, security, cloud, and project coordinators."
+      ]
+    },
+    {
+      "careerId": "cybersecurity_analyst",
+      "careerName": "Cybersecurity Analyst",
+      "overview": "Cybersecurity analysts protect accounts, systems, and data by monitoring alerts, spotting risks early, and helping people follow safe digital practices. Curiosity, careful documentation, and ethics are essential foundations.",
+      "keySkills": [
+        "risk_awareness",
+        "technical_reasoning",
+        "problem_solving",
+        "communication",
+        "planning"
+      ],
+      "skillsToDevelop": [
+        "Understanding common account and phishing risks",
+        "Basic networking and operating-system fundamentals",
+        "Reading logs and distinguishing normal vs. unusual activity",
+        "Writing concise, factual incident summaries for non-technical readers"
+      ],
+      "practiceActivities": [
+        "Audit your own personal accounts for unique passwords, password managers, and two-factor authentication.",
+        "Practice reviewing sample suspicious messages (in safe classroom exercises) and listing the exact warning signs.",
+        "Write a one-page digital safety guide for classmates or a student organization."
+      ],
+      "suggestedProjects": [
+        "A student-friendly phishing awareness checklist or interactive quiz for a school org.",
+        "A basic home-lab log analysis notebook documenting normal vs. simulated failed-login patterns on your own test machine.",
+        "A simple password-hygiene and account-recovery guide for small campus teams."
+      ],
+      "entryLevelRoles": [
+        "Junior Security Operations Center (SOC) Analyst",
+        "Information Security Intern",
+        "IT Security Support Associate",
+        "Junior Risk & Compliance Assistant"
+      ],
+      "longTermDirection": "Strengthen core networking and incident-response fundamentals, gain hands-on monitoring experience, and explore specializations such as Incident Responder, Security Engineer, or Governance & Risk Analyst.",
+      "nextSteps": [
+        "Strengthen your fundamentals in how computers, browsers, and networks communicate.",
+        "Practice documenting steps clearly whenever you troubleshoot a technical issue.",
+        "Explore the Cloud Support Associate booth to see how infrastructure reliability and security connect."
+      ]
+    },
+    {
+      "careerId": "data_analyst",
+      "careerName": "Data Analyst",
+      "overview": "Data analysts turn raw records and surveys into clear insights that guide better decisions. Strong analysts combine careful data-cleaning habits with clear, honest storytelling.",
+      "keySkills": [
+        "data_interpretation",
+        "communication",
+        "problem_solving",
+        "technical_reasoning",
+        "planning"
+      ],
+      "skillsToDevelop": [
+        "Cleaning messy tables (duplicates, missing values, inconsistent labels)",
+        "Spreadsheet formulas, pivot tables, and basic SQL queries",
+        "Choosing simple, accurate charts that avoid misleading visuals",
+        "Summarizing key takeaways for people who are not data specialists"
+      ],
+      "practiceActivities": [
+        "Take a small public or class-project dataset, list three data-quality issues, and document how you cleaned them.",
+        "Create one summary chart and write a three-sentence explanation a busy student leader can understand in 30 seconds.",
+        "Practice questioning averages by checking ranges, counts, and outliers."
+      ],
+      "suggestedProjects": [
+        "A campus event feedback analysis turning student survey responses into clear recommendations.",
+        "A personal study-habit or expense tracker analyzed over one month with clean visual summaries.",
+        "A small fictional store inventory and sales trend dashboard built in a spreadsheet."
+      ],
+      "entryLevelRoles": [
+        "Junior Data Analyst",
+        "Business Intelligence (BI) Intern",
+        "Reporting & Operations Analyst (Entry-Level)",
+        "Data Operations Associate"
+      ],
+      "longTermDirection": "Build a portfolio of clean, honest analyses, strengthen SQL and visualization skills, and grow toward Senior Data Analyst, Analytics Engineer, or Product/Business Analyst.",
+      "nextSteps": [
+        "Practice organizing one real spreadsheet cleanly with consistent column names and a short summary tab.",
+        "When you read a chart in the news, ask: What is missing, and what question does this actually answer?",
+        "Explore Software Developer or IT Project Coordinator to see how data guides engineering and project priorities."
+      ]
+    },
+    {
+      "careerId": "cloud_support_associate",
+      "careerName": "Cloud Support Associate",
+      "overview": "Cloud support associates keep online services dependable and guide users calmly through technical disruptions. The role blends patient communication with structured troubleshooting across apps, accounts, and hosted systems.",
+      "keySkills": [
+        "user_focus",
+        "technical_reasoning",
+        "problem_solving",
+        "communication",
+        "teamwork"
+      ],
+      "skillsToDevelop": [
+        "Structured troubleshooting (isolating device, network, browser, and server causes)",
+        "Basic concepts of web hosting, APIs, DNS, and service monitoring",
+        "Writing calm, clear status updates and step-by-step help guides",
+        "Prioritizing urgent outages while tracking smaller requests cleanly"
+      ],
+      "practiceActivities": [
+        "Practice writing a short, friendly troubleshooting guide for a common school tech issue (such as Wi-Fi or portal login problems).",
+        "Simulate an outage update: write a 3-sentence status message that states what happened, what is being done, and when the next update arrives.",
+        "Whenever an app fails, practice noting exact error messages, browser versions, and steps to reproduce."
+      ],
+      "suggestedProjects": [
+        "A mini help-desk FAQ and troubleshooting playbook for a student organization.",
+        "A static website or small class app deployed to a free hosting sandbox with a documented deployment checklist.",
+        "A simulated incident log showing how five sample user tickets are prioritized and resolved."
+      ],
+      "entryLevelRoles": [
+        "Cloud Support Associate",
+        "Junior Technical Support / Service Desk Analyst",
+        "IT Operations Intern",
+        "Junior Application Support Specialist"
+      ],
+      "longTermDirection": "Master user communication and core systems troubleshooting, learn automation and cloud infrastructure fundamentals, and progress toward Cloud Engineer, Site Reliability Engineer (SRE), or Systems Administrator.",
+      "nextSteps": [
+        "Learn how a web request travels from a browser to a server and back.",
+        "Practice turning technical fixes into plain-language steps anyone can follow.",
+        "Check out the Cybersecurity Analyst booth to see how support and security teams collaborate during incidents."
+      ]
+    },
+    {
+      "careerId": "it_project_coordinator",
+      "careerName": "IT Project Coordinator",
+      "overview": "IT project coordinators help technical teams stay organized, spot delays early, and deliver work smoothly. They bridge communication between developers, analysts, advisers, and stakeholders.",
+      "keySkills": [
+        "planning",
+        "teamwork",
+        "communication",
+        "leadership",
+        "problem_solving"
+      ],
+      "skillsToDevelop": [
+        "Team communication and active listening",
+        "Task breakdown, scheduling, and tracking dependencies",
+        "Running short, focused check-ins with clear action items",
+        "Writing concise progress and risk updates for stakeholders"
+      ],
+      "practiceActivities": [
+        "Organize a small class project using a simple task board (To Do, Doing, Blocked, Done) and weekly progress updates.",
+        "Practice writing a 5-bullet weekly status summary: completed work, next priorities, and current blockers.",
+        "Volunteer to take meeting notes and follow up on action owners during a school org or group activity."
+      ],
+      "suggestedProjects": [
+        "A complete project plan and sprint board for a capstone or course software project, including risk notes and milestones.",
+        "An event or hackathon coordination plan with timelines, assigned owners, and contingency steps.",
+        "A retrospective summary from a real group project highlighting what went well and what to improve next time."
+      ],
+      "entryLevelRoles": [
+        "Project Assistant",
+        "Junior IT Project Coordinator",
+        "Project Management Office (PMO) Intern",
+        "Junior Product or Delivery Coordinator"
+      ],
+      "longTermDirection": "Build hands-on experience coordinating student and junior IT teams, learn structured delivery methods, and gradually explore IT Project Manager, Scrum Master, or Product Manager responsibilities.",
+      "nextSteps": [
+        "Try the playable IT Project Coordinator trial mission if you have not completed it yet.",
+        "In your next group project, set up a simple shared task list on day one with clear owners and dates.",
+        "Explore another booth such as Software Developer or Data Analyst to understand the day-to-day work of the teammates you will coordinate with."
+      ]
+    }
+  ]
+}

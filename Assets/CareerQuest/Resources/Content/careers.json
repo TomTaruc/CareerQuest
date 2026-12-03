@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "1.0.0",
+  "notice": "All employers, companies, and NPCs are fictional. Career descriptions are introductory and simplified for students.",
+  "careers": [
+    {
+      "id": "software_developer",
+      "name": "Software Developer",
+      "signLabel": "SOFTWARE",
+      "order": 1,
+      "accentHex": "#577F9C",
+      "summary": "Software developers plan, write, and test the code that makes apps and websites work. They spend a lot of time finding and fixing problems, and they usually build features together with a team.",
+      "responsibilities": [
+        "Turn a feature idea into working code, one small step at a time.",
+        "Test their work and track down bugs when something breaks.",
+        "Read and improve code written by teammates.",
+        "Explain progress and blockers during short team check-ins."
+      ],
+      "skillExamples": [
+        "Breaking a big problem into smaller parts",
+        "Patience when debugging",
+        "Asking clear questions",
+        "Learning new tools and languages"
+      ],
+      "practiceExplanation": "Marco will ask you seven short questions about solving problems, working on a team, and learning new things. Answer in your own words. School projects, hobbies, or what you would do in that situation all count. You can skip any question.",
+      "skillWeights": [
+        { "skill": "problem_solving", "weight": 3 },
+        { "skill": "technical_reasoning", "weight": 3 },
+        { "skill": "teamwork", "weight": 2 },
+        { "skill": "communication", "weight": 1 },
+        { "skill": "planning", "weight": 1 }
+      ],
+      "missionId": "mission_sd_feature_bug",
+      "npc": {
+        "id": "npc_marco",
+        "name": "Marco Reyes",
+        "title": "Lead Developer",
+        "company": "Kalye Code Labs",
+        "greeting": "Hey, welcome to Kalye Code Labs! We build apps for small neighborhood businesses. Curious what a developer actually does all day?",
+        "outfit": "blue_hoodie"
+      }
+    },
+    {
+      "id": "cybersecurity_analyst",
+      "name": "Cybersecurity Analyst",
+      "signLabel": "CYBERSECURITY",
+      "order": 2,
+      "accentHex": "#648F80",
+      "summary": "Cybersecurity analysts help keep an organization's accounts, devices, and data safe. They watch for suspicious activity, decide which warnings need attention first, and explain risks to people in a calm, clear way.",
+      "responsibilities": [
+        "Review security alerts and decide which ones are serious.",
+        "Follow safe steps when something looks suspicious.",
+        "Remind teammates about good habits like strong passwords.",
+        "Write short reports about what happened and what was done."
+      ],
+      "skillExamples": [
+        "Noticing small details that look unusual",
+        "Staying calm and careful under pressure",
+        "Explaining risks without causing panic",
+        "Following procedures step by step"
+      ],
+      "practiceExplanation": "Ana will ask you seven short questions about noticing problems, making careful decisions, and explaining risks to others. You do not need any hacking or security experience. Describe what you would do. You can skip any question.",
+      "skillWeights": [
+        { "skill": "risk_awareness", "weight": 3 },
+        { "skill": "technical_reasoning", "weight": 2 },
+        { "skill": "problem_solving", "weight": 2 },
+        { "skill": "communication", "weight": 2 }
+      ],
+      "missionId": "mission_cs_suspicious_login",
+      "npc": {
+        "id": "npc_ana",
+        "name": "Ana Villanueva",
+        "title": "Security Operations Lead",
+        "company": "Bantay Secure",
+        "greeting": "Hi! I'm Ana from Bantay Secure. We help schools and small offices keep their accounts safe. Want to see how an analyst spots trouble early?",
+        "outfit": "green_blazer"
+      }
+    },
+    {
+      "id": "data_analyst",
+      "name": "Data Analyst",
+      "signLabel": "DATA ANALYTICS",
+      "order": 3,
+      "accentHex": "#B88B61",
+      "summary": "Data analysts collect and organize information, look for patterns, and explain what the numbers mean. Their work helps teams make better decisions, such as choosing which service to improve first.",
+      "responsibilities": [
+        "Clean up messy spreadsheets so the data can be trusted.",
+        "Make simple charts that show trends and comparisons.",
+        "Answer questions like \"What changed?\" and \"Why?\" using data.",
+        "Present findings to people who are not data experts."
+      ],
+      "skillExamples": [
+        "Curiosity about patterns",
+        "Checking whether information is accurate",
+        "Basic spreadsheet and math comfort",
+        "Explaining findings in plain language"
+      ],
+      "practiceExplanation": "Paolo will ask you seven short questions about reading information, spotting patterns, and explaining what you found. Advanced math is not required. Talk through how you would think about it. You can skip any question.",
+      "skillWeights": [
+        { "skill": "data_interpretation", "weight": 3 },
+        { "skill": "communication", "weight": 2 },
+        { "skill": "problem_solving", "weight": 2 },
+        { "skill": "technical_reasoning", "weight": 1 }
+      ],
+      "missionId": "mission_da_survey",
+      "npc": {
+        "id": "npc_paolo",
+        "name": "Paolo Santos",
+        "title": "Senior Data Analyst",
+        "company": "Datos Insights Co.",
+        "greeting": "Magandang araw! I'm Paolo from Datos Insights. We turn survey results and sales records into stories people can act on. Want to try thinking like an analyst?",
+        "outfit": "tan_vest"
+      }
+    },
+    {
+      "id": "cloud_support_associate",
+      "name": "Cloud Support Associate",
+      "signLabel": "CLOUD",
+      "order": 4,
+      "accentHex": "#6F7AA8",
+      "summary": "Cloud support associates help keep online services running and help the people who use them. When a website or app has trouble, they gather information, check the system, and keep users updated while the issue is fixed.",
+      "responsibilities": [
+        "Respond to user reports when an online service is slow or down.",
+        "Check dashboards and logs to narrow down the cause.",
+        "Follow step-by-step guides to restore a service safely.",
+        "Write clear status updates for affected users."
+      ],
+      "skillExamples": [
+        "Patience when helping frustrated users",
+        "Asking good troubleshooting questions",
+        "Following and improving checklists",
+        "Calm, clear written updates"
+      ],
+      "practiceExplanation": "Bea will ask you seven short questions about helping people, troubleshooting, and keeping others informed. You do not need cloud experience. Explain how you would handle each situation. You can skip any question.",
+      "skillWeights": [
+        { "skill": "user_focus", "weight": 3 },
+        { "skill": "technical_reasoning", "weight": 2 },
+        { "skill": "problem_solving", "weight": 2 },
+        { "skill": "communication", "weight": 2 }
+      ],
+      "missionId": "mission_cl_outage",
+      "npc": {
+        "id": "npc_bea",
+        "name": "Bea Navarro",
+        "title": "Cloud Support Lead",
+        "company": "Ulap Cloud Services",
+        "greeting": "Hello! I'm Bea from Ulap Cloud Services. When a school's online portal goes down at 7 AM, my team is the first to respond. Want to see what that's like?",
+        "outfit": "periwinkle_polo"
+      }
+    },
+    {
+      "id": "it_project_coordinator",
+      "name": "IT Project Coordinator",
+      "signLabel": "PROJECT MGMT",
+      "order": 5,
+      "accentHex": "#91758D",
+      "summary": "IT project coordinators keep technology projects organized. They track tasks and deadlines, help teammates remove blockers, and give everyone clear updates so the project stays on course.",
+      "responsibilities": [
+        "Keep the task board up to date: who is doing what, and by when.",
+        "Spot delays early and help the team adjust the plan.",
+        "Run short meetings and write down decisions.",
+        "Send progress updates to clients, advisers, or managers."
+      ],
+      "skillExamples": [
+        "Organizing tasks and priorities",
+        "Listening and bringing people together",
+        "Clear, regular updates",
+        "Staying calm when plans change"
+      ],
+      "practiceExplanation": "Joy will ask you seven short questions about organizing work, helping a team, and keeping people updated. Group projects and school org activities are good examples. You can skip any question.",
+      "skillWeights": [
+        { "skill": "planning", "weight": 3 },
+        { "skill": "teamwork", "weight": 3 },
+        { "skill": "communication", "weight": 2 },
+        { "skill": "leadership", "weight": 2 }
+      ],
+      "missionId": "mission_pc_delayed_tasks",
+      "npc": {
+        "id": "npc_joy",
+        "name": "Joy Mendoza",
+        "title": "IT Project Manager",
+        "company": "Tulay Project Works",
+        "greeting": "Hi there! I'm Joy from Tulay Project Works. We help teams build school and community systems on time. Ever been the one who kept a group project together?",
+        "outfit": "plum_cardigan"
+      }
+    }
+  ]
+}

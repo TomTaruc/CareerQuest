@@ -1,0 +1,162 @@
+
+===== PAGE 1 =====
+ 
+SOFTWARE REQUIREMENTS 
+SPECIFICATION 
+Student Attendance Monitoring System (SAMS) 
+Object-Oriented Approach 
+Version 1.0 | November 2026 
+Prepared by: Group 1 
+Course: Application Development 
+Sample academic document — fictional client 
+ 
+
+===== PAGE 2 =====
+ 
+II. Background of the Project 
+A. Company/Client Profile (if applicable) 
+ABC University (fictional) is a higher education institution offering undergraduate programs. 
+Instructors and students need a reliable way to monitor class attendance. 
+B. Current System (Description) 
+Instructors record attendance on paper sheets or spreadsheets. Attendance is manually totaled at 
+the end of each reporting period, and students request updates from instructors. 
+C. Problem(s) 
+●​
+Manual recording can lead to missing or incorrect entries. 
+●​
+Preparing attendance summaries takes considerable time. 
+●​
+Students cannot readily view their attendance history. 
+●​
+Paper and separate spreadsheets make access control and record retrieval difficult. 
+III. Proposed Solution 
+Develop a browser-based, object-oriented Student Attendance Monitoring System. The design 
+groups responsibilities into collaborating objects: User, Student, Instructor, Administrator, Course, 
+ClassSession, AttendanceRecord, and supporting service/repository classes. 
+A. Functional Requirements 
+ID 
+Requirement 
+FR-01 
+The system shall authenticate registered 
+users. 
+FR-02 
+The administrator shall create and update 
+user accounts. 
+FR-03 
+The administrator shall create courses and 
+assign instructors. 
+FR-04 
+The system shall maintain course enrollment 
+lists. 
+FR-05 
+The instructor shall select a course and class 
+session. 
+FR-06 
+The instructor shall record Present, Absent, or 
+Late for each enrolled student. 
+FR-07 
+The system shall validate and save 
+attendance records. 
+FR-08 
+Students shall view only their own attendance 
+history. 
+FR-09 
+Instructors shall generate attendance 
+summaries for assigned courses. 
+FR-10 
+The system shall calculate attendance 
+percentages from saved records. 
+B. Non-functional Requirements 
+ID 
+Requirement 
+
+===== PAGE 3 =====
+ 
+NFR-01 
+The system shall restrict access according to 
+the user role. 
+NFR-02 
+The system shall use HTTPS for network 
+communication. 
+NFR-03 
+Passwords shall be stored using salted 
+password hashing. 
+NFR-04 
+The attendance page shall load within 3 
+seconds for 95% of requests under 100 
+concurrent users. 
+NFR-05 
+The system shall support current Chrome and 
+Edge browsers. 
+NFR-06 
+The system shall back up the database at 
+least once every 24 hours. 
+NFR-07 
+The interface shall display understandable 
+validation and error messages. 
+C. Proposed System Flow (Object-Oriented UML) 
+Because this sample uses object-oriented analysis, UML diagrams replace the data-flow 
+diagrams commonly used in process-oriented analysis. These diagrams communicate actors, 
+objects, responsibilities, and interactions. 
+
+===== PAGE 4 =====
+ 
+i. Use Case Diagram (replaces Context Diagram) 
+ 
+Figure 1. External actors and their interactions with SAMS. 
+
+===== PAGE 5 =====
+ 
+ii. UML Class Diagram (replaces Level 0 DFD) 
+ 
+Figure 2. Major classes, example attributes, operations, and relationships. 
+
+===== PAGE 6 =====
+ 
+iii. UML Sequence Diagram (replaces Level 1 DFD) 
+ 
+Figure 3. Simplified attendance recording interaction sequence. 
+
+===== PAGE 7 =====
+ 
+iv. Object-Oriented Decomposition 
+ 
+Figure 4. System modules mapped to collaborating classes and services. 
+Supplementary Activity Diagram 
+ 
+Figure 5. Attendance recording workflow, including validation. 
+
+===== PAGE 8 =====
+ 
+IV. Object-Oriented Design Notes 
+Key Classes and Responsibilities 
+Class 
+Main responsibility 
+User 
+Common identity and login behavior. 
+Student 
+View personal attendance. 
+Instructor 
+Record attendance and request reports. 
+Administrator 
+Maintain users and courses. 
+Course 
+Represent a subject and its class roster. 
+ClassSession 
+Represent one scheduled meeting. 
+AttendanceRecord 
+Represent one student attendance status for 
+a session. 
+AttendanceService 
+Validate attendance rules and coordinate 
+saving. 
+AttendanceRepository 
+Store and retrieve attendance records. 
+OOP Principles Used 
+Encapsulation: classes keep their data and behavior together. Inheritance: Student, Instructor, 
+and Administrator specialize User. Abstraction: services expose meaningful operations such as 
+recordAttendance(). Polymorphism: user roles may implement role-specific dashboard behavior. 
+Sample Acceptance Criteria 
+An authorized instructor can save attendance for an assigned course; students can view only 
+their own records; invalid statuses are rejected; and saved records appear in reports. 
+ 

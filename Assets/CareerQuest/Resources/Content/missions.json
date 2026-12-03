@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "1.0.0",
+  "missions": [
+    {
+      "id": "mission_pc_delayed_tasks",
+      "careerId": "it_project_coordinator",
+      "title": "Sprint Rescue: Two Delayed Tasks",
+      "isPlayable": true,
+      "statusLabel": "Playable Pilot Mission",
+      "xpReward": 25,
+      "badgeId": "problem_solver",
+      "npcName": "Joy Mendoza",
+      "npcRole": "IT Project Manager, Tulay Project Works",
+      "introDialogue": "Welcome to your first coordination challenge! Our student software team is preparing a campus library app demo for Friday. Two important tasks just slipped behind schedule. Take a look at the task board and decide how to respond.",
+      "objective": "Review the delayed tasks, dependencies, and team workload on the board, then choose a practical next action and review its trade-offs.",
+      "scenarioSummary": "It is Wednesday morning. The Friday demo is 48 hours away. Two tasks — 'Login API Endpoint' (owned by Carlo, blocks UI integration) and 'Search Results Page' (owned by Mika, medium priority) — are flagged DELAYED. Your adviser expects a working login and book-lookup demo on Friday.",
+      "taskBoard": [
+        {
+          "taskId": "T-101",
+          "title": "Login API Endpoint",
+          "owner": "Carlo (Backend)",
+          "priority": "HIGH",
+          "deadline": "Tue 5:00 PM",
+          "status": "DELAYED",
+          "dependency": "Blocks T-103 (Login Screen Hookup)",
+          "note": "Stuck on token expiry bug since yesterday."
+        },
+        {
+          "taskId": "T-102",
+          "title": "Search Results Page",
+          "owner": "Mika (Frontend)",
+          "priority": "MEDIUM",
+          "deadline": "Wed 12:00 PM",
+          "status": "DELAYED",
+          "dependency": "Independent (nice-to-have filter UI)",
+          "note": "Polishing extra sorting animations."
+        },
+        {
+          "taskId": "T-103",
+          "title": "Login Screen Hookup",
+          "owner": "Devon (Frontend)",
+          "priority": "HIGH",
+          "deadline": "Thu 3:00 PM",
+          "status": "BLOCKED",
+          "dependency": "Waiting on T-101",
+          "note": "Ready to integrate as soon as T-101 works."
+        },
+        {
+          "taskId": "T-104",
+          "title": "Book Lookup Query",
+          "owner": "Lia (Database)",
+          "priority": "HIGH",
+          "deadline": "Wed 5:00 PM",
+          "status": "IN PROGRESS",
+          "dependency": "Needed for Friday demo",
+          "note": "On track; 80% complete."
+        }
+      ],
+      "choices": [
+        {
+          "id": "choice_priorities_deps",
+          "label": "Review priorities & dependencies first, then protect the critical path",
+          "shortTag": "Prioritize Critical Path",
+          "npcReaction": "Smart move looking at the dependency chain! You noticed T-101 is blocking Devon's T-103, while Mika's extra search animations can wait until after Friday.",
+          "outcomeSummary": "You map out the critical path (T-101 -> T-103 and T-104), pause Mika's non-essential polish so she can help test or pair on UI prep, and confirm a realistic scope for Friday's demo.",
+          "strengthsShown": [
+            "Protected the core demo requirements by spotting which delay blocks another teammate.",
+            "Avoided rushing all tasks equally when only some are on the critical path."
+          ],
+          "tradeOffs": [
+            "Still needs a quick, supportive check-in with Carlo so the technical blocker on T-101 is actually understood and resolved.",
+            "Extra filter animations on T-102 will ship in the next sprint instead of Friday."
+          ],
+          "takeaway": "Coordinators look beyond 'what is late' to ask 'what is blocking someone else?' Combining priority review with a short team check-in keeps plans grounded in reality."
+        },
+        {
+          "id": "choice_discuss_team",
+          "label": "Hold a focused 15-minute check-in with Carlo, Mika, and Devon to uncover obstacles",
+          "shortTag": "Discuss Obstacles With Team",
+          "npcReaction": "Good instinct! Talking directly with the team surfaced that Carlo was silently stuck on a small config bug that Lia already knew how to solve.",
+          "outcomeSummary": "In 15 minutes, you learn why both tasks slipped: Carlo needed a second pair of eyes from Lia, and Mika did not realize her sorting animations could wait. Together you agree on a smaller, achievable Friday plan.",
+          "strengthsShown": [
+            "Built psychological safety so teammates shared real blockers early instead of hiding them.",
+            "Prevented guesswork before changing anyone's assignments or the schedule."
+          ],
+          "tradeOffs": [
+            "The meeting must stay short and end with clear written priorities and owners, or the team loses valuable coding time.",
+            "You still need to update the task board and let the adviser know if any optional scope moves."
+          ],
+          "takeaway": "A task board shows symptoms, while people know the causes. Short, focused check-ins turn hidden blockers into team solutions."
+        },
+        {
+          "id": "choice_extend_deadline",
+          "label": "Immediately email the adviser to request a deadline extension for the whole project",
+          "shortTag": "Extend Deadline Immediately",
+          "npcReaction": "Requesting extra time is sometimes necessary — let's look closely at what happens if you ask before checking the board and talking with the team.",
+          "outcomeSummary": "Your adviser asks which specific features are at risk and why. Because you haven't checked dependencies or talked with Carlo and Mika yet, you cannot explain how much extra time is actually needed or whether a smaller Friday demo is still possible.",
+          "strengthsShown": [
+            "Shows awareness that communicating early with stakeholders matters when schedules slip."
+          ],
+          "tradeOffs": [
+            "Moving a deadline without understanding the root cause often leads to a second delay later.",
+            "Stakeholders trust extension requests much more when you bring facts, options, and a revised plan."
+          ],
+          "takeaway": "Before asking to move a deadline, inspect dependencies and check with your team first. Even if an extension is truly needed, you will arrive with a clear, credible proposal."
+        }
+      ]
+    },
+    {
+      "id": "mission_sd_feature_bug",
+      "careerId": "software_developer",
+      "title": "Hotfix Triage: Broken Feature After Release",
+      "isPlayable": false,
+      "statusLabel": "Mission Preview (Planned Expansion)",
+      "xpReward": 0,
+      "badgeId": "",
+      "npcName": "Marco Reyes",
+      "npcRole": "Lead Developer, Kalye Code Labs",
+      "introDialogue": "This Software Developer mission is currently a preview outline in CareerQuest v1.0. You can read what the workplace scenario covers and head straight to your personalized roadmap.",
+      "objective": "Preview how a Software Developer responds when a newly released app feature stops working for users.",
+      "scenarioSummary": "Ten minutes after deploying a new profile-upload feature to a school portal, students report that clicking Save shows a blank error. In the planned playable mission, you will inspect a fictional error log, reproduce the issue, and weigh options such as rolling back the feature, writing a targeted fix with a test, or gathering browser details first.",
+      "previewChoices": [
+        "Reproduce the error locally and inspect the fictional console log before changing code.",
+        "Temporarily disable or roll back the new upload button so other features stay stable.",
+        "Ask affected users which browser and file type they uploaded to spot a pattern."
+      ],
+      "taskBoard": [],
+      "choices": []
+    },
+    {
+      "id": "mission_cs_suspicious_login",
+      "careerId": "cybersecurity_analyst",
+      "title": "Alert Review: Suspicious Midnight Login",
+      "isPlayable": false,
+      "statusLabel": "Mission Preview (Planned Expansion)",
+      "xpReward": 0,
+      "badgeId": "",
+      "npcName": "Ana Villanueva",
+      "npcRole": "Security Operations Lead, Bantay Secure",
+      "introDialogue": "This Cybersecurity Analyst mission is currently a preview outline in CareerQuest v1.0. Review the scenario below, then explore your Cybersecurity Analyst roadmap.",
+      "objective": "Preview how a Cybersecurity Analyst evaluates a fictional suspicious-login alert and chooses a safe initial response.",
+      "scenarioSummary": "A fictional student-council portal triggers an alert: three failed logins followed by one successful login at 2:14 AM from an unrecognized device and region. In the planned playable mission, you will review alert metadata, separate confirmed facts from assumptions, and decide on safe containment steps like resetting credentials, contacting the account owner through a verified channel, and documenting the incident.",
+      "previewChoices": [
+        "Verify the login details and contact the account owner using an official channel (not the suspicious session).",
+        "Temporarily lock the account, revoke active sessions, and require a password reset with 2FA.",
+        "Record timestamps and IP details first so evidence is preserved for a short incident report."
+      ],
+      "taskBoard": [],
+      "choices": []
+    },
+    {
+      "id": "mission_da_survey",
+      "careerId": "data_analyst",
+      "title": "Survey Story: Campus Study-Space Insights",
+      "isPlayable": false,
+      "statusLabel": "Mission Preview (Planned Expansion)",
+      "xpReward": 0,
+      "badgeId": "",
+      "npcName": "Paolo Santos",
+      "npcRole": "Senior Data Analyst, Datos Insights Co.",
+      "introDialogue": "This Data Analyst mission is currently a preview outline in CareerQuest v1.0. Read what this activity involves, then open your Data Analyst roadmap.",
+      "objective": "Preview how a Data Analyst cleans and interprets a small fictional student survey dataset.",
+      "scenarioSummary": "A fictional university library surveys 120 students about study-room hours, Wi-Fi reliability, and noise levels — but 14 rows have duplicate entries or blank responses. In the planned playable mission, you will spot data-quality issues, compare peak-hour charts, and choose the clearest, most honest takeaway to present to library staff.",
+      "previewChoices": [
+        "Remove duplicate submissions and note missing entries before computing percentages.",
+        "Compare satisfaction by time of day instead of relying only on one overall average.",
+        "Summarize the top two actionable findings in plain language with one clear chart."
+      ],
+      "taskBoard": [],
+      "choices": []
+    },
+    {
+      "id": "mission_cl_outage",
+      "careerId": "cloud_support_associate",
+      "title": "First Response: Portal Outage Report",
+      "isPlayable": false,
+      "statusLabel": "Mission Preview (Planned Expansion)",
+      "xpReward": 0,
+      "badgeId": "",
+      "npcName": "Bea Navarro",
+      "npcRole": "Cloud Support Lead, Ulap Cloud Services",
+      "introDialogue": "This Cloud Support Associate mission is currently a preview outline in CareerQuest v1.0. Review the workplace scenario below, then view your personalized roadmap.",
+      "objective": "Preview how a Cloud Support Associate triages a fictional online service-outage report.",
+      "scenarioSummary": "At 8:05 AM on enrollment day, multiple students report that the fictional school portal times out while loading class schedules. In the planned playable mission, you will inspect a fictional status dashboard, separate wide outages from local device issues, post a calm user update, and escalate diagnostic clues cleanly to infrastructure engineers.",
+      "previewChoices": [
+        "Check the service health dashboard to confirm whether the outage affects all users or one group.",
+        "Publish a brief, honest status notice acknowledging the issue and when the next update will arrive.",
+        "Gather exact error codes and timestamps before escalating to the backend operations team."
+      ],
+      "taskBoard": [],
+      "choices": []
+    }
+  ]
+}

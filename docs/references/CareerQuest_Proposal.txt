@@ -1,0 +1,154 @@
+
+===== PAGE 1 =====
+CareerQuest 
+Prepared by: Group 2: Taruc, Intal, Valena, Tomaro, Sanglay 
+Course/Section: ITS120P/CM8 
+CareerQuest: An AI-Powered Career Exploration Game  
+The idea in one sentence 
+CareerQuest is a career-exploration game where Filipino students try a practice job interview, 
+learn what their answers reveal about their strengths, and discover IT career paths they may not 
+have considered before. 
+Step 1 - The real problem 
+Choosing a career in IT can be confusing, especially when students are mostly familiar with 
+programming. There are other paths, such as cybersecurity, networking, data analytics, cloud 
+computing, and project management, but students do not always know what these jobs involve 
+or whether they would enjoy them. It is difficult to choose a direction when you have never had a 
+chance to experience the role. For Filipino students preparing for internships or their first jobs, 
+that uncertainty can make planning ahead harder. 
+This concern has some support beyond personal experience: a 2024 study of 754 graduating 
+students at a Philippine higher education institution reported that 44% felt anxious about the 
+transition to work. A World Bank report, drawing on 2022 surveys, found that only about 39% of 
+surveyed Philippine higher education institutions had dedicated digital career-guidance portals. 
+These figures do not prove that every student is unsure of their career, but they show why 
+practical guidance is still relevant.  
+Step 2 - Research gap 
+Existing app 1: Jobstreet by SEEK 
+Jobstreet is useful because students and fresh graduates can browse actual job openings, filter 
+roles by location or work setup, see salary insights, and apply for vacancies. Its seekAI matching 
+tools also use information about skills, experience, goals, and job-search behavior to suggest 
+suitable openings. The limitation for our problem is its main focus: helping people find and apply 
+for existing jobs. A student who does not yet know what IT role to pursue still needs a way to 
+explore jobs through low-pressure activities before looking at vacancies. CareerQuest would fill 
+that earlier stage with a practice interview, explanations of strengths, and different career 
+possibilities.  
+Existing app 2: LinkedIn 
+LinkedIn helps students build a professional profile, connect with people in different industries, 
+find internships or jobs, and learn about career paths. It also offers job recommendations and 
+career insights. However, its experience is built mainly around professional networking, 
+CAREERQUEST  •  CONCEPT PROPOSAL 
+
+===== PAGE 2 =====
+learning, and job searching. It is not structured as a short game where a beginner can interview 
+for one IT role, receive feedback based on what they said, and be introduced to a different role 
+they might fit. CareerQuest would make that first step more approachable to students who are 
+still exploring.  
+Step 3 - The app concept 
+What it does: The player chooses an IT career to try, talks to an AI-powered NPC interviewer, 
+responds to short work-related questions, and receives a readable skills snapshot and a few 
+career suggestions. A student who starts with software development, for instance, might also be 
+encouraged to explore project coordination if their answers show a strong approach to 
+teamwork and planning. 
+Who it is for: Filipino senior high school and college students exploring technology careers, 
+especially IT and computing students who have not decided which specialization they want to 
+pursue. 
+Platform: A mobile-friendly web game first, so students can open it on a phone or laptop without 
+installing anything. A standalone mobile app can be considered later if the concept is validated. 
+5 Core features 
+1. AI-Powered Interviews - A text-based NPC asks an initial set of questions and follows up 
+based on the player’s answers. Each interview has a clear beginning and end. 
+2. Skill Assessment - The game gives practice feedback on communication, problem-solving, 
+teamwork, leadership, and basic technical reasoning, with short explanations tied to the 
+player’s responses. 
+3. Career Matching - The game suggests a small set of IT career paths, explains each 
+recommendation, and allows players to look beyond the role they first selected. 
+4. Career Trial Missions - Short, choice-based workplace situations let players sample a role 
+after receiving a recommendation. Start with one mission per role; no 3D world or complex 
+simulation is required. 
+5. Personalized Career Roadmap – A career guide that shows players how they can work 
+toward their recommended or desired profession. It identifies the skills they need to improve, 
+areas they should practice, and beginner projects or learning activities they can try. It also 
+suggests possible entry-level jobs and career progression paths that could help them reach 
+their long-term career goals. For example, a student who wants to become an IT Project 
+Manager might start as an IT Support Specialist or Project Coordinator while developing their 
+leadership, communication, and project management skills. 
+ 
+What makes CareerQuest different? 
+CareerQuest starts before the job application. Instead of only showing roles a student already 
+knows, it lets them test an interest, think through realistic situations, and discover other 
+CAREERQUEST  •  CONCEPT PROPOSAL 
+
+===== PAGE 3 =====
+directions. The game is not meant to decide someone’s future or judge whether they are 
+hireable. Its purpose is to give students a clearer starting point for exploration. 
+Scope that a student team can realistically manage 
+For the first playable version, limit the content to six IT roles (software developer, cybersecurity 
+analyst, network support specialist, data analyst, cloud support associate, and IT project 
+coordinator), six to eight interview questions per session, a short skills rubric, and up to three 
+explained career suggestions. Keep interviews text-based and allow students to use guest mode. 
+Add one sample career mission and a simple roadmap template as pilot features. More roles, 
+voice interviews, avatars, and advanced game systems are future options, not promises for the 
+first build. 
+The feedback should be explained as practice-based suggestions, not a validated psychological 
+test, official employment assessment, or guarantee of a particular job. Avoid collecting 
+unnecessary personal information and give users the option not to save their answers. 
+Step 4 - Exact 5-slide pitch structure 
+Slide 1: Title 
+CareerQuest  |  Your future has more than one role.  |  [Student / Group Names] 
+Slide 2: The Problem 
+Many IT students know what programming is but are less familiar with the other careers their 
+course can lead to. This makes it harder to choose a specialization, prepare for internships, or 
+decide what to learn next. In the Philippine setting, access to dedicated digital career guidance is 
+still uneven. [1, 2] 
+Slide 3: The Gap 
+Jobstreet helps people find jobs and has AI-powered job matching, but it is aimed at the 
+job-search stage. LinkedIn offers networking, career insights, and job opportunities, but it is not 
+a beginner-friendly career-discovery game. We want to help students explore a direction before 
+they apply. [3–5] 
+Slide 4: Your Solution 
+CareerQuest is a mobile-friendly web game for Filipino students. Pick a role, answer an NPC 
+interviewer, and discover your possible career paths through three main features: adaptive AI 
+interviews, feedback on demonstrated skills, and explained career matching. 
+Slide 5: Why It Works 
+A student may apply for Software Developer and discover that IT Project Coordinator is also 
+worth exploring. The surprise is meaningful because the app explains which answers led to the 
+suggestion. We can test the concept with a small text-based prototype, a limited set of IT careers, 
+and optional mini-missions and roadmaps. CareerQuest does not just help students find a job; it 
+helps them discover what they could become. 
+CAREERQUEST  •  CONCEPT PROPOSAL 
+
+===== PAGE 4 =====
+ 
+REFERENCES:  
+Castro, E. A. G. (2024). Employability, career adaptability, and future-oriented emotional 
+responses to work transition of college graduating students of a Philippine HEI: Post COVID-19 
+study. 
+Malaysian 
+Online 
+Journal 
+of 
+Educational 
+Management, 
+12(3), 
+54–72. 
+https://doi.org/10.22452/mojem.vol12no3.4 
+JobStreet.com Pte Ltd. (n.d.). Jobstreet: Job & career search [Mobile app]. App Store. 
+https://apps.apple.com/ph/app/jobstreet-job-career-search/id367294492 
+LinkedIn. 
+(n.d.-a). 
+Search 
+and 
+apply 
+for 
+jobs. 
+LinkedIn 
+Help. 
+https://www.linkedin.com/help/linkedin/topic/a153003 
+LinkedIn. (n.d.-b). What is LinkedIn and how can I use it? LinkedIn Learning Help. 
+https://www.linkedin.com/help/learning/answer/a548441/what-is-linkedin-and-how-can-i-us
+e-it-?lang=en 
+World Bank. (2022). Digital transformation of Philippine higher education (Report No. 
+AUS0002964). 
+https://documents1.worldbank.org/curated/en/099925001062333685/pdf/P17757402843a1
+0c90b3e30308406a38304.pdf 
+ 
+CAREERQUEST  •  CONCEPT PROPOSAL 

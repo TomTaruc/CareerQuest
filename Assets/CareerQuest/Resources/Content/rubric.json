@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "1.0.0",
+  "minSubstantiveAnswersForMatch": 3,
+  "minWordsForSubstantiveAnswer": 5,
+  "levels": {
+    "insufficient": { "score": 0, "label": "Insufficient Evidence" },
+    "emerging": { "score": 1, "label": "Emerging Evidence" },
+    "demonstrated": { "score": 2, "label": "Demonstrated" },
+    "strongly_demonstrated": { "score": 3, "label": "Strongly Demonstrated" }
+  },
+  "skills": [
+    {
+      "id": "communication",
+      "name": "Communication",
+      "category": "core",
+      "description": "Sharing ideas, updates, or explanations clearly and respectfully with teammates or users.",
+      "keywords": [
+        "explain", "update", "inform", "listen", "clarify", "clearly", "simple",
+        "message", "talk", "discuss", "share", "present", "summarize", "ask",
+        "calm", "honest", "transparent", "status", "report", "plain", "example",
+        "analogy", "check in", "follow up", "communicate", "feedback"
+      ],
+      "evidenceSummaryTemplate": "Your answer showed attention to clear, considerate communication ({reason})."
+    },
+    {
+      "id": "teamwork",
+      "name": "Teamwork",
+      "category": "core",
+      "description": "Collaborating fairly with others, listening to different views, and supporting teammates.",
+      "keywords": [
+        "team", "teammate", "teammates", "classmate", "classmates", "group",
+        "together", "collaborate", "help", "support", "divide", "everyone",
+        "compromise", "pair", "coordinate", "included", "fair", "agree",
+        "listen", "cooperate", "assist", "collectively", "shared", "member"
+      ],
+      "evidenceSummaryTemplate": "Your response showed how you involve and support teammates ({reason})."
+    },
+    {
+      "id": "leadership",
+      "name": "Leadership",
+      "category": "core",
+      "description": "Stepping up to guide discussions, resolve blockers, and help a group make decisions.",
+      "keywords": [
+        "lead", "guide", "facilitate", "decide", "decision", "align",
+        "step up", "initiative", "mediate", "delegate", "reassign", "unblock",
+        "focus", "agenda", "owner", "responsibility", "accountable", "encourage",
+        "motivate", "check in", "mentor", "steer", "consensus"
+      ],
+      "evidenceSummaryTemplate": "Your response reflected constructive initiative in guiding a group ({reason})."
+    },
+    {
+      "id": "problem_solving",
+      "name": "Problem-Solving",
+      "category": "core",
+      "description": "Breaking issues down, finding root causes, weighing trade-offs, and testing fixes.",
+      "keywords": [
+        "cause", "root", "reproduce", "test", "check", "debug", "isolate",
+        "narrow", "step", "steps", "investigate", "compare", "verify", "fix",
+        "solve", "solution", "option", "options", "trade-off", "alternative",
+        "analyze", "pattern", "issue", "problem", "diagnose", "workaround", "why"
+      ],
+      "evidenceSummaryTemplate": "You described working through a problem methodically before jumping to a fix ({reason})."
+    },
+    {
+      "id": "technical_reasoning",
+      "name": "Basic Technical Reasoning",
+      "category": "core",
+      "description": "Reasoning systematically about tools, software behavior, logs, devices, or workflows.",
+      "keywords": [
+        "code", "bug", "error", "log", "logs", "browser", "network", "internet",
+        "server", "device", "database", "file", "version", "backup", "update",
+        "formula", "spreadsheet", "chart", "tool", "framework", "documentation",
+        "docs", "tutorial", "sandbox", "permission", "account", "system",
+        "dashboard", "restart", "cache", "test case", "edge case", "script"
+      ],
+      "evidenceSummaryTemplate": "You used practical technical reasoning to narrow down how the system behaves ({reason})."
+    },
+    {
+      "id": "planning",
+      "name": "Planning & Organization",
+      "category": "supporting",
+      "description": "Organizing tasks, tracking priorities, dependencies, milestones, and schedules.",
+      "keywords": [
+        "plan", "schedule", "deadline", "deadlines", "priority", "priorities",
+        "prioritize", "task", "tasks", "board", "kanban", "timeline", "milestone",
+        "dependency", "dependencies", "checklist", "organize", "reorganize",
+        "track", "scope", "order", "backlog", "buffer", "breakdown", "list"
+      ],
+      "evidenceSummaryTemplate": "Your answer highlighted structured planning, task tracking, or prioritization ({reason})."
+    },
+    {
+      "id": "risk_awareness",
+      "name": "Risk & Safety Awareness",
+      "category": "supporting",
+      "description": "Spotting suspicious signals, protecting accounts/data, and acting cautiously.",
+      "keywords": [
+        "phishing", "suspicious", "verify", "official", "password", "2fa",
+        "two-factor", "authentication", "lock", "reset", "secure", "security",
+        "permission", "access", "expose", "leak", "privacy", "alert", "safe",
+        "safely", "risk", "protect", "scam", "link", "sender", "audit", "incident"
+      ],
+      "evidenceSummaryTemplate": "You showed careful awareness of security risks and safe verification steps ({reason})."
+    },
+    {
+      "id": "data_interpretation",
+      "name": "Data Interpretation",
+      "category": "supporting",
+      "description": "Checking data quality, comparing numbers, spotting trends, and staying objective.",
+      "keywords": [
+        "data", "survey", "clean", "duplicate", "missing", "blank", "outlier",
+        "trend", "pattern", "chart", "graph", "number", "numbers", "average",
+        "compare", "bias", "objective", "sample", "spreadsheet", "filter",
+        "insight", "finding", "metric", "evidence", "accurate", "accuracy"
+      ],
+      "evidenceSummaryTemplate": "Your answer showed curiosity about data quality, patterns, or honest interpretation ({reason})."
+    },
+    {
+      "id": "user_focus",
+      "name": "User Support & Service Focus",
+      "category": "supporting",
+      "description": "Empathizing with affected users, prioritizing high-impact issues, and restoring service.",
+      "keywords": [
+        "user", "users", "student", "students", "customer", "empathy", "calm",
+        "reassure", "apologize", "outage", "impact", "urgent", "escalate",
+        "ticket", "support", "help", "workaround", "eta", "status page",
+        "affected", "frustrated", "patient", "guide", "triage"
+      ],
+      "evidenceSummaryTemplate": "You focused on supporting affected users calmly and addressing high-impact issues ({reason})."
+    }
+  ],
+  "careerMatchExplanations": {
+    "software_developer": "Your responses showed systematic problem-solving and interest in how software and tools behave when building or fixing features.",
+    "cybersecurity_analyst": "Your responses reflected careful attention to risks, verifying suspicious signs, and explaining safe actions calmly.",
+    "data_analyst": "Your responses highlighted checking information carefully, looking for patterns, and explaining findings clearly.",
+    "cloud_support_associate": "Your responses showed patience with users, calm troubleshooting, and clear status communication during service issues.",
+    "it_project_coordinator": "Your responses repeatedly showed practical teamwork, organizing tasks, balancing priorities, and keeping people aligned."
+  }
+}
