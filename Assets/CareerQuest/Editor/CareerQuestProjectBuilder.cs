@@ -32,6 +32,8 @@ namespace CareerQuest.Editor
         public static void BuildAll()
         {
             EnsureDirectories();
+            EnsureTmpEssentialResources();
+            EnsureInputSystemEnabled();
             CopyAudioIntoResources();
             ConfigureAllArtImporters();
             ConfigureAudioImporters();
@@ -101,11 +103,53 @@ namespace CareerQuest.Editor
                 PrefabsDir,
                 ResourcesDir,
                 ResourcesDir + "/Audio",
-                Root + "/Animations"
+                Root + "/Animations",
+                Root + "/Art/Tilesets/Tiles"
             };
             foreach (string d in dirs)
             {
                 if (!Directory.Exists(d)) Directory.CreateDirectory(d);
+            }
+        }
+
+        private static void EnsureTmpEssentialResources()
+        {
+            if (AssetDatabase.LoadAssetAtPath<Object>("Assets/TextMesh Pro/Resources/TMP Settings.asset") != null)
+            {
+                return;
+            }
+
+            string[] candidates =
+            {
+                "Packages/com.unity.ugui/Package Resources/TMP Essential Resources.unitypackage",
+                "Packages/com.unity.textmeshpro/Package Resources/TMP Essential Resources.unitypackage"
+            };
+
+            foreach (string pkg in candidates)
+            {
+                string full = Path.GetFullPath(pkg);
+                if (File.Exists(full))
+                {
+                    Debug.Log("[CareerQuest] Importing TMP Essential Resources from " + pkg);
+                    AssetDatabase.ImportPackage(full, interactive: false);
+                    AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+                    return;
+                }
+            }
+            Debug.LogWarning("[CareerQuest] Could not locate TMP Essential Resources package automatically.");
+        }
+
+        private static void EnsureInputSystemEnabled()
+        {
+            Object[] assets = AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/ProjectSettings.asset");
+            if (assets == null || assets.Length == 0) return;
+            var so = new SerializedObject(assets[0]);
+            var prop = so.FindProperty("activeInputHandler");
+            if (prop != null && prop.intValue != 2)
+            {
+                prop.intValue = 2; // Both Input System & Legacy
+                so.ApplyModifiedPropertiesWithoutUndo();
+                AssetDatabase.SaveAssets();
             }
         }
 
@@ -169,6 +213,11 @@ namespace CareerQuest.Editor
                 {
                     importer.spriteImportMode = SpriteImportMode.Single;
                 }
+
+                var texSettings = new TextureImporterSettings();
+                importer.ReadTextureSettings(texSettings);
+                texSettings.spriteMeshType = SpriteMeshType.FullRect;
+                importer.SetTextureSettings(texSettings);
 
                 importer.SaveAndReimport();
             }
@@ -285,8 +334,8 @@ namespace CareerQuest.Editor
         private static void BuildOfficeEntranceScene(CareerQuestAssetCatalog catalog)
         {
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-            // 480x270 at 32 PPU = 15 x 8.4375 world units -> orthoSize = 4.21875
-            CreateOrthoCamera(new Color(0.80f, 0.90f, 0.87f, 1f), 4.21875f, pixelPerfect: true);
+            // 480x270 at 32 PPU -> PixelPerfectCamera with pixelSnapping fills 16:9 edge-to-edge cleanly!
+            CreateOrthoCamera(new Color(0.80f, 0.90f, 0.87f, 1f), 4.21875f, pixelPerfect: true, refX: 480, refY: 270);
 
             // Side-view CareerQuest HQ Backdrop
             var bgGo = new GameObject("CareerQuest_HQ_Backdrop");
@@ -362,8 +411,10 @@ namespace CareerQuest.Editor
         private static void BuildCareerLobbyScene(CareerQuestAssetCatalog catalog)
         {
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-            // 16x10 tile top-down lobby = 512x320 native pixel world -> orthoSize = 5.0 (fits entire lobby cleanly on 16:9!)
-            CreateOrthoCamera(PixelUITheme.Navy, 5.0f, pixelPerfect: true, refX: 512, refY: 288);
+            // 16x10 tile top-down lobby -> orthoSize = 4.55 fills 16:9 cleanly + ResponsiveLobbyCamera handles mobile portrait!
+            var lobbyCam = CreateOrthoCamera(PixelUITheme.Navy, 4.55f, pixelPerfect: false);
+            lobbyCam.transform.position = new Vector3(0f, -0.25f, -10f);
+            lobbyCam.gameObject.AddComponent<ResponsiveLobbyCamera>();
 
             // 1. Tilemap Floor & Walls (16 cols x 9 rows centered around (0,0): x=-8..7, y=-5..3)
             Sprite[] tiles = LoadAllSprites("Tilesets/lobby_tileset.png");
@@ -379,26 +430,40 @@ namespace CareerQuest.Editor
             var tileAssets = new Tile[tiles.Length];
             for (int i = 0; i < tiles.Length; i++)
             {
-                var t = ScriptableObject.CreateInstance<Tile>();
-                t.sprite = tiles[i];
+                string tilePath = $"{Root}/Art/Tilesets/Tiles/LobbyTile_{i:00}.asset";
+                var t = AssetDatabase.LoadAssetAtPath<Tile>(tilePath);
+                if (t == null)
+                {
+                    t = ScriptableObject.CreateInstance<Tile>();
+                    t.sprite = tiles[i];
+                    AssetDatabase.CreateAsset(t, tilePath);
+                }
+                else
+                {
+                    t.sprite = tiles[i];
+                    EditorUtility.SetDirty(t);
+                }
                 tileAssets[i] = t;
             }
 
-            // Fill warm cream checkerboard lobby floor (x = -8..7, y = -5..3)
-            for (int y = -5; y <= 3; y++)
+            // Fill warm cream checkerboard lobby floor (x = -7..6, y = -4..2; top wall y = 3)
+            for (int y = -4; y <= 3; y++)
             {
-                for (int x = -8; x <= 7; x++)
+                for (int x = -7; x <= 6; x++)
                 {
                     int tileIdx = (x + y) % 2 == 0 ? 0 : 1;
                     if (y == 3) tileIdx = 4; // Top office wainscoting wall
-                    if (x == -8 || x == 7 || y == -5) tileIdx = 3; // Outer dark navy walls
-                    if (y == -5 && (x == -1 || x == 0)) tileIdx = 6; // Teal entrance mat
                     if (tileIdx < tileAssets.Length)
                     {
                         floorTm.SetTile(new Vector3Int(x, y, 0), tileAssets[tileIdx]);
                     }
                 }
             }
+            // Crisp dark-navy room border frame around the warm cream floor (matching mockup)
+            CreateSolidSpriteObject("Border_Left",   new Vector3(-7.22f, -0.25f, 0f), new Vector2(0.45f, 8.5f),  PixelUITheme.Navy, 6);
+            CreateSolidSpriteObject("Border_Right",  new Vector3(7.22f,  -0.25f, 0f), new Vector2(0.45f, 8.5f),  PixelUITheme.Navy, 6);
+            CreateSolidSpriteObject("Border_Top",    new Vector3(0f,     4.12f, 0f),  new Vector2(14.9f, 0.35f), PixelUITheme.Navy, 6);
+            CreateSolidSpriteObject("Border_Bottom", new Vector3(0f,    -4.18f, 0f),  new Vector2(14.9f, 0.45f), PixelUITheme.Navy, 6);
 
             // Subtle booth tinted floors matching each booth's identity
             PaintBoothFloor(floorTm, tileAssets, -7, 1, -3, 2, 8);   // Software (top-left)
@@ -418,10 +483,10 @@ namespace CareerQuest.Editor
             var bannerGo = CreateSolidSpriteObject("LobbyHeaderBanner", new Vector3(0f, 3.55f, 0f), new Vector2(5.2f, 0.62f), PixelUITheme.Navy, 8);
             CreateWorldText("LobbyHeaderText", "CAREER FAIR LOBBY", new Vector3(0f, 0f, 0f), 2.4f, PixelUITheme.CreamHi, 9, bannerGo.transform);
 
-            // Entrance floor mat + "YOU ARE HERE" sign at bottom center
-            var matGo = CreateProp("EntranceMat", "Props/prop_floor_mat.png", new Vector3(0f, -3.75f, 0f), 2, hasCollider: false);
-            var hereBar = CreateSolidSpriteObject("YouAreHereBar", new Vector3(0f, -4.25f, 0f), new Vector2(3.6f, 0.44f), PixelUITheme.Navy, 8);
-            CreateWorldText("YouAreHereTxt", "ENTRANCE", new Vector3(0f, 0f, 0f), 1.8f, PixelUITheme.Mint, 9, hereBar.transform);
+            // Entrance floor mat + "ENTRANCE" sign cleanly at bottom center
+            CreateProp("EntranceMat", "Props/prop_floor_mat.png", new Vector3(0f, -3.55f, 0f), 2, hasCollider: false);
+            var hereBar = CreateSolidSpriteObject("YouAreHereBar", new Vector3(0f, -4.18f, 0f), new Vector2(3.6f, 0.44f), PixelUITheme.Navy, 8);
+            CreateWorldText("YouAreHereTxt", "YOU ARE HERE", new Vector3(0f, 0f, 0f), 1.8f, PixelUITheme.Mint, 9, hereBar.transform);
 
             // 2. Central WELCOME DESK (exact center of lobby, approachable from all sides!)
             var welcomeRoot = new GameObject("WelcomeDesk");
@@ -501,7 +566,7 @@ namespace CareerQuest.Editor
 
             // 5. Player Entrance Spawn & Top-Down Animated Player
             var spawnGo = new GameObject("PlayerSpawn_Entrance");
-            spawnGo.transform.position = new Vector3(0f, -3.45f, 0f);
+            spawnGo.transform.position = new Vector3(0f, -3.25f, 0f);
 
             Sprite[] playerFrames = LoadAllSprites("Characters/player_sheet.png");
             var playerGo = new GameObject("Player_TopDown");
@@ -671,7 +736,8 @@ namespace CareerQuest.Editor
                 ppc.assetsPPU = 32;
                 ppc.refResolutionX = refX;
                 ppc.refResolutionY = refY;
-                ppc.upscaleRT = true;
+                ppc.upscaleRT = false;
+                ppc.pixelSnapping = true;
                 ppc.cropFrameX = false;
                 ppc.cropFrameY = false;
             }
@@ -812,9 +878,14 @@ namespace CareerQuest.Editor
                 if (imp != null)
                 {
                     imp.textureType = TextureImporterType.Sprite;
+                    imp.spriteImportMode = SpriteImportMode.Single;
                     imp.spritePixelsPerUnit = 4f;
                     imp.filterMode = FilterMode.Point;
                     imp.textureCompression = TextureImporterCompression.Uncompressed;
+                    var ts = new TextureImporterSettings();
+                    imp.ReadTextureSettings(ts);
+                    ts.spriteMeshType = SpriteMeshType.FullRect;
+                    imp.SetTextureSettings(ts);
                     imp.SaveAndReimport();
                 }
             }

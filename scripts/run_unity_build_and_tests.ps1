@@ -2,7 +2,7 @@
 # Executes:
 #   1. CareerQuestProjectBuilder.BuildAll (imports pixel art, builds 7 scenes + prefabs)
 #   2. Unity Edit Mode Tests (NUnit XML report)
-#   3. Unity Play Mode Tests (NUnit XML report)
+#   3. Unity Play Mode Tests (NUnit XML report + visual QA renders)
 #   4. CareerQuestProjectBuilder.BuildWebGL (outputs Builds/WebGL)
 
 $ErrorActionPreference = "Stop"
@@ -15,30 +15,30 @@ if (-not (Test-Path $unityExe)) {
     throw "Unity 6000.3.30f1 not found at $unityExe. Run scripts\finish_unity_setup.ps1 as Administrator first."
 }
 
-Write-Host "[1/4] Building scenes, prefabs, and pixel-art asset catalog..." -ForegroundColor Cyan
-& $unityExe -batchmode -quit -projectPath $projectPath `
-    -executeMethod CareerQuest.Editor.CareerQuestProjectBuilder.BuildAll `
-    -logFile (Join-Path $logsDir "build_all.log")
-if ($LASTEXITCODE -ne 0) { throw "BuildAll failed with exit code $LASTEXITCODE. See qa\logs\build_all.log" }
+function Invoke-UnityStep([string]$label, [string[]]$args, [string]$logName) {
+    Write-Host $label -ForegroundColor Cyan
+    $logPath = Join-Path $logsDir $logName
+    $fullArgs = @("-batchmode", "-projectPath", $projectPath) + $args + @("-logFile", $logPath)
+    $p = Start-Process -FilePath $unityExe -ArgumentList $fullArgs -PassThru -Wait
+    if ($p.ExitCode -ne 0) {
+        throw "$label failed with exit code $($p.ExitCode). Inspect $logPath"
+    }
+}
 
-Write-Host "[2/4] Running Unity Edit Mode Tests..." -ForegroundColor Cyan
-& $unityExe -batchmode -projectPath $projectPath `
-    -runTests -testPlatform EditMode `
-    -testResults (Join-Path $logsDir "editmode_results.xml") `
-    -logFile (Join-Path $logsDir "editmode_tests.log")
-if ($LASTEXITCODE -ne 0) { throw "EditMode tests failed with exit code $LASTEXITCODE. See qa\logs\editmode_results.xml" }
+Invoke-UnityStep "[1/4] Building scenes, prefabs, and pixel-art asset catalog..." `
+    @("-nographics", "-quit", "-executeMethod", "CareerQuest.Editor.CareerQuestProjectBuilder.BuildAll") `
+    "build_all.log"
 
-Write-Host "[3/4] Running Unity Play Mode Tests..." -ForegroundColor Cyan
-& $unityExe -batchmode -projectPath $projectPath `
-    -runTests -testPlatform PlayMode `
-    -testResults (Join-Path $logsDir "playmode_results.xml") `
-    -logFile (Join-Path $logsDir "playmode_tests.log")
-if ($LASTEXITCODE -ne 0) { throw "PlayMode tests failed with exit code $LASTEXITCODE. See qa\logs\playmode_results.xml" }
+Invoke-UnityStep "[2/4] Running Unity Edit Mode Tests..." `
+    @("-nographics", "-runTests", "-testPlatform", "EditMode", "-testResults", (Join-Path $logsDir "editmode_results.xml")) `
+    "editmode_tests.log"
 
-Write-Host "[4/4] Building Unity WebGL release..." -ForegroundColor Cyan
-& $unityExe -batchmode -quit -projectPath $projectPath `
-    -executeMethod CareerQuest.Editor.CareerQuestProjectBuilder.BuildWebGL `
-    -logFile (Join-Path $logsDir "build_webgl.log")
-if ($LASTEXITCODE -ne 0) { throw "WebGL build failed with exit code $LASTEXITCODE. See qa\logs\build_webgl.log" }
+Invoke-UnityStep "[3/4] Running Unity Play Mode Tests & Visual Captures..." `
+    @("-runTests", "-testPlatform", "PlayMode", "-testResults", (Join-Path $logsDir "playmode_results.xml")) `
+    "playmode_tests.log"
+
+Invoke-UnityStep "[4/4] Building Unity WebGL release..." `
+    @("-nographics", "-quit", "-executeMethod", "CareerQuest.Editor.CareerQuestProjectBuilder.BuildWebGL") `
+    "build_webgl.log"
 
 Write-Host "`nAll Unity builds and tests succeeded!" -ForegroundColor Green

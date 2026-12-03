@@ -1,4 +1,4 @@
-﻿# CareerQuest — Start FastAPI Backend (Local Development)
+# CareerQuest — Start FastAPI Backend (Local Development)
 $ErrorActionPreference = "Stop"
 $backendDir = Join-Path $PSScriptRoot "..\backend"
 Set-Location $backendDir

@@ -54,8 +54,10 @@ namespace CareerQuest.UI
 
             // Role-colored banner header
             var header = PixelUITheme.CreateSolidBox(frame.transform, "Header", PixelUITheme.Hex(_role.accentHex));
-            header.gameObject.AddComponent<LayoutElement>().minHeight = 76f;
-            PixelUITheme.AddHorizontalLayout(header.gameObject, 14f, 12, TextAnchor.MiddleLeft);
+            var hle = header.gameObject.AddComponent<LayoutElement>();
+            hle.minHeight = 74f;
+            hle.preferredHeight = 74f;
+            PixelUITheme.AddHorizontalLayout(header.gameObject, 14f, 10, TextAnchor.MiddleLeft);
 
             var pGo = new GameObject("Portrait", typeof(RectTransform));
             pGo.transform.SetParent(header.transform, false);
@@ -63,8 +65,12 @@ namespace CareerQuest.UI
             pImg.sprite = PixelUITheme.Catalog?.GetPortraitForCareer(_role.id);
             pImg.preserveAspect = true;
             var ple = pGo.AddComponent<LayoutElement>();
-            ple.minWidth = 56f;
-            ple.minHeight = 56f;
+            ple.minWidth = 54f;
+            ple.minHeight = 54f;
+            ple.preferredWidth = 54f;
+            ple.preferredHeight = 54f;
+            ple.flexibleWidth = 0f;
+            ple.flexibleHeight = 0f;
 
             var hCol = new GameObject("TitleCol", typeof(RectTransform));
             hCol.transform.SetParent(header.transform, false);

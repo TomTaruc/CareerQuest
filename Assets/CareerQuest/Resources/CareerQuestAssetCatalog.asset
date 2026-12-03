@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43d7b8a1ddb26fe4e8a4732a05904d8f, type: 3}
+  m_Name: CareerQuestAssetCatalog
+  m_EditorClassIdentifier: CareerQuest.Runtime::CareerQuest.Core.CareerQuestAssetCatalog
+  panelCream: {fileID: 21300000, guid: fff43bdd83659be428f7ef1d24380985, type: 3}
+  panelDark: {fileID: 21300000, guid: 04ad298cb76fd9b45a88deba510f115e, type: 3}
+  buttonTeal: {fileID: 21300000, guid: b34fda12a74d5da46b652a0125a8b370, type: 3}
+  buttonCream: {fileID: 21300000, guid: 1304200323d033b4bb8a75df2ec1e6ae, type: 3}
+  buttonDark: {fileID: 21300000, guid: 0041d8e6b6dc2014ca0830bfc70fb9c9, type: 3}
+  promptBubble: {fileID: 21300000, guid: 3f113113af1c79f4db17598a3bd87cfe, type: 3}
+  iconXpStar: {fileID: 21300000, guid: b1c36e1ac43bc724ab7df29e47c6b026, type: 3}
+  iconJournal: {fileID: 21300000, guid: 7e25dc93bb4d39246b0c189d9ad2ea9d, type: 3}
+  iconSettings: {fileID: 21300000, guid: 97bd667b633334d4d93afc2cc0928d70, type: 3}
+  badgeFirstInterview: {fileID: 21300000, guid: 82a18a38b0f598d4aaa2c69d19c2abd4, type: 3}
+  badgeCareerExplorer: {fileID: 21300000, guid: e941ff7e5e5d6f0498db91c32aff3a31, type: 3}
+  badgeProblemSolver: {fileID: 21300000, guid: 8e323874a2f7d7e4c805bbf438097e20, type: 3}
+  portraitPlayer: {fileID: 21300000, guid: a4efea3ac99ebf646b69174bb201d4bd, type: 3}
+  portraitMarco: {fileID: 21300000, guid: b4322ee68790c274da475a6b84a0fd46, type: 3}
+  portraitAna: {fileID: 21300000, guid: ad13e28f77c67b34cb5515e0985154a4, type: 3}
+  portraitPaolo: {fileID: 21300000, guid: 6399230ee61e78e438ed04ca094d58d8, type: 3}
+  portraitBea: {fileID: 21300000, guid: a73e6f01187ad47408c5a0f6ef8e0f9a, type: 3}
+  portraitJoy: {fileID: 21300000, guid: bbaa2bd37427a8b4a8d1238dae40778f, type: 3}
+  portraitWelcome: {fileID: 21300000, guid: a4b9b321a8f0c0e48a322287af70ea10, type: 3}
+  sideviewHqBackdrop: {fileID: 21300000, guid: 8da131efaacb8364ba3993d55fa4e4b3, type: 3}
+  doorOpenOverlay: {fileID: 21300000, guid: ddfc314060f64764b81bc3b6f68a1555, type: 3}
+  cloudSmall: {fileID: 21300000, guid: 8e0a7aa1401e38e439681ba53c33f668, type: 3}
+  cloudLarge: {fileID: 21300000, guid: 3c83562180b7c3b419676fc37378df16, type: 3}
+  interviewRoomBg: {fileID: 21300000, guid: 9a68a0a11b4fba945a8d2a8937c500e7, type: 3}

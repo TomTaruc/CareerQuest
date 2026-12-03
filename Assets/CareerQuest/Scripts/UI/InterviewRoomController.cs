@@ -72,11 +72,11 @@ namespace CareerQuest.UI
             }
             PixelUITheme.Stretch(bgImg.rectTransform);
 
-            // Subtle translucent navy tint over lower 65% so interview interface is super readable
-            var lowerTint = PixelUITheme.CreateSolidBox(_canvas.transform, "LowerTint", new Color(0.078f, 0.141f, 0.188f, 0.78f));
+            // Subtle translucent navy tint ONLY over the lower dialogue/input area so seated NPCs stay bright!
+            var lowerTint = PixelUITheme.CreateSolidBox(_canvas.transform, "LowerTint", new Color(0.078f, 0.141f, 0.188f, 0.80f));
             var ltRt = lowerTint.rectTransform;
             ltRt.anchorMin = new Vector2(0f, 0f);
-            ltRt.anchorMax = new Vector2(1f, 0.72f);
+            ltRt.anchorMax = new Vector2(1f, 0.52f);
             ltRt.offsetMin = Vector2.zero;
             ltRt.offsetMax = Vector2.zero;
 
@@ -88,8 +88,10 @@ namespace CareerQuest.UI
 
             // 1. Top dark-navy Room Header bar
             var header = PixelUITheme.CreatePanel(root.transform, "RoomHeader", dark: true);
-            header.gameObject.AddComponent<LayoutElement>().minHeight = 60f;
-            PixelUITheme.AddHorizontalLayout(header.gameObject, 12f, 10, TextAnchor.MiddleLeft);
+            var hle = header.gameObject.AddComponent<LayoutElement>();
+            hle.minHeight = 64f;
+            hle.preferredHeight = 64f;
+            PixelUITheme.AddHorizontalLayout(header.gameObject, 12f, 8, TextAnchor.MiddleLeft);
 
             var portraitGo = new GameObject("NpcPortrait", typeof(RectTransform));
             portraitGo.transform.SetParent(header.transform, false);
@@ -97,19 +99,26 @@ namespace CareerQuest.UI
             pImg.sprite = PixelUITheme.Catalog?.GetPortraitForCareer(_role.id);
             pImg.preserveAspect = true;
             var ple = portraitGo.AddComponent<LayoutElement>();
-            ple.minWidth = 44f;
-            ple.minHeight = 44f;
+            ple.minWidth = 46f;
+            ple.minHeight = 46f;
+            ple.preferredWidth = 46f;
+            ple.preferredHeight = 46f;
+            ple.flexibleWidth = 0f;
+            ple.flexibleHeight = 0f;
 
             var roleBadge = PixelUITheme.CreateSolidBox(header.transform, "RoleTag", PixelUITheme.Hex(_role.accentHex));
             var rble = roleBadge.gameObject.AddComponent<LayoutElement>();
-            rble.minWidth = 180f;
+            rble.minWidth = 135f;
+            rble.preferredWidth = 165f;
             rble.minHeight = 36f;
-            var rbTxt = PixelUITheme.CreateLabel(roleBadge.transform, "Txt", _role.name.ToUpperInvariant(), 13f, PixelUITheme.TextLight, FontStyles.Bold, TextAlignmentOptions.Center);
-            PixelUITheme.Stretch(rbTxt.rectTransform, 8, 2, 8, 2);
+            var rbTxt = PixelUITheme.CreateLabel(roleBadge.transform, "Txt", _role.name.ToUpperInvariant(), 12f, PixelUITheme.TextLight, FontStyles.Bold, TextAlignmentOptions.Center);
+            PixelUITheme.Stretch(rbTxt.rectTransform, 6, 2, 6, 2);
 
             var npcInfo = PixelUITheme.CreateLabel(header.transform, "NpcInfo",
-                $"{_role.npc.name} • {_role.npc.company} (Practice Simulation)",
-                15f, PixelUITheme.CreamHi);
+                $"{_role.npc.name} • {_role.npc.company}",
+                14f, PixelUITheme.CreamHi);
+            npcInfo.textWrappingMode = TextWrappingModes.NoWrap;
+            npcInfo.overflowMode = TextOverflowModes.Ellipsis;
             npcInfo.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
 
             _progressLabel = PixelUITheme.CreateLabel(header.transform, "Progress", "Question 1 / 7", 16f, PixelUITheme.Gold, FontStyles.Bold, TextAlignmentOptions.Right);
@@ -129,8 +138,8 @@ namespace CareerQuest.UI
             var roomPeek = new GameObject("RoomVisualWindow", typeof(RectTransform));
             roomPeek.transform.SetParent(root.transform, false);
             var peekLe = roomPeek.AddComponent<LayoutElement>();
-            peekLe.minHeight = 110f;
-            peekLe.preferredHeight = 135f;
+            peekLe.minHeight = 160f;
+            peekLe.preferredHeight = 190f;
 
             // 4. Transcript + Active Question Card (warm pixel-art cream panel)
             var dialoguePanel = PixelUITheme.CreatePanel(root.transform, "DialoguePanel", dark: false);

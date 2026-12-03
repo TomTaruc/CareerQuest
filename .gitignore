@@ -54,8 +54,8 @@ htmlcov/
 backend/.env
 
 # ---- Local QA artifacts (large/regenerated) ----
-/qa/runtime/
-/qa/tmp/
+/qa/
+/docs/references/pages/
 *.log
 
 # ---- OS ----

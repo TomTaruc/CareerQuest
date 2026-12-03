@@ -121,8 +121,10 @@ namespace CareerQuest.UI
 
             // Role accent header with NPC portrait
             var banner = PixelUITheme.CreateSolidBox(card.transform, "RoleBanner", PixelUITheme.Hex(role.accentHex));
-            banner.gameObject.AddComponent<LayoutElement>().minHeight = 84f;
-            PixelUITheme.AddHorizontalLayout(banner.gameObject, 14f, 12, TextAnchor.MiddleLeft);
+            var bannerLe = banner.gameObject.AddComponent<LayoutElement>();
+            bannerLe.minHeight = 76f;
+            bannerLe.preferredHeight = 76f;
+            PixelUITheme.AddHorizontalLayout(banner.gameObject, 14f, 10, TextAnchor.MiddleLeft);
 
             var portraitGo = new GameObject("Portrait", typeof(RectTransform));
             portraitGo.transform.SetParent(banner.transform, false);
@@ -130,8 +132,12 @@ namespace CareerQuest.UI
             pImg.sprite = PixelUITheme.Catalog?.GetPortraitForCareer(role.id);
             pImg.preserveAspect = true;
             var ple = portraitGo.AddComponent<LayoutElement>();
-            ple.minWidth = 64f;
-            ple.minHeight = 64f;
+            ple.minWidth = 56f;
+            ple.minHeight = 56f;
+            ple.preferredWidth = 56f;
+            ple.preferredHeight = 56f;
+            ple.flexibleWidth = 0f;
+            ple.flexibleHeight = 0f;
 
             var titleCol = new GameObject("TitleCol", typeof(RectTransform));
             titleCol.transform.SetParent(banner.transform, false);

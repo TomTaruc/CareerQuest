@@ -1,4 +1,4 @@
-﻿# CareerQuest — Finish Unity 6.3 LTS + WebGL Setup (One-Time User Step)
+# CareerQuest — Finish Unity 6.3 LTS + WebGL Setup (One-Time User Step)
 # Run this script in an elevated PowerShell ("Run as Administrator") to install
 # the already-downloaded Unity 6.3 LTS (6000.3.30f1) Editor + Web Build Support
 # into C:\Users\motar\Unity\Editors\6000.3.30f1, register it with Unity CLI,

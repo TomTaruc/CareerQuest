@@ -194,15 +194,15 @@ namespace CareerQuest.UI
             prt.anchorMin = new Vector2(0f, 0f);
             prt.anchorMax = new Vector2(0f, 0f);
             prt.pivot = new Vector2(0f, 0f);
-            prt.sizeDelta = new Vector2(168f, 168f);
-            prt.anchoredPosition = new Vector2(16f, 16f);
+            prt.sizeDelta = new Vector2(138f, 138f);
+            prt.anchoredPosition = new Vector2(14f, 12f);
 
-            AddHoldDirectionButton(pad.transform, "LeftBtn", "<", new Vector2(0f, 56f), Vector2.left);
-            AddHoldDirectionButton(pad.transform, "RightBtn", ">", new Vector2(112f, 56f), Vector2.right);
+            AddHoldDirectionButton(pad.transform, "LeftBtn", "<", new Vector2(0f, 46f), Vector2.left);
+            AddHoldDirectionButton(pad.transform, "RightBtn", ">", new Vector2(92f, 46f), Vector2.right);
             if (!horizontalOnly)
             {
-                AddHoldDirectionButton(pad.transform, "UpBtn", "^", new Vector2(56f, 112f), Vector2.up);
-                AddHoldDirectionButton(pad.transform, "DownBtn", "v", new Vector2(56f, 0f), Vector2.down);
+                AddHoldDirectionButton(pad.transform, "UpBtn", "^", new Vector2(46f, 92f), Vector2.up);
+                AddHoldDirectionButton(pad.transform, "DownBtn", "v", new Vector2(46f, 0f), Vector2.down);
             }
 
             _touchControlsRoot = pad;
@@ -217,7 +217,7 @@ namespace CareerQuest.UI
             rt.anchorMax = Vector2.zero;
             rt.pivot = Vector2.zero;
             rt.anchoredPosition = pos;
-            rt.sizeDelta = new Vector2(52f, 52f);
+            rt.sizeDelta = new Vector2(44f, 44f);
 
             var img = go.AddComponent<Image>();
             img.color = new Color(0.078f, 0.141f, 0.188f, 0.72f);

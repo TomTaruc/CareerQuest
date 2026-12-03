@@ -42,8 +42,8 @@ namespace CareerQuest.UI
             }
             PixelUITheme.Stretch(bgImg.rectTransform);
 
-            // Soft navy tint veil so pixel-art menu panel pops clearly
-            var veil = PixelUITheme.CreateSolidBox(_canvas.transform, "Veil", new Color(0.078f, 0.141f, 0.188f, 0.52f));
+            // Subtle navy veil so HQ backdrop stays bright behind the warm cream menu card
+            var veil = PixelUITheme.CreateSolidBox(_canvas.transform, "Veil", new Color(0.078f, 0.141f, 0.188f, 0.34f));
             PixelUITheme.Stretch(veil.rectTransform);
 
             // Center framed pixel-art menu card
