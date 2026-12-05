@@ -178,7 +178,8 @@ def test_fallback_mode_preserves_progress_and_labels_source(error_code: str):
     assert step.status_code == 200
     body = step.json()
     assert body["providerMode"] == "fallback"
-    assert error_code in (body["providerNotice"] or "")
+    assert "practice mode" in (body["providerNotice"] or "").lower()
+    assert error_code not in (body["providerNotice"] or "")  # Never expose internal codes to students
     assert body["nextQuestion"] is not None
 
 

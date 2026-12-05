@@ -20,8 +20,13 @@ class InterviewFallbackService:
         return self._primary.mode
 
     async def process_turn(
-        self, turn: FollowUpTurnInput, force_demo: bool = False
+        self,
+        turn: FollowUpTurnInput,
+        force_demo: bool = False,
+        force_fallback: bool = False,
     ) -> FollowUpTurnOutput:
+        if force_fallback:
+            return self._build_fallback(turn, "FALLBACK_ACTIVE")
         if force_demo or self._primary.mode == "demo":
             return await self._demo.process_answer(turn)
 

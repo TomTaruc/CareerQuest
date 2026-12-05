@@ -1,288 +1,638 @@
 {
-  "schemaVersion": 1,
-  "contentVersion": "1.0.0",
+  "schemaVersion": 2,
+  "contentVersion": "1.1.0",
   "defaultMainQuestionCount": 7,
   "maxFollowUpsPerQuestion": 1,
   "maxFollowUpsPerInterview": 2,
-  "disclaimer": "This is a fictional practice interview for learning and career exploration, not an official job application or hiring evaluation.",
+  "disclaimer": "CareerQuest is a fictional practice simulation for learning and career exploration.",
   "banks": [
     {
       "careerId": "software_developer",
-      "openingDialogue": "Welcome to the Kalye Code Labs practice room! I'm Marco. Remember, this is just a friendly simulation — no coding test and no prior job experience needed. Just tell me how you think through situations.",
-      "closingDialogue": "Thanks for chatting with me! I've noted what stood out from your answers so you can review your skills snapshot and see which IT paths fit your style.",
+      "openingDialogue": "Welcome! I'm Marco from Kalye Code Labs. This is a friendly practice conversation — answer using a suggested approach or write your own words.",
+      "closingDialogue": "Thanks for talking through those situations with me. Let's review the skills your answers highlighted.",
       "questions": [
         {
           "id": "sd_q1",
           "index": 1,
-          "prompt": "Imagine your group's class project app stops working the night before presentation. Walk me through what you would do first.",
+          "prompt": "Your team's class project app stops working the night before presentation. What would you do first?",
           "primarySkills": ["problem_solving", "technical_reasoning"],
-          "followUpPrompt": "If your first check did not reveal the cause, how would you narrow down which part of the app is breaking?"
+          "options": [
+            "Check the error logs and reproduce the problem before changing any code.",
+            "Meet quickly with my teammates to share what broke and divide troubleshooting tasks.",
+            "Review the most recent changes and consider restoring the last working version."
+          ],
+          "followUpPrompt": "If your first check did not reveal the cause, how would you narrow down which part of the app is breaking?",
+          "followUpOptions": [
+            "Test each feature one by one to isolate the exact step where it fails.",
+            "Pair with a teammate who wrote that module and trace the code together.",
+            "List the core demo steps and focus only on what blocks the main flow."
+          ]
         },
         {
           "id": "sd_q2",
           "index": 2,
-          "prompt": "Tell me about a time — or how you would handle a situation — when you had to work with classmates who had different ideas about how to build something.",
+          "prompt": "Classmates on your project disagree on two different ways to build a feature. How would you handle it?",
           "primarySkills": ["teamwork", "communication"],
-          "followUpPrompt": "How would you make sure everyone still felt included after the group chose one direction?"
+          "options": [
+            "Compare both ideas on effort, reliability, and deadline fit before deciding together.",
+            "Listen to each classmate's reasoning and help the group find a fair middle ground.",
+            "Build a quick small test of the riskier part so the team decides using evidence."
+          ],
+          "followUpPrompt": "How would you make sure everyone still feels included after the group chooses one direction?",
+          "followUpOptions": [
+            "Summarize why the group chose that path and invite everyone to own a clear piece.",
+            "Note the other idea for a future update and check in so nobody feels dismissed.",
+            "Ask each teammate which remaining task matches what they want to practice."
+          ]
         },
         {
           "id": "sd_q3",
           "index": 3,
-          "prompt": "Suppose you need to use a programming tool or framework you have never tried before for a school activity. How would you go about learning it?",
+          "prompt": "You need to use a programming tool or framework you have never tried before for a school activity. How do you start?",
           "primarySkills": ["technical_reasoning", "problem_solving"],
-          "followUpPrompt": "How would you test whether you really understood the new tool before using it in the main project?"
+          "options": [
+            "Read the official getting-started guide and build a tiny sandbox example first.",
+            "Ask a classmate who has used it for key tips, then practice with a small sample.",
+            "Break the activity into small milestones and learn only the parts needed for step one."
+          ],
+          "followUpPrompt": "How would you confirm you really understood the new tool before adding it to the main project?",
+          "followUpOptions": [
+            "Rebuild a small feature without copying a tutorial and test unexpected inputs.",
+            "Explain how my small sample works to a teammate and check if it makes sense.",
+            "Verify it runs cleanly on another computer before merging it into our shared code."
+          ]
         },
         {
           "id": "sd_q4",
           "index": 4,
-          "prompt": "Your team has fallen behind on a group software project with three days left. How would you help get things back on track?",
+          "prompt": "Your group has fallen behind on a software project with three days left. How would you help get back on track?",
           "primarySkills": ["planning", "teamwork", "leadership"],
-          "followUpPrompt": "How would you check that the updated plan is actually working over those remaining days?"
+          "options": [
+            "List remaining tasks on a board, cut non-essential polish, and focus on core requirements.",
+            "Check in with each teammate to uncover blockers and redistribute heavy tasks fairly.",
+            "Focus first on the technical bug holding up the rest of the team's integration."
+          ],
+          "followUpPrompt": "How would you check that the updated plan is actually working over those remaining days?",
+          "followUpOptions": [
+            "Hold a quick 10-minute daily check-in to update task status and spot new blockers early.",
+            "Test the integrated build each evening instead of waiting until presentation morning.",
+            "Keep a shared checklist where each member marks finished items and posts short updates."
+          ]
         },
         {
           "id": "sd_q5",
           "index": 5,
-          "prompt": "If a friend who is not an IT student asked you to explain why a website takes too long to load, how would you explain it simply?",
+          "prompt": "A friend outside IT asks why a website takes so long to load. How would you explain it simply?",
           "primarySkills": ["communication", "technical_reasoning"],
-          "followUpPrompt": "What simple example or comparison would help them understand what happens behind the scenes?"
+          "options": [
+            "Compare it to ordering at a busy counter: the browser asks a server for files, and big images or slow lines delay delivery.",
+            "Ask whether other sites are slow too so I can explain if it is their internet, device, or the site's server.",
+            "Give a short three-step picture: request sent, server prepares data, browser draws the page."
+          ],
+          "followUpPrompt": "What simple example would help them remember the difference between slow Wi-Fi and a slow website?",
+          "followUpOptions": [
+            "Slow Wi-Fi is like traffic on the road; a slow website is like a crowded kitchen taking long to cook.",
+            "If every app is slow, it is the connection; if only one site is slow, the delay is on that server.",
+            "I would show them opening a lightweight text page versus a heavy video page."
+          ]
         },
         {
           "id": "sd_q6",
           "index": 6,
-          "prompt": "Before submitting a project or assignment, how do you check your work to catch mistakes early?",
+          "prompt": "Before submitting a coding assignment or group app, how do you check your work for mistakes?",
           "primarySkills": ["problem_solving", "planning"],
-          "followUpPrompt": "What kinds of edge cases or unexpected user actions would you think to try?"
+          "options": [
+            "Test both normal inputs and weird edge cases like empty fields or wrong formats.",
+            "Walk through the grading checklist item by item and ask a teammate to try breaking it.",
+            "Review my code for leftover debug lines and run the app from a clean fresh start."
+          ],
+          "followUpPrompt": "What unexpected user action do students often forget to test?",
+          "followUpOptions": [
+            "Clicking Submit twice quickly or leaving required fields completely blank.",
+            "Opening the app on a smaller screen or losing internet mid-action.",
+            "Entering symbols, very long text, or clicking Back in the middle of a form."
+          ]
         },
         {
           "id": "sd_q7",
           "index": 7,
-          "prompt": "If a teammate points out a flaw in something you spent hours creating, how would you respond?",
+          "prompt": "A teammate points out a flaw in a feature you spent hours building. How do you respond?",
           "primarySkills": ["teamwork", "communication"],
-          "followUpPrompt": "How would you decide which suggested changes to apply right away versus later?"
+          "options": [
+            "Thank them for catching it early and ask them to show the exact steps that triggered it.",
+            "Review the issue calmly together and decide whether to fix it right away or log it for the next pass.",
+            "Verify the flaw against our project requirements so we agree on the expected behavior."
+          ],
+          "followUpPrompt": "How would you decide which suggested changes to apply right away versus later?",
+          "followUpOptions": [
+            "Fix anything that breaks core functionality or data right away; queue cosmetic polish for later.",
+            "Weigh how much time is left before the deadline against how visible the flaw is to users.",
+            "Discuss the priority quickly with the team so everyone agrees on what ships first."
+          ]
         }
       ]
     },
     {
       "careerId": "cybersecurity_analyst",
-      "openingDialogue": "Hi, welcome to Bantay Secure! I'm Ana. This is a fictional practice interview — you don't need any security tools or background. I'm interested in how you spot details, stay calm, and communicate carefully.",
-      "closingDialogue": "Great job thinking through those scenarios! Let's look at the skills your answers highlighted and which roles might match.",
+      "openingDialogue": "Hi! I'm Ana from Bantay Secure. You don't need prior security experience — pick an approach or write your own thoughts.",
+      "closingDialogue": "Nice job thinking carefully through those scenarios. Let's look at the skills your answers showed.",
       "questions": [
         {
           "id": "cs_q1",
           "index": 1,
-          "prompt": "Suppose a classmate receives an urgent email claiming their school account will be deleted unless they click a link right now. What advice would you give them and why?",
+          "prompt": "A classmate gets an urgent email claiming their school account will be deleted unless they click a link right now. What advice do you give?",
           "primarySkills": ["risk_awareness", "communication"],
-          "followUpPrompt": "What clues would you teach them to check before trusting a message like that in the future?"
+          "options": [
+            "Tell them not to click the link and verify the notice directly on the official school portal.",
+            "Help them inspect the sender address and link destination so they recognize phishing signs.",
+            "Remind them calmly to report the message to school IT so other students are warned too."
+          ],
+          "followUpPrompt": "What clues would you teach them to check before trusting an urgent message?",
+          "followUpOptions": [
+            "Check the real sender domain, hover over the URL, and watch for panic-inducing deadlines.",
+            "Verify through a separate official channel instead of replying to the suspicious email.",
+            "Never enter a password after following a link from an unexpected message."
+          ]
         },
         {
           "id": "cs_q2",
           "index": 2,
-          "prompt": "Imagine you notice an unusual login on a shared student organization account at 2 AM from an unfamiliar city. What would be your first few steps?",
+          "prompt": "You spot an unusual login on a shared student organization account at 2 AM from an unfamiliar city. What do you do first?",
           "primarySkills": ["risk_awareness", "problem_solving", "technical_reasoning"],
-          "followUpPrompt": "Who else should be informed, and what details would you record before making changes?"
+          "options": [
+            "Record the timestamp and login details, then check if another officer was awake or using a VPN.",
+            "Reset the password, sign out active sessions, and turn on two-factor authentication right away.",
+            "Alert the organization's officers through a trusted chat so everyone knows while we check the logs."
+          ],
+          "followUpPrompt": "What details would you record before changing settings?",
+          "followUpOptions": [
+            "Exact time, device or browser info, location shown, and whether any files or settings changed.",
+            "Screenshots of the login alert and a list of officers who currently have access.",
+            "Recent activity history so we know if messages were sent or files were downloaded."
+          ]
         },
         {
           "id": "cs_q3",
           "index": 3,
-          "prompt": "You see three warnings at once: a minor spelling issue on a webpage, an unverified account password reset request, and a missing software update on a lab computer. How would you decide which to check first?",
+          "prompt": "Three issues arrive at once: a webpage typo, an unexpected password-reset alert on an admin account, and a routine lab update. Which do you check first?",
           "primarySkills": ["risk_awareness", "planning", "problem_solving"],
-          "followUpPrompt": "Why did you put that item ahead of the others?"
+          "options": [
+            "Check the admin password-reset alert first because account takeover has the highest immediate impact.",
+            "Triage all three by risk and urgency: verify the admin alert, schedule the update, then log the typo.",
+            "Confirm with the admin account owner immediately while checking if other suspicious alerts fired."
+          ],
+          "followUpPrompt": "Why does prioritizing by potential impact help during busy situations?",
+          "followUpOptions": [
+            "It stops active harm early while making sure smaller tasks are tracked instead of forgotten.",
+            "An admin account affects everyone, whereas a typo can wait safely until the risk is cleared.",
+            "Clear triage prevents panic and helps teammates know what needs attention now."
+          ]
         },
         {
           "id": "cs_q4",
           "index": 4,
-          "prompt": "How would you explain the importance of using different passwords and two-factor authentication to someone who thinks it is too inconvenient?",
+          "prompt": "How would you explain why unique passwords and two-factor authentication matter to someone who finds them annoying?",
           "primarySkills": ["communication", "risk_awareness"],
-          "followUpPrompt": "What easy habit could you suggest so staying safe feels less frustrating?"
+          "options": [
+            "Compare reused passwords to using one key for your house, locker, and bike — losing one exposes everything.",
+            "Acknowledge the extra step is annoying, then suggest a password manager so staying safe takes less effort.",
+            "Explain briefly that one extra tap prevents hours of stress recovering a hijacked school account."
+          ],
+          "followUpPrompt": "What simple habit makes good account security easier to keep up with?",
+          "followUpOptions": [
+            "Start with just your main email and school account, using a password manager and authenticator app.",
+            "Use easy-to-remember multi-word passphrases unique to each important service.",
+            "Review recovery options once per semester so you never get locked out."
+          ]
         },
         {
           "id": "cs_q5",
           "index": 5,
-          "prompt": "Tell me how you would handle a situation where you spotted a possible mistake in a group's shared folder permissions, and teammates were rushing to submit.",
+          "prompt": "Your group is rushing to submit a project and you notice the shared folder is accidentally open to anyone on the internet. What do you do?",
           "primarySkills": ["teamwork", "risk_awareness", "leadership"],
-          "followUpPrompt": "How would you balance fixing the safety issue without slowing down the whole team?"
+          "options": [
+            "Tell the team calmly, tighten permissions to just the group and instructor, and test the instructor's access.",
+            "Check whether any private notes or credentials are inside before locking down sharing settings.",
+            "Offer to fix the sharing permissions myself right away so teammates can finish submitting smoothly."
+          ],
+          "followUpPrompt": "How would you fix the safety issue without slowing down the submission?",
+          "followUpOptions": [
+            "Adjust permissions in under a minute and send the group a quick message confirming the link still works.",
+            "Verify the instructor's email is explicitly allowed before turning off public link access.",
+            "Coordinate with one teammate to test opening the link from their account."
+          ]
         },
         {
           "id": "cs_q6",
           "index": 6,
-          "prompt": "When investigating a strange computer problem you have never seen before, how do you gather facts instead of guessing?",
+          "prompt": "When investigating a strange computer warning you have never seen before, how do you gather facts instead of guessing?",
           "primarySkills": ["technical_reasoning", "problem_solving"],
-          "followUpPrompt": "How would you write down what you found so another teammate could follow your steps?"
+          "options": [
+            "Read the exact wording of the warning, check what ran right before it, and inspect system logs.",
+            "Search the exact error text from trusted documentation rather than clicking pop-up buttons.",
+            "Write down each observation step by step and ask a senior teammate to double-check my findings."
+          ],
+          "followUpPrompt": "How would you write down what you found so another teammate could follow your steps?",
+          "followUpOptions": [
+            "Keep a short timeline: what happened, exact error message, steps checked, and current status.",
+            "Separate confirmed facts from theories so the next person does not chase guesses.",
+            "Include clear screenshots and note any settings I already ruled out."
+          ]
         },
         {
           "id": "cs_q7",
           "index": 7,
-          "prompt": "If you realized you accidentally made a mistake that could expose a shared file, what would you do next?",
+          "prompt": "If you realized you accidentally exposed a shared team file, what would you do next?",
           "primarySkills": ["risk_awareness", "communication", "teamwork"],
-          "followUpPrompt": "How could the team prevent a similar accidental mistake next time?"
+          "options": [
+            "Revoke public access immediately, inform my teammates honestly, and check what was inside.",
+            "Fix the permission first, then share a brief honest update with steps to prevent it next time.",
+            "Check if any sensitive info needs to be rotated or replaced, and document what happened clearly."
+          ],
+          "followUpPrompt": "How could the team prevent a similar accidental mistake next time?",
+          "followUpOptions": [
+            "Add a quick permission check to our pre-submission checklist and avoid storing secrets in shared folders.",
+            "Keep separate folders for public drafts versus private team files.",
+            "Have a second teammate review sharing settings before posting links."
+          ]
         }
       ]
     },
     {
       "careerId": "data_analyst",
-      "openingDialogue": "Welcome to Datos Insights! I'm Paolo. Remember, this is just a relaxed practice conversation — no complex formulas needed. Just share how you look at information and explain what you notice.",
-      "closingDialogue": "Nice work! Let's review the skills your answers demonstrated and see what career paths could be worth exploring.",
+      "openingDialogue": "Welcome to Datos Insights! I'm Paolo. No advanced math required — pick an approach or write your own answer.",
+      "closingDialogue": "Great work thinking through those data scenarios! Let's review the skills your answers demonstrated.",
       "questions": [
         {
           "id": "da_q1",
           "index": 1,
-          "prompt": "Imagine your school club runs a survey of 200 students about event times, and some answers are blank or typed inconsistently. What would you do before making a chart?",
+          "prompt": "Your school club surveys 200 students about event times, and some rows are blank or typed inconsistently. What do you do before charting?",
           "primarySkills": ["data_interpretation", "problem_solving"],
-          "followUpPrompt": "How would you handle the blank responses so your summary stays honest?"
+          "options": [
+            "Standardize inconsistent labels (like '3pm' and '3:00 PM'), check for duplicates, and count blank rows.",
+            "Make a backup copy of the raw spreadsheet first, then document every cleanup change I make.",
+            "Ask the club officers which fields are required so we agree on how to report incomplete responses."
+          ],
+          "followUpPrompt": "How would you handle the blank responses so your summary stays honest?",
+          "followUpOptions": [
+            "Exclude blanks from the chart percentages but clearly note how many students left it blank.",
+            "Show 'No response' as its own small bar so readers see the complete 200-student picture.",
+            "Check if blanks cluster in one question, which might mean the question wording was confusing."
+          ]
         },
         {
           "id": "da_q2",
           "index": 2,
-          "prompt": "Your school canteen notices that lunch sales dropped sharply every Wednesday this month. What questions would you ask or information would you look for to understand why?",
+          "prompt": "The school canteen sees lunch sales drop every Wednesday this month. What information would you check to find out why?",
           "primarySkills": ["data_interpretation", "problem_solving", "technical_reasoning"],
-          "followUpPrompt": "If two possible explanations both sounded reasonable, how would you check which one fits the data better?"
+          "options": [
+            "Compare Wednesday class schedules, menu items, and attendance against other days of the week.",
+            "Look at sales by hour and item category to see whether fewer students visited or bought cheaper items.",
+            "Talk briefly with canteen staff and students alongside the sales numbers to spot context clues."
+          ],
+          "followUpPrompt": "If two explanations both sound reasonable, how do you test which fits the data better?",
+          "followUpOptions": [
+            "Check if the drop disappears on Wednesdays without that class schedule or menu change.",
+            "Compare numbers across multiple weeks instead of jumping to conclusions from one day.",
+            "Test one small adjustment and track whether Wednesday sales recover."
+          ]
         },
         {
           "id": "da_q3",
           "index": 3,
-          "prompt": "Suppose you discovered an interesting pattern in a project survey, and you need to present it to officers who only have two minutes. How would you share it clearly?",
+          "prompt": "You found an important pattern in a survey and have only two minutes to present it to club officers. How do you share it?",
           "primarySkills": ["communication", "data_interpretation"],
-          "followUpPrompt": "What would you leave out so your main finding does not get buried?"
+          "options": [
+            "Lead with the single clearest takeaway, show one clean chart, and end with two practical next steps.",
+            "Translate the numbers into plain language tied directly to the decision the officers need to make.",
+            "Keep the detailed tables in a backup slide so the main talk stays focused and scannable."
+          ],
+          "followUpPrompt": "What would you leave out so your main finding does not get buried?",
+          "followUpOptions": [
+            "Skip raw spreadsheet steps and minor decimals unless someone specifically asks for them.",
+            "Avoid crowding the slide with five charts when one well-labeled visual tells the story.",
+            "Focus on patterns that change a decision rather than listing every survey question."
+          ]
         },
         {
           "id": "da_q4",
           "index": 4,
-          "prompt": "How do you double-check numbers or facts in a report before sharing them with a teacher or group?",
+          "prompt": "How do you double-check numbers and formulas in a report before sharing it with a teacher or group?",
           "primarySkills": ["data_interpretation", "planning"],
-          "followUpPrompt": "What would you do if one number looked unusually high compared to all the rest?"
+          "options": [
+            "Verify totals add up to 100%, spot-check a few rows by hand, and scan for unusual outliers.",
+            "Re-check formula ranges to make sure no rows were accidentally left out or double-counted.",
+            "Have a teammate read the summary chart and verify the caption matches the numbers."
+          ],
+          "followUpPrompt": "What would you do if one number looked unusually high compared to the rest?",
+          "followUpOptions": [
+            "Trace it back to the raw entry to check for a typo or duplicate before deciding whether to keep it.",
+            "Check whether a real event caused the spike and note it clearly in the report.",
+            "Compare the average with the median so one extreme entry does not distort the takeaway."
+          ]
         },
         {
           "id": "da_q5",
           "index": 5,
-          "prompt": "Imagine a teammate wants to ignore survey comments that disagree with the group's favorite idea. How would you respond?",
+          "prompt": "A teammate wants to ignore survey comments that disagree with the group's favorite idea. How do you respond?",
           "primarySkills": ["teamwork", "communication", "data_interpretation"],
-          "followUpPrompt": "How could you present those dissenting comments constructively so the group still moves forward?"
+          "options": [
+            "Explain gently that including opposing feedback makes our plan stronger and keeps our report trustworthy.",
+            "Group the dissenting comments by theme so the team can see whether a simple tweak addresses them.",
+            "Present both the majority preference and the main concern fairly so the group makes an informed choice."
+          ],
+          "followUpPrompt": "How can you share critical feedback constructively so teammates do not get discouraged?",
+          "followUpOptions": [
+            "Frame critical comments as opportunities to improve the idea before launch rather than rejections.",
+            "Pair each concern with one realistic suggestion we can discuss together.",
+            "Focus on what the survey data shows rather than blaming anyone's proposal."
+          ]
         },
         {
           "id": "da_q6",
           "index": 6,
-          "prompt": "Tell me about how you would organize tasks if you had to collect responses, clean a spreadsheet, and create slides with two classmates in one week.",
+          "prompt": "You and two classmates have one week to collect survey responses, clean a spreadsheet, and build slides. How do you organize the work?",
           "primarySkills": ["planning", "teamwork"],
-          "followUpPrompt": "How would you keep track of who is working on the latest version of the file?"
+          "options": [
+            "Split clear stages with mini-deadlines: collect by Day 3, clean on Day 4, chart and review on Days 5–6.",
+            "Assign clear owners for collection, cleanup, and slides while keeping one shared checklist.",
+            "Agree early on column names and file naming so cleanup does not block slide creation."
+          ],
+          "followUpPrompt": "How would you keep track of who is working on the latest version of the file?",
+          "followUpOptions": [
+            "Use one shared cloud document or dated version names and post a short note when updating it.",
+            "Keep one locked raw-data tab and one working tab so nobody overwrites original entries.",
+            "Check in briefly before editing the final deck so changes do not collide."
+          ]
         },
         {
           "id": "da_q7",
           "index": 7,
-          "prompt": "If someone asks you to learn a new spreadsheet function or simple charting tool for an assignment, what is your usual approach?",
+          "prompt": "You are asked to use a spreadsheet formula or charting tool you have never used before. How do you learn it?",
           "primarySkills": ["technical_reasoning", "problem_solving"],
-          "followUpPrompt": "How would you verify that your new formula or chart is showing the right result?"
+          "options": [
+            "Try the formula on a tiny 5-row test table where I already know the right answer by hand.",
+            "Look up a concise example in the help docs and test how each parameter changes the output.",
+            "Ask a classmate to walk through one example, then practice applying it to our dataset myself."
+          ],
+          "followUpPrompt": "How do you verify your new formula or chart is showing the right result?",
+          "followUpOptions": [
+            "Hand-calculate two sample rows and compare them against the formula output.",
+            "Check axis labels, totals, and filters so the chart matches the summary table.",
+            "Test what happens when a row is blank or zero so the formula does not silently break."
+          ]
         }
       ]
     },
     {
       "careerId": "cloud_support_associate",
-      "openingDialogue": "Hello and welcome to Ulap Cloud Services! I'm Bea. This is a friendly practice simulation — you don't need cloud server experience. Tell me how you help people and work through technical hiccups.",
-      "closingDialogue": "Thank you for walking through those situations with me! Let's look at your practice skills snapshot and possible role matches.",
+      "openingDialogue": "Hello! I'm Bea from Ulap Cloud Services. No cloud server background needed — choose an approach or type your own response.",
+      "closingDialogue": "Thank you for walking through those support scenarios with me! Let's look at your skills snapshot.",
       "questions": [
         {
           "id": "cl_q1",
           "index": 1,
-          "prompt": "Imagine students cannot log into the online enrollment portal 30 minutes before a deadline, and someone messages you feeling very stressed. How would you reply first?",
+          "prompt": "Students cannot log into the online enrollment portal 30 minutes before a deadline, and someone messages you feeling stressed. How do you reply first?",
           "primarySkills": ["user_focus", "communication"],
-          "followUpPrompt": "What short details would you ask them for so you can start checking the issue right away?"
+          "options": [
+            "Acknowledge their stress calmly, assure them we are checking the login issue right now, and ask for the error text.",
+            "Check the portal status dashboard immediately while sending a quick reassurance that they are heard.",
+            "Let them know if others are affected too and promise a clear follow-up update within a few minutes."
+          ],
+          "followUpPrompt": "What short details would you ask them for so you can start troubleshooting immediately?",
+          "followUpOptions": [
+            "The exact error message, which browser or device they use, and the time it happened.",
+            "Whether the page times out completely or rejects their login credentials.",
+            "Whether classmates on the same network are seeing the same error."
+          ]
         },
         {
           "id": "cl_q2",
           "index": 2,
-          "prompt": "A classmate says 'the website is broken.' What specific questions would you ask to figure out whether the issue is on their device, their internet, or the website itself?",
+          "prompt": "A classmate says 'the website is broken.' What questions help you tell if the problem is their device, internet, or the site itself?",
           "primarySkills": ["technical_reasoning", "problem_solving", "user_focus"],
-          "followUpPrompt": "If it turns out only one browser has the problem, what would you suggest they try?"
+          "options": [
+            "Ask if other websites load, what exact error appears, and whether it works in another browser.",
+            "Test opening the site from my own device and check if the service status page shows an outage.",
+            "Walk them step by step: check Wi-Fi, try an incognito window, and note the exact page failing."
+          ],
+          "followUpPrompt": "If only one browser shows the issue, what would you suggest trying?",
+          "followUpOptions": [
+            "Try an incognito window or clear cached site data, and check if an extension is blocking it.",
+            "Use a different supported browser temporarily so they can finish their task while we log the bug.",
+            "Check if the browser needs an update and note the version for the dev team."
+          ]
         },
         {
           "id": "cl_q3",
           "index": 3,
-          "prompt": "Suppose an online service slows down during peak hours, and you have a troubleshooting checklist. Why would you follow the steps in order instead of restarting everything right away?",
+          "prompt": "An online service slows down during peak hours and you have a troubleshooting checklist. Why follow the steps in order instead of restarting everything right away?",
           "primarySkills": ["technical_reasoning", "risk_awareness", "problem_solving"],
-          "followUpPrompt": "When would you decide it is time to ask a senior teammate for help?"
+          "options": [
+            "Restarting blindly can kick active users offline and wipe diagnostic logs needed to find the real cause.",
+            "Following the checklist narrows down whether the bottleneck is traffic, database load, or a stuck process.",
+            "Ordered steps reduce the risk of making a partial slowdown turn into a full outage."
+          ],
+          "followUpPrompt": "When would you decide it is time to escalate to a senior engineer?",
+          "followUpOptions": [
+            "As soon as standard checklist steps do not restore health or signs point to a deeper server failure.",
+            "Immediately if the outage impacts critical users and requires permissions I do not have.",
+            "After gathering exact timestamps, error codes, and steps already tried so the handoff is fast."
+          ]
         },
         {
           "id": "cl_q4",
           "index": 4,
-          "prompt": "While an outage is still being investigated and you do not know the exact fix time yet, how would you update the users who are waiting?",
+          "prompt": "An outage is still being investigated and you do not have an exact fix time yet. How do you update waiting users?",
           "primarySkills": ["communication", "user_focus"],
-          "followUpPrompt": "How often should you send updates while the team is still working on the fix?"
+          "options": [
+            "Share honestly what is affected, confirm the team is investigating, and state when the next update will arrive.",
+            "Avoid guessing a fake fix time; instead share any safe workaround and promise regular updates.",
+            "Keep the message short, calm, and jargon-free so stressed users immediately know what to expect."
+          ],
+          "followUpPrompt": "How often should you post updates while the issue is still active?",
+          "followUpOptions": [
+            "Every 15–30 minutes during an urgent outage, even if just to confirm investigation is ongoing.",
+            "Whenever there is a meaningful change, plus on the promised check-in schedule so users aren't left guessing.",
+            "Right away once the service recovers, followed by a brief confirmation that everything is stable."
+          ]
         },
         {
           "id": "cl_q5",
           "index": 5,
-          "prompt": "Five different support messages arrive at the same time — ranging from a login outage for an entire class to a single color typo on an info page. How would you organize which ones to handle first?",
+          "prompt": "Five support messages arrive at once — from a login outage for an entire class to a small color typo on an info page. How do you prioritize?",
           "primarySkills": ["planning", "user_focus", "problem_solving"],
-          "followUpPrompt": "How would you make sure the smaller requests do not get forgotten later?"
+          "options": [
+            "Handle high-impact blockers affecting many users first, then individual blockers, and log minor cosmetic items.",
+            "Send quick acknowledgments so nobody feels ignored, then focus full attention on the class-wide login outage.",
+            "Group duplicate reports of the same outage into one incident ticket so work stays organized."
+          ],
+          "followUpPrompt": "How do you make sure the smaller requests do not get forgotten later?",
+          "followUpOptions": [
+            "Log every request into the ticket list with a clear priority tag and review lower items after the outage clears.",
+            "Set a reminder or assign lower-priority items to the daily backlog once urgent issues are resolved.",
+            "Reply to the small request once logged so the reporter knows it is queued."
+          ]
         },
         {
           "id": "cl_q6",
           "index": 6,
-          "prompt": "Tell me how you would coordinate with a teammate who handles the server side while you communicate with affected users.",
+          "prompt": "How would you coordinate with a backend teammate fixing the server while you handle messages from affected users?",
           "primarySkills": ["teamwork", "communication"],
-          "followUpPrompt": "What information would you pass to them so they don't have to ask the user the same questions twice?"
+          "options": [
+            "Collect clear error codes and user patterns into one concise summary so the engineer isn't interrupted repeatedly.",
+            "Agree on a quick check-in rhythm so my user updates stay accurate without distracting their fix.",
+            "Translate their technical progress into plain-language updates users can easily understand."
+          ],
+          "followUpPrompt": "What information helps an engineer most during a handoff?",
+          "followUpOptions": [
+            "Exact timestamps, affected URLs, sample error codes, and how many users are seeing the issue.",
+            "Steps already ruled out and whether the issue affects everyone or a specific group.",
+            "A clear summary of recent changes or deployments around the time errors began."
+          ]
         },
         {
           "id": "cl_q7",
           "index": 7,
-          "prompt": "Once a service problem is finally solved, what simple step could help the team fix it faster if it happens again next month?",
+          "prompt": "Once a service problem is finally fixed, what simple step helps the team solve it faster if it happens again next month?",
           "primarySkills": ["planning", "technical_reasoning"],
-          "followUpPrompt": "What key details should be written down in that note or guide?"
+          "options": [
+            "Write a short runbook note covering symptoms, root cause, and the exact steps that restored service.",
+            "Share a brief team recap so everyone learns the fix and knows what warning signs to monitor.",
+            "Add a quick check or alert rule to catch the slowdown earlier next time."
+          ],
+          "followUpPrompt": "What key details belong in a short troubleshooting note?",
+          "followUpOptions": [
+            "Symptom, how to confirm the cause, step-by-step fix, and who to contact if it recurs.",
+            "Commands or dashboard links checked, plus what did NOT work so others save time.",
+            "A plain-language summary plus a reusable user status message template."
+          ]
         }
       ]
     },
     {
       "careerId": "it_project_coordinator",
-      "openingDialogue": "Hi, welcome to Tulay Project Works! I'm Joy. This is a practice interview — school group projects and club events are great examples to draw from. Just answer in your own words!",
-      "closingDialogue": "Awesome conversation! Let's check out what skills came through in your answers and see which roles fit best.",
+      "openingDialogue": "Hi! I'm Joy from Tulay Project Works. Group projects and school org activities are great examples here — pick an approach or write your own answer.",
+      "closingDialogue": "Awesome conversation! Let's look at the skills that stood out in your responses.",
       "questions": [
         {
           "id": "pc_q1",
           "index": 1,
-          "prompt": "At the start of a four-week group IT project, how would you help your team divide tasks and set deadlines so everyone knows what to do?",
+          "prompt": "At the start of a four-week group IT project, how would you help the team divide tasks and set deadlines?",
           "primarySkills": ["planning", "teamwork", "leadership"],
-          "followUpPrompt": "How would you handle tasks that depend on another teammate finishing their part first?"
+          "options": [
+            "Break the project into small tasks on a shared board, match owners to strengths, and set weekly milestones.",
+            "Discuss everyone's availability and skills first so tasks are divided fairly with realistic dates.",
+            "Map which tasks must finish first before others can start, then schedule buffer time before final demo."
+          ],
+          "followUpPrompt": "How would you handle tasks that depend on another teammate finishing their part first?",
+          "followUpOptions": [
+            "Flag dependencies clearly on the board and schedule earlier mini-deadlines for blocking tasks.",
+            "Help the waiting teammate work on an independent task or mock interface in the meantime.",
+            "Check in early with the owner of the blocking task so delays never surprise the group."
+          ]
         },
         {
           "id": "pc_q2",
           "index": 2,
-          "prompt": "Imagine two important tasks in your team's project are suddenly delayed right before a milestone. How would you respond?",
+          "prompt": "Two important tasks in your team's project suddenly slip behind schedule right before a milestone. How do you respond?",
           "primarySkills": ["planning", "problem_solving", "leadership"],
-          "followUpPrompt": "How would you explain the adjustment to your adviser or client without causing panic?"
+          "options": [
+            "Check which delayed task blocks others, prioritize the critical path, and pause lower-priority extras.",
+            "Hold a short, supportive check-in with the team to uncover blockers and see who can pair or help.",
+            "Assess what can realistically finish on time, then prepare an honest update with options for the adviser."
+          ],
+          "followUpPrompt": "How would you explain a schedule adjustment to an adviser or client calmly?",
+          "followUpOptions": [
+            "State clearly what is on track, which item slipped, why, and our concrete recovery plan.",
+            "Propose a clean core demo on schedule while moving optional polish to the next milestone.",
+            "Bring facts and revised dates rather than waiting until the last minute."
+          ]
         },
         {
           "id": "pc_q3",
           "index": 3,
-          "prompt": "One teammate has been quiet in the group chat for several days and has not submitted their part. How would you check in with them?",
+          "prompt": "A teammate has been quiet in the group chat for several days and has not submitted their part. How do you check in?",
           "primarySkills": ["communication", "teamwork", "leadership"],
-          "followUpPrompt": "If they tell you they are stuck on a technical part, what would you do next?"
+          "options": [
+            "Message them privately in a friendly tone to ask if everything is okay or if they hit a blocker.",
+            "Offer a quick 10-minute call to break their task into smaller steps or pair them with another member.",
+            "Clarify the upcoming deadline kindly and ask what support they need so the team can plan ahead."
+          ],
+          "followUpPrompt": "If they tell you they are stuck on a technical part, what do you do next?",
+          "followUpOptions": [
+            "Pair them with a teammate comfortable in that area or swap a piece so nobody stays stuck alone.",
+            "Help them narrow down the exact question to ask our instructor or troubleshoot together.",
+            "Update the task board transparently and adjust dependent dates if needed."
+          ]
         },
         {
           "id": "pc_q4",
           "index": 4,
-          "prompt": "During a group meeting, two teammates keep debating small design details and time is running out. How would you keep the meeting productive?",
+          "prompt": "During a team meeting, two teammates keep debating minor design details and time is running out. How do you keep things productive?",
           "primarySkills": ["leadership", "communication", "planning"],
-          "followUpPrompt": "How would you make sure both teammates still feel heard?"
+          "options": [
+            "Acknowledge both ideas, remind the group of the agenda, and time-box a quick vote or follow-up.",
+            "Park the minor detail on a 'later' list so we finish decisions blocking this week's work first.",
+            "Summarize what both teammates agree on, then propose trying the simpler option for this sprint."
+          ],
+          "followUpPrompt": "How do you make sure both teammates still feel heard?",
+          "followUpOptions": [
+            "Write both viewpoints in the meeting notes and revisit the parked detail if time allows later.",
+            "Give each person one minute to state their main reason before deciding together.",
+            "Thank both for caring about quality while keeping our shared deadline front and center."
+          ]
         },
         {
           "id": "pc_q5",
           "index": 5,
-          "prompt": "How would you track progress across five teammates without having to ask everyone 'are you done yet?' every hour?",
+          "prompt": "How would you track progress across five teammates without messaging 'are you done yet?' every hour?",
           "primarySkills": ["planning", "technical_reasoning"],
-          "followUpPrompt": "What would you put on a simple shared task board so anyone can see project status in ten seconds?"
+          "options": [
+            "Use a simple shared Kanban board (To Do, Doing, Blocked, Done) updated before quick check-ins.",
+            "Agree on a short async status post twice a week: done, next up, and any blockers.",
+            "Set clear mini-deliverables so progress is visible naturally without micromanaging."
+          ],
+          "followUpPrompt": "What belongs on a shared task board so anyone sees project health in ten seconds?",
+          "followUpOptions": [
+            "Task name, owner, due date, priority, and a clear Blocked or Delayed tag when help is needed.",
+            "Simple status columns plus notes on which tasks depend on another item.",
+            "Current week's milestone goal pinned right at the top of the board."
+          ]
         },
         {
           "id": "pc_q6",
           "index": 6,
-          "prompt": "Suppose your project adviser asks for an extra feature two days before the final demo. How would you evaluate that request with your team?",
+          "prompt": "Your project adviser asks for an extra feature two days before final demo. How do you evaluate the request with your team?",
           "primarySkills": ["planning", "risk_awareness", "communication"],
-          "followUpPrompt": "If the team cannot safely finish the extra feature in time, how would you reply to the adviser?"
+          "options": [
+            "Check with the team how long it takes and whether it risks breaking working features before committing.",
+            "Weigh whether a lightweight version fits safely or if it should be presented as a planned next-step feature.",
+            "Discuss trade-offs openly with the team, then reply clearly to the adviser with realistic options."
+          ],
+          "followUpPrompt": "If the team cannot safely finish the extra feature in time, how do you reply to the adviser?",
+          "followUpOptions": [
+            "Explain respectfully that protecting the core demo's stability comes first, and show a mockup or plan for the addition.",
+            "Share the exact effort estimate and ask if they prefer swapping an existing lower-priority item instead.",
+            "Thank them for the suggestion and document it clearly in our roadmap for the next iteration."
+          ]
         },
         {
           "id": "pc_q7",
           "index": 7,
-          "prompt": "After a project finishes, how could a short team recap help everyone do even better on the next project?",
+          "prompt": "After a project finishes, how does a short team recap help everyone do better next time?",
           "primarySkills": ["teamwork", "communication", "leadership"],
-          "followUpPrompt": "What two simple questions would you ask the team during that recap?"
+          "options": [
+            "It celebrates what went well and turns communication or scheduling hiccups into better habits.",
+            "Writing down two or three lessons learned stops the team from repeating the same last-minute rush.",
+            "It gives quieter teammates a safe space to share ideas on how the group can collaborate smoothly."
+          ],
+          "followUpPrompt": "What two simple questions would you ask the team during that recap?",
+          "followUpOptions": [
+            "What worked really well that we should keep doing, and what one thing should we improve next time?",
+            "Where did we get stuck the longest, and how could we spot that blocker earlier?",
+            "Did everyone feel clear on their tasks and supported when they needed help?"
+          ]
         }
       ]
     }

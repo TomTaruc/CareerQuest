@@ -1,74 +1,130 @@
 {
-  "schemaVersion": 1,
-  "contentVersion": "1.0.0",
-  "disclaimer": "This roadmap is a starting guide for learning and career exploration. It does not guarantee employment, salaries, promotions, or fixed timelines.",
+  "schemaVersion": 2,
+  "contentVersion": "1.1.0",
+  "disclaimer": "This roadmap is a practical learning guide for career exploration. It does not guarantee employment, salaries, or fixed timelines.",
   "roadmaps": [
     {
       "careerId": "software_developer",
       "careerName": "Software Developer",
-      "overview": "Software developers design, build, test, and maintain applications that help people solve everyday problems. Early growth comes from writing small, working programs regularly and learning to debug patiently.",
-      "keySkills": [
-        "problem_solving",
-        "technical_reasoning",
-        "teamwork",
-        "communication",
-        "planning"
+      "overview": "Software developers design, build, test, and maintain applications. Progress comes from mastering programming fundamentals, version control, real application architecture, and collaborative engineering habits.",
+      "keySkills": ["problem_solving", "technical_reasoning", "teamwork", "communication", "planning"],
+      "stages": [
+        {
+          "stageNumber": 1,
+          "title": "Programming Foundations",
+          "explanation": "Build a solid grasp of variables, control flow, functions, data structures, object-oriented programming, and reading stack traces.",
+          "objective": "Write clean, modular programs and debug errors systematically.",
+          "tools": "Python, C#, Java, or JavaScript; VS Code or Visual Studio",
+          "exercise": "Build a console-based student grade or budget tracker with input validation and simple unit tests."
+        },
+        {
+          "stageNumber": 2,
+          "title": "Software Development Tools",
+          "explanation": "Learn how developers track code changes, collaborate safely on branches, inspect variables with a debugger, and write repeatable tests.",
+          "objective": "Manage code cleanly using version control and automated checks.",
+          "tools": "Git, GitHub, built-in IDE debugger, pytest / NUnit / Jest",
+          "exercise": "Publish a small project on GitHub using feature branches, clear commit messages, and a readable README."
+        },
+        {
+          "stageNumber": 3,
+          "title": "Application & API Development",
+          "explanation": "Connect user interfaces to backend logic and persistent storage using HTTP/REST APIs, relational databases, and basic authentication concepts.",
+          "objective": "Build an end-to-end app that creates, reads, updates, and deletes data safely.",
+          "tools": "HTML/CSS/JS, FastAPI or ASP.NET Core, SQL (SQLite / PostgreSQL), JSON",
+          "exercise": "Build a small campus task-tracker web app with a REST API and SQL database."
+        },
+        {
+          "stageNumber": 4,
+          "title": "Software Engineering Practice",
+          "explanation": "Focus on maintainable code organization, error handling, peer code reviews, basic deployment, and clear project documentation.",
+          "objective": "Ship a polished portfolio application ready to explain in interviews.",
+          "tools": "Automated tests, code review checklists, static web or cloud sandbox hosting",
+          "exercise": "Deploy one complete personal or team project and write a 1-page architecture and testing summary."
+        }
       ],
       "skillsToDevelop": [
-        "Breaking features into small, testable steps",
-        "Reading error messages and debugging systematically",
-        "Version control basics (branches, commits, and code reviews)",
-        "Writing clean, readable code that teammates can understand"
+        "Programming logic, data structures, and systematic debugging",
+        "Git branching, pull requests, and peer code reviews",
+        "REST API design and relational database (SQL) basics",
+        "Writing automated unit tests and clear technical documentation"
       ],
       "practiceActivities": [
-        "Build one small utility program per week (such as a grade calculator or class schedule reminder) and add simple test cases.",
-        "Practice reading someone else's code in a class group project and leaving constructive review notes.",
-        "Keep a short debugging journal noting a bug you hit, what caused it, and how you fixed it."
+        "Solve small coding problems weekly by writing out test cases before coding.",
+        "Review a classmate's pull request and leave clear, constructive suggestions.",
+        "Keep a short debugging log noting bug symptoms, root causes, and fixes."
       ],
       "suggestedProjects": [
-        "A personal or campus task tracker with search and category filters.",
-        "A small student budget or baon tracker web or desktop app.",
-        "A collaborative group project using shared version control and a clear issue list."
+        "Campus Task & Deadline Tracker (Frontend + REST API + SQLite)",
+        "Student Budget / Baon Tracker with category summaries and tests",
+        "Group capstone module managed with Git branches and issue tracking"
       ],
       "entryLevelRoles": [
         "Junior Software Developer",
+        "Junior Web or Application Developer",
         "Software Engineering Intern",
-        "Web or Application Developer (Entry-Level)",
         "Junior QA / Test Automation Associate"
       ],
-      "longTermDirection": "Build confidence shipping real features with a team, deepen system design and testing habits, and gradually grow toward Mid-Level Developer, Senior Software Engineer, or Tech Lead.",
+      "longTermDirection": "Grow from shipping guided features to designing reliable systems as a Software Engineer, Full-Stack Developer, Backend/Frontend Specialist, or Tech Lead.",
       "nextSteps": [
-        "Pick one language already taught in your classes and build a complete mini-project from start to finish.",
-        "Practice explaining one of your projects in three clear sentences: problem, approach, and what you learned.",
-        "Try another booth in CareerQuest to see how developers collaborate with analysts, security, cloud, and project coordinators."
+        "Choose one language from your coursework and complete Stage 1's mini-project this week.",
+        "Practice explaining one project clearly: problem solved, tools used, and one bug you fixed.",
+        "Explore IT Project Coordinator or Cloud Support to see how developers partner with other teams."
       ]
     },
     {
       "careerId": "cybersecurity_analyst",
       "careerName": "Cybersecurity Analyst",
-      "overview": "Cybersecurity analysts protect accounts, systems, and data by monitoring alerts, spotting risks early, and helping people follow safe digital practices. Curiosity, careful documentation, and ethics are essential foundations.",
-      "keySkills": [
-        "risk_awareness",
-        "technical_reasoning",
-        "problem_solving",
-        "communication",
-        "planning"
+      "overview": "Cybersecurity analysts protect accounts, networks, and data by monitoring alerts, investigating unusual events, and communicating risks clearly. Strong fundamentals in networking, operating systems, and ethical defensive practice come first.",
+      "keySkills": ["risk_awareness", "technical_reasoning", "problem_solving", "communication", "planning"],
+      "stages": [
+        {
+          "stageNumber": 1,
+          "title": "Networking & Operating System Fundamentals",
+          "explanation": "Understand how computers communicate over TCP/IP, DNS, HTTP/HTTPS, ports, and how Windows and Linux manage users, processes, and file permissions.",
+          "objective": "Explain how normal network traffic and OS accounts behave so anomalies stand out.",
+          "tools": "Windows Event Viewer, Linux terminal (bash), ip/netstat/ping/nslookup",
+          "exercise": "Set up a local Linux virtual machine and practice checking users, file permissions, and running services."
+        },
+        {
+          "stageNumber": 2,
+          "title": "Core Security Principles & Account Hygiene",
+          "explanation": "Learn the CIA triad (Confidentiality, Integrity, Availability), least privilege, authentication, phishing analysis, and common web/account risks.",
+          "objective": "Identify everyday security risks and recommend practical, low-friction safeguards.",
+          "tools": "Password managers, 2FA/MFA concepts, OWASP beginner references",
+          "exercise": "Create a concise 1-page phishing and account-safety checklist for a student organization."
+        },
+        {
+          "stageNumber": 3,
+          "title": "Log Analysis & Security Monitoring",
+          "explanation": "Practice reading authentication logs, web server logs, and alert dashboards to separate harmless noise from genuine suspicious patterns.",
+          "objective": "Trace an event timeline from raw log entries without jumping to assumptions.",
+          "tools": "Log inspection CLI tools (grep/PowerShell), SIEM dashboard concepts, Wireshark (on your own local lab)",
+          "exercise": "Inspect a sample failed-login log file in a safe sandbox and write a short timeline of suspicious events."
+        },
+        {
+          "stageNumber": 4,
+          "title": "Incident Response & Defensive Practice",
+          "explanation": "Learn structured incident-response phases (Prepare, Detect, Contain, Recover, Review) and practice clear, calm incident reporting.",
+          "objective": "Document findings factually and follow safe escalation playbooks.",
+          "tools": "Authorized defensive practice labs, incident report templates",
+          "exercise": "Write a structured mock incident summary for a simulated compromised student-org account."
+        }
       ],
       "skillsToDevelop": [
-        "Understanding common account and phishing risks",
-        "Basic networking and operating-system fundamentals",
-        "Reading logs and distinguishing normal vs. unusual activity",
-        "Writing concise, factual incident summaries for non-technical readers"
+        "TCP/IP networking, DNS, HTTP/HTTPS, and port fundamentals",
+        "Linux and Windows command-line & permission administration",
+        "Reading system/auth logs and spotting anomalous patterns",
+        "Writing calm, factual incident reports for non-technical audiences"
       ],
       "practiceActivities": [
-        "Audit your own personal accounts for unique passwords, password managers, and two-factor authentication.",
-        "Practice reviewing sample suspicious messages (in safe classroom exercises) and listing the exact warning signs.",
-        "Write a one-page digital safety guide for classmates or a student organization."
+        "Audit your own personal accounts for unique passwords and two-factor authentication.",
+        "Practice analyzing sample phishing headers in classroom or authorized lab exercises.",
+        "Document troubleshooting timelines clearly whenever diagnosing a computer issue."
       ],
       "suggestedProjects": [
-        "A student-friendly phishing awareness checklist or interactive quiz for a school org.",
-        "A basic home-lab log analysis notebook documenting normal vs. simulated failed-login patterns on your own test machine.",
-        "A simple password-hygiene and account-recovery guide for small campus teams."
+        "Student Organization Digital Safety & Phishing Awareness Guide",
+        "Local Home-Lab Authentication Log Analysis Notebook (using your own test VM)",
+        "Incident Triage Playbook & Checklist for a fictional campus web portal"
       ],
       "entryLevelRoles": [
         "Junior Security Operations Center (SOC) Analyst",
@@ -76,39 +132,67 @@
         "IT Security Support Associate",
         "Junior Risk & Compliance Assistant"
       ],
-      "longTermDirection": "Strengthen core networking and incident-response fundamentals, gain hands-on monitoring experience, and explore specializations such as Incident Responder, Security Engineer, or Governance & Risk Analyst.",
+      "longTermDirection": "Build hands-on monitoring and triage judgment, then specialize in Incident Response, Security Engineering, Cloud Security, or Governance & Risk.",
       "nextSteps": [
-        "Strengthen your fundamentals in how computers, browsers, and networks communicate.",
-        "Practice documenting steps clearly whenever you troubleshoot a technical issue.",
-        "Explore the Cloud Support Associate booth to see how infrastructure reliability and security connect."
+        "Spend one week practicing basic Linux commands and inspecting how local network requests work.",
+        "Always practice strictly on your own lab machines or explicitly authorized learning environments.",
+        "Explore Cloud Support Associate to see how operations and security teams respond together."
       ]
     },
     {
       "careerId": "data_analyst",
       "careerName": "Data Analyst",
-      "overview": "Data analysts turn raw records and surveys into clear insights that guide better decisions. Strong analysts combine careful data-cleaning habits with clear, honest storytelling.",
-      "keySkills": [
-        "data_interpretation",
-        "communication",
-        "problem_solving",
-        "technical_reasoning",
-        "planning"
+      "overview": "Data analysts clean messy datasets, uncover reliable patterns, and turn numbers into clear visual stories that support better decisions.",
+      "keySkills": ["data_interpretation", "communication", "problem_solving", "technical_reasoning", "planning"],
+      "stages": [
+        {
+          "stageNumber": 1,
+          "title": "Spreadsheet Analysis & Data Cleaning",
+          "explanation": "Master sorting, filtering, lookup formulas, pivot tables, duplicate removal, and handling missing or inconsistent values cleanly.",
+          "objective": "Turn a messy raw spreadsheet into an accurate, audit-ready summary.",
+          "tools": "Microsoft Excel or Google Sheets (Pivot Tables, XLOOKUP, IF/SUMIFS)",
+          "exercise": "Clean a 200-row sample survey sheet, document every fix, and build a clean summary tab."
+        },
+        {
+          "stageNumber": 2,
+          "title": "SQL & Structured Querying",
+          "explanation": "Learn how to retrieve, filter, aggregate, and join tables stored in relational databases using SQL.",
+          "objective": "Answer multi-table business questions accurately with SELECT, GROUP BY, and JOIN queries.",
+          "tools": "SQL (SQLite, PostgreSQL, or MySQL)",
+          "exercise": "Write 10 SQL queries exploring a sample student-enrollment or store-sales database."
+        },
+        {
+          "stageNumber": 3,
+          "title": "Descriptive Statistics & Python Analysis",
+          "explanation": "Understand averages vs. medians, distributions, outliers, percentages, and repeatable data workflows using Python notebooks.",
+          "objective": "Perform reproducible exploratory data analysis (EDA) without misleading averages.",
+          "tools": "Python, pandas, Jupyter Notebook",
+          "exercise": "Load a CSV dataset in pandas, check missing values and outliers, and summarize three key patterns."
+        },
+        {
+          "stageNumber": 4,
+          "title": "Data Visualization & Storytelling",
+          "explanation": "Choose the right chart for the question, keep axes honest, and write clear executive takeaways for non-data readers.",
+          "objective": "Build a clean dashboard and explain actionable insights in under two minutes.",
+          "tools": "Power BI, Looker Studio, Tableau Public, or matplotlib",
+          "exercise": "Create a 1-page interactive dashboard analyzing campus study-space or budget data with 3 written recommendations."
+        }
       ],
       "skillsToDevelop": [
-        "Cleaning messy tables (duplicates, missing values, inconsistent labels)",
-        "Spreadsheet formulas, pivot tables, and basic SQL queries",
-        "Choosing simple, accurate charts that avoid misleading visuals",
-        "Summarizing key takeaways for people who are not data specialists"
+        "Spreadsheet formulas, pivot tables, and disciplined data cleaning",
+        "SQL querying (filtering, aggregations, joins)",
+        "Descriptive statistics and Python/pandas exploratory analysis",
+        "Clear chart design and concise stakeholder storytelling"
       ],
       "practiceActivities": [
-        "Take a small public or class-project dataset, list three data-quality issues, and document how you cleaned them.",
-        "Create one summary chart and write a three-sentence explanation a busy student leader can understand in 30 seconds.",
-        "Practice questioning averages by checking ranges, counts, and outliers."
+        "Take a small public or school dataset, list three data-quality issues, and record how you fixed them.",
+        "Summarize a chart in three plain sentences: what changed, why it matters, and what to check next.",
+        "Always check sample size, blanks, and medians alongside averages."
       ],
       "suggestedProjects": [
-        "A campus event feedback analysis turning student survey responses into clear recommendations.",
-        "A personal study-habit or expense tracker analyzed over one month with clean visual summaries.",
-        "A small fictional store inventory and sales trend dashboard built in a spreadsheet."
+        "Campus Event Feedback Analysis & Actionable Recommendation Deck",
+        "Personal 30-Day Expense or Study-Habit Dashboard (Sheets or Power BI)",
+        "Exploratory SQL + Python Notebook on a public Philippine open dataset"
       ],
       "entryLevelRoles": [
         "Junior Data Analyst",
@@ -116,39 +200,67 @@
         "Reporting & Operations Analyst (Entry-Level)",
         "Data Operations Associate"
       ],
-      "longTermDirection": "Build a portfolio of clean, honest analyses, strengthen SQL and visualization skills, and grow toward Senior Data Analyst, Analytics Engineer, or Product/Business Analyst.",
+      "longTermDirection": "Develop strong SQL, visualization, and domain-questioning skills to grow toward Senior Data Analyst, Analytics Engineer, or Business/Product Analyst.",
       "nextSteps": [
-        "Practice organizing one real spreadsheet cleanly with consistent column names and a short summary tab.",
-        "When you read a chart in the news, ask: What is missing, and what question does this actually answer?",
-        "Explore Software Developer or IT Project Coordinator to see how data guides engineering and project priorities."
+        "Organize one real spreadsheet this week with a raw tab, cleaned tab, and pivot summary.",
+        "Practice writing basic SELECT and GROUP BY queries on a small SQLite database.",
+        "Explore Software Developer or IT Project Coordinator to see how teams act on data insights."
       ]
     },
     {
       "careerId": "cloud_support_associate",
       "careerName": "Cloud Support Associate",
-      "overview": "Cloud support associates keep online services dependable and guide users calmly through technical disruptions. The role blends patient communication with structured troubleshooting across apps, accounts, and hosted systems.",
-      "keySkills": [
-        "user_focus",
-        "technical_reasoning",
-        "problem_solving",
-        "communication",
-        "teamwork"
+      "overview": "Cloud support associates keep hosted services reliable and guide users calmly through technical disruptions, combining clear communication with structured infrastructure troubleshooting.",
+      "keySkills": ["user_focus", "technical_reasoning", "problem_solving", "communication", "teamwork"],
+      "stages": [
+        {
+          "stageNumber": 1,
+          "title": "Networking, Web Requests & OS Basics",
+          "explanation": "Trace how a browser reaches a hosted service via DNS, HTTP status codes (200/404/500), TLS/HTTPS, and how Linux and Windows services run.",
+          "objective": "Isolate whether an issue is on the user's device, local network, browser, or hosted server.",
+          "tools": "Browser DevTools Network tab, curl, ping/nslookup, Linux CLI",
+          "exercise": "Inspect HTTP requests and status codes on a local web app using Browser DevTools and curl."
+        },
+        {
+          "stageNumber": 2,
+          "title": "Cloud Service Models & Core Building Blocks",
+          "explanation": "Understand IaaS/PaaS/SaaS, virtual machines, object storage, managed databases, identity & access management (IAM), and basic cost awareness.",
+          "objective": "Explain how common cloud services fit together and how least-privilege access works.",
+          "tools": "Free-tier cloud documentation, virtual machines, IAM role concepts, billing-alert awareness",
+          "exercise": "Draw a simple architecture diagram of how a student portal uses DNS, web hosting, API server, and storage."
+        },
+        {
+          "stageNumber": 3,
+          "title": "Monitoring, Logs & Structured Troubleshooting",
+          "explanation": "Use health dashboards, service metrics, and application logs to triage slowdowns and outages without blind restarts.",
+          "objective": "Follow a repeatable troubleshooting checklist and gather clean escalation evidence.",
+          "tools": "Server logs, uptime/health endpoints, basic shell scripting",
+          "exercise": "Run a local API locally, simulate an error, inspect server logs, and write a 5-step troubleshooting runbook."
+        },
+        {
+          "stageNumber": 4,
+          "title": "Incident Communication & Service Operations",
+          "explanation": "Practice writing calm, honest user status updates, prioritizing multi-user tickets, and maintaining clean handoffs to engineering teams.",
+          "objective": "Support stressed users effectively while keeping incident documentation accurate.",
+          "tools": "Ticketing workflows, status-update templates, post-incident review notes",
+          "exercise": "Write a 3-stage outage status update sequence (Investigating -> Identified -> Resolved) for a mock portal outage."
+        }
       ],
       "skillsToDevelop": [
-        "Structured troubleshooting (isolating device, network, browser, and server causes)",
-        "Basic concepts of web hosting, APIs, DNS, and service monitoring",
-        "Writing calm, clear status updates and step-by-step help guides",
-        "Prioritizing urgent outages while tracking smaller requests cleanly"
+        "Networking, DNS, HTTP status codes, and Linux administration basics",
+        "Cloud fundamentals (VMs, storage, IAM, monitoring, cost controls)",
+        "Structured log-first troubleshooting and clean ticket escalation",
+        "Calm, plain-language status updates and help-desk documentation"
       ],
       "practiceActivities": [
-        "Practice writing a short, friendly troubleshooting guide for a common school tech issue (such as Wi-Fi or portal login problems).",
-        "Simulate an outage update: write a 3-sentence status message that states what happened, what is being done, and when the next update arrives.",
-        "Whenever an app fails, practice noting exact error messages, browser versions, and steps to reproduce."
+        "Write a clear 1-page troubleshooting guide for a common campus Wi-Fi or portal login issue.",
+        "Practice deploying a tiny static site or API to a safe sandbox while tracking usage limits.",
+        "Whenever an app fails, record exact error text, browser version, and steps to reproduce."
       ],
       "suggestedProjects": [
-        "A mini help-desk FAQ and troubleshooting playbook for a student organization.",
-        "A static website or small class app deployed to a free hosting sandbox with a documented deployment checklist.",
-        "A simulated incident log showing how five sample user tickets are prioritized and resolved."
+        "Student Org IT Help-Desk Playbook & Troubleshooting Runbooks",
+        "Static Web App + Health-Check Monitor deployed in a safe free sandbox",
+        "Mock Incident Ticket Triage Log prioritizing 10 sample user reports"
       ],
       "entryLevelRoles": [
         "Cloud Support Associate",
@@ -156,39 +268,67 @@
         "IT Operations Intern",
         "Junior Application Support Specialist"
       ],
-      "longTermDirection": "Master user communication and core systems troubleshooting, learn automation and cloud infrastructure fundamentals, and progress toward Cloud Engineer, Site Reliability Engineer (SRE), or Systems Administrator.",
+      "longTermDirection": "Build dependable troubleshooting and cloud operations skills, then grow toward Cloud Engineer, Site Reliability Engineer (SRE), or Systems Administrator.",
       "nextSteps": [
-        "Learn how a web request travels from a browser to a server and back.",
-        "Practice turning technical fixes into plain-language steps anyone can follow.",
-        "Check out the Cybersecurity Analyst booth to see how support and security teams collaborate during incidents."
+        "Open Browser DevTools on any website today and inspect the Network tab status codes.",
+        "Always configure budget/cost awareness alerts whenever exploring cloud sandboxes.",
+        "Check out Cybersecurity Analyst to see how cloud support and security teams collaborate."
       ]
     },
     {
       "careerId": "it_project_coordinator",
       "careerName": "IT Project Coordinator",
-      "overview": "IT project coordinators help technical teams stay organized, spot delays early, and deliver work smoothly. They bridge communication between developers, analysts, advisers, and stakeholders.",
-      "keySkills": [
-        "planning",
-        "teamwork",
-        "communication",
-        "leadership",
-        "problem_solving"
+      "overview": "IT project coordinators keep technology teams aligned by organizing scope, tracking dependencies and risks, running focused check-ins, and keeping stakeholders informed.",
+      "keySkills": ["planning", "teamwork", "communication", "leadership", "problem_solving"],
+      "stages": [
+        {
+          "stageNumber": 1,
+          "title": "Project Scope & Work Breakdown",
+          "explanation": "Learn how to turn a broad project goal into clear deliverables, a Work Breakdown Structure (WBS), realistic task sizes, and assigned owners.",
+          "objective": "Break a multi-week student or IT project into clear, trackable tasks.",
+          "tools": "Work Breakdown Structure (WBS) templates, shared spreadsheets/docs",
+          "exercise": "Take a 4-week class project and break it into 12–15 clear tasks with owners and deliverables."
+        },
+        {
+          "stageNumber": 2,
+          "title": "Scheduling, Dependencies & Kanban Boards",
+          "explanation": "Map which tasks block others (critical path), set realistic milestones with buffer time, and track visual flow using Kanban columns.",
+          "objective": "Spot delays early before a blocked task stalls the entire team.",
+          "tools": "Kanban boards (Trello, GitHub Projects, Notion, or Jira basics), milestone timelines",
+          "exercise": "Set up a To Do / Doing / Blocked / Done board for a real or mock class project with dependency notes."
+        },
+        {
+          "stageNumber": 3,
+          "title": "Agile, Scrum & Risk Tracking Basics",
+          "explanation": "Understand short iterative sprints, brief daily stand-ups, sprint reviews, retrospectives, and maintaining a simple risk & issue log.",
+          "objective": "Facilitate short, focused team check-ins and track blockers proactively.",
+          "tools": "Sprint checklist, Risk & Issue register, meeting-notes template",
+          "exercise": "Run a 10-minute group stand-up and publish concise 3-bullet action notes afterward."
+        },
+        {
+          "stageNumber": 4,
+          "title": "Stakeholder Communication & Delivery Docs",
+          "explanation": "Practice writing crisp weekly status reports (Completed, Next Up, Risks/Help Needed), managing scope changes, and leading project recaps.",
+          "objective": "Communicate schedule trade-offs clearly without causing panic or surprises.",
+          "tools": "Weekly status report template, retrospective summary",
+          "exercise": "Write a 1-page weekly status update and a post-project lessons-learned summary for a group project."
+        }
       ],
       "skillsToDevelop": [
-        "Team communication and active listening",
-        "Task breakdown, scheduling, and tracking dependencies",
-        "Running short, focused check-ins with clear action items",
-        "Writing concise progress and risk updates for stakeholders"
+        "Defining clear scope and Work Breakdown Structures (WBS)",
+        "Tracking task dependencies, priorities, and Kanban workflows",
+        "Agile/Scrum ceremony fundamentals and risk/issue logging",
+        "Concise stakeholder updates and calm conflict facilitation"
       ],
       "practiceActivities": [
-        "Organize a small class project using a simple task board (To Do, Doing, Blocked, Done) and weekly progress updates.",
-        "Practice writing a 5-bullet weekly status summary: completed work, next priorities, and current blockers.",
-        "Volunteer to take meeting notes and follow up on action owners during a school org or group activity."
+        "Manage your next class project with a shared Kanban board and weekly 5-bullet updates.",
+        "Volunteer to capture clear meeting decisions and action owners for a school org.",
+        "Practice negotiating scope trade-offs when deadlines are tight."
       ],
       "suggestedProjects": [
-        "A complete project plan and sprint board for a capstone or course software project, including risk notes and milestones.",
-        "An event or hackathon coordination plan with timelines, assigned owners, and contingency steps.",
-        "A retrospective summary from a real group project highlighting what went well and what to improve next time."
+        "Complete Capstone Project Plan (WBS, Milestone Schedule, Kanban Board, Risk Log)",
+        "Campus Hackathon or Tech Event Coordination Runbook",
+        "Post-Project Retrospective & Process Improvement Report from a real class project"
       ],
       "entryLevelRoles": [
         "Project Assistant",
@@ -196,11 +336,11 @@
         "Project Management Office (PMO) Intern",
         "Junior Product or Delivery Coordinator"
       ],
-      "longTermDirection": "Build hands-on experience coordinating student and junior IT teams, learn structured delivery methods, and gradually explore IT Project Manager, Scrum Master, or Product Manager responsibilities.",
+      "longTermDirection": "Build practical delivery experience coordinating technical teams and gradually grow toward IT Project Manager, Scrum Master, or Product Manager.",
       "nextSteps": [
-        "Try the playable IT Project Coordinator trial mission if you have not completed it yet.",
-        "In your next group project, set up a simple shared task list on day one with clear owners and dates.",
-        "Explore another booth such as Software Developer or Data Analyst to understand the day-to-day work of the teammates you will coordinate with."
+        "Try the playable IT Project Coordinator trial mission (Sprint Rescue) if you haven't yet.",
+        "Set up a simple 4-column task board on Day 1 of your next group assignment.",
+        "Visit the Software Developer or Data Analyst booths to better understand your future teammates' work."
       ]
     }
   ]

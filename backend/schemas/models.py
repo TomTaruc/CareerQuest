@@ -6,6 +6,7 @@ from pydantic import BaseModel, Field, field_validator
 ProviderMode = Literal["gemini", "demo", "fallback"]
 InterviewStatus = Literal["in_progress", "completed", "cancelled"]
 EvidenceLevel = Literal["insufficient", "emerging", "demonstrated", "strongly_demonstrated"]
+AnswerSource = Literal["preset", "preset_edited", "custom"]
 
 
 class HealthResponse(BaseModel):
@@ -75,6 +76,7 @@ class SubmitAnswerRequest(BaseModel):
     questionId: str = Field(..., min_length=2, max_length=64)
     answerText: str = Field(..., max_length=2000)
     requestId: str = Field(..., min_length=4, max_length=64, pattern=r"^[A-Za-z0-9_\-]+$")
+    answerSource: AnswerSource = "custom"
 
     @field_validator("answerText")
     @classmethod
@@ -106,6 +108,7 @@ class SkillEvidenceItem(BaseModel):
     questionIndex: int
     matchedIndicators: List[str]
     answerExcerpt: str
+    answerSource: AnswerSource = "custom"
 
 
 class SkillAssessmentItem(BaseModel):

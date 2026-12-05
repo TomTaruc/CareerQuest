@@ -103,13 +103,23 @@ class GeminiProvider(AIProvider):
         if not isinstance(parsed, dict):
             raise AIProviderError("MALFORMED_OUTPUT", "Gemini JSON payload was not an object.")
 
-        ack = _sanitize_text(str(parsed.get("acknowledgement", "")), 180)
+        raw_ack = parsed.get("acknowledgement")
+        if not isinstance(raw_ack, str):
+            raise AIProviderError("MALFORMED_OUTPUT", "Gemini acknowledgement must be a string.")
+        ack = _sanitize_text(raw_ack, 180)
         if not ack:
             raise AIProviderError("MALFORMED_OUTPUT", "Gemini omitted acknowledgement text.")
 
-        should_follow = bool(parsed.get("shouldFollowUp", False)) and turn.can_ask_follow_up
+        raw_should = parsed.get("shouldFollowUp", False)
+        if not isinstance(raw_should, bool):
+            raise AIProviderError("MALFORMED_OUTPUT", "Gemini shouldFollowUp must be a boolean.")
+
         follow_q_raw = parsed.get("followUpQuestion")
-        follow_q = _sanitize_text(str(follow_q_raw), 200) if (should_follow and follow_q_raw) else None
+        if follow_q_raw is not None and not isinstance(follow_q_raw, str):
+            raise AIProviderError("MALFORMED_OUTPUT", "Gemini followUpQuestion must be a string or null.")
+
+        should_follow = raw_should and turn.can_ask_follow_up
+        follow_q = _sanitize_text(follow_q_raw, 200) if (should_follow and follow_q_raw) else None
         if should_follow and not follow_q:
             should_follow = False
 

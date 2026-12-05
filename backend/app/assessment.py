@@ -29,6 +29,14 @@ class RecordedAnswer:
     is_follow_up: bool
     answer_text: str
     is_skipped: bool
+    answer_source: str = "custom"
+
+
+NEGATION_CUES: Set[str] = {
+    "not", "never", "no", "dont", "don't", "didnt", "didn't",
+    "wont", "won't", "wouldnt", "wouldn't", "cant", "can't",
+    "cannot", "without", "avoid", "hate", "dislike", "refuse", "neither", "nor",
+}
 
 
 def _tokenize(text: str) -> Tuple[str, Set[str], int]:
@@ -37,14 +45,47 @@ def _tokenize(text: str) -> Tuple[str, Set[str], int]:
     return lowered, set(words), len(words)
 
 
+def _split_clauses(lowered: str) -> List[List[str]]:
+    clauses: List[List[str]] = []
+    for raw_clause in re.split(r"[.!?;,\n]+", lowered):
+        tokens = re.findall(r"[a-z0-9']+", raw_clause)
+        if tokens:
+            clauses.append(tokens)
+    return clauses
+
+
+CONTRAST_RESETS: Set[str] = {"but", "however", "instead", "though", "although", "yet"}
+
+
+def _is_negated_in_clause(tokens: List[str], match_idx: int) -> bool:
+    negated = False
+    for tok in tokens[:match_idx]:
+        if tok in NEGATION_CUES:
+            negated = True
+        elif tok in CONTRAST_RESETS:
+            negated = False
+    return negated
+
+
 def _match_keywords(lowered: str, word_set: Set[str], keywords: List[str]) -> List[str]:
+    clauses = _split_clauses(lowered)
     matched: List[str] = []
     for kw in keywords:
         kw_l = kw.lower()
-        if " " in kw_l:
-            if kw_l in lowered:
-                matched.append(kw)
-        elif kw_l in word_set:
+        kw_tokens = re.findall(r"[a-z0-9']+", kw_l)
+        if not kw_tokens:
+            continue
+        found_positive = False
+        for clause in clauses:
+            n = len(kw_tokens)
+            for idx in range(0, len(clause) - n + 1):
+                if clause[idx : idx + n] == kw_tokens:
+                    if not _is_negated_in_clause(clause, idx):
+                        found_positive = True
+                        break
+            if found_positive:
+                break
+        if found_positive:
             matched.append(kw)
     return matched
 
@@ -131,6 +172,7 @@ class AssessmentService:
                             questionIndex=rec.main_question_index,
                             matchedIndicators=top_hits,
                             answerExcerpt=_make_excerpt(rec.answer_text),
+                            answerSource=rec.answer_source if rec.answer_source in ("preset", "preset_edited", "custom") else "custom",
                         )
                     )
 

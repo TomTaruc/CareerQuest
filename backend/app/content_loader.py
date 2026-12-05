@@ -41,3 +41,9 @@ class ContentRepository:
 
     def get_interview_bank(self, career_id: str) -> Optional[Dict[str, Any]]:
         return self.banks_by_career_id.get(career_id)
+
+    def get_roadmap(self, career_id: str) -> Optional[Dict[str, Any]]:
+        for rm in self.roadmaps_data.get("roadmaps", []):
+            if rm.get("careerId") == career_id:
+                return rm
+        return None

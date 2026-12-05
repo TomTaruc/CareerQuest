@@ -2,9 +2,10 @@ from __future__ import annotations
 
 import logging
 import re
+import time
 import uuid
 from dataclasses import dataclass, field
-from typing import Any, Dict, List, Optional
+from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from fastapi import HTTPException
 
@@ -53,8 +54,10 @@ class InterviewState:
     follow_ups_used_total: int = 0
     max_follow_ups: int = 2
     force_demo: bool = False
+    locked_to_fallback: bool = False
     provider_mode: ProviderMode = "demo"
     provider_notice: Optional[str] = None
+    last_activity_monotonic: float = 0.0
     responses: List[RecordedAnswer] = field(default_factory=list)
     result: Optional[InterviewAssessmentResult] = None
     request_cache: Dict[str, Any] = field(default_factory=dict)
@@ -93,29 +96,55 @@ class InterviewService:
         content: ContentRepository,
         fallback_service: InterviewFallbackService,
         assessment_service: AssessmentService,
+        clock: Optional[Callable[[], float]] = None,
+        session_ttl_seconds: float = 1800.0,
     ) -> None:
         self._settings = settings
         self._content = content
         self._ai = fallback_service
         self._assessment = assessment_service
+        self._clock = clock or time.monotonic
+        self._session_ttl_seconds = session_ttl_seconds
         self._interviews: Dict[str, InterviewState] = {}
-        self._start_request_cache: Dict[str, StartInterviewResponse] = {}
+        self._start_request_cache: Dict[str, Tuple[float, StartInterviewResponse]] = {}
+
+    def purge_expired_sessions(self) -> int:
+        now = self._clock()
+        expired_ids = [
+            iid
+            for iid, st in self._interviews.items()
+            if (now - st.last_activity_monotonic) >= self._session_ttl_seconds
+        ]
+        for iid in expired_ids:
+            del self._interviews[iid]
+
+        expired_start_keys = [
+            k
+            for k, (ts, resp) in self._start_request_cache.items()
+            if (now - ts) >= self._session_ttl_seconds or resp.interviewId in expired_ids
+        ]
+        for k in expired_start_keys:
+            del self._start_request_cache[k]
+        return len(expired_ids)
 
     def _get_owned_interview(self, interview_id: str, session_id: str) -> InterviewState:
+        self.purge_expired_sessions()
         state = self._interviews.get(interview_id)
         if state is None:
-            raise HTTPException(status_code=404, detail="Interview session not found.")
+            raise HTTPException(status_code=404, detail="Interview session not found or expired.")
         if state.session_id != session_id:
             raise HTTPException(
                 status_code=403,
                 detail="Access denied: this interview belongs to a different guest session.",
             )
+        state.last_activity_monotonic = self._clock()
         return state
 
     def start_interview(self, req: StartInterviewRequest) -> StartInterviewResponse:
+        self.purge_expired_sessions()
         cache_key = f"{req.sessionId}:{req.requestId}"
         if cache_key in self._start_request_cache:
-            return self._start_request_cache[cache_key]
+            return self._start_request_cache[cache_key][1]
 
         career = self._content.get_career(req.careerId)
         bank = self._content.get_interview_bank(req.careerId)
@@ -155,6 +184,7 @@ class InterviewService:
             force_demo=force_demo,
             provider_mode=initial_mode,
             provider_notice=notice,
+            last_activity_monotonic=self._clock(),
         )
         self._interviews[interview_id] = state
         logger.info(
@@ -180,7 +210,7 @@ class InterviewService:
             providerNotice=state.provider_notice,
             currentQuestion=payload,
         )
-        self._start_request_cache[cache_key] = response
+        self._start_request_cache[cache_key] = (self._clock(), response)
         return response
 
     async def submit_answer(
@@ -226,6 +256,7 @@ class InterviewService:
                 is_follow_up=current_q.isFollowUp,
                 answer_text=cleaned_answer,
                 is_skipped=False,
+                answer_source=req.answerSource,
             )
         )
 
@@ -250,13 +281,16 @@ class InterviewService:
                 can_ask_follow_up=can_follow,
             ),
             force_demo=state.force_demo,
+            force_fallback=state.locked_to_fallback,
         )
 
-        # Track provider state honestly (if fallback happened once, reflect it)
+        # OI-03 / FR-08: Once fallback triggers, lock subsequent turns to fallback so
+        # displayed mode always matches actual provider behavior.
         if turn_output.provider_mode == "fallback":
+            state.locked_to_fallback = True
             state.provider_mode = "fallback"
-            state.provider_notice = turn_output.provider_notice
-        elif state.provider_mode != "fallback":
+            state.provider_notice = "Live AI is unavailable. Continue in practice mode."
+        elif not state.locked_to_fallback:
             state.provider_mode = turn_output.provider_mode
             state.provider_notice = turn_output.provider_notice
 
@@ -336,22 +370,14 @@ class InterviewService:
             raise HTTPException(
                 status_code=409, detail="Cannot complete a cancelled interview."
             )
+        # OI-01 / FR-14: Reject premature completion before the final required turn
+        if state.status == "in_progress":
+            raise HTTPException(
+                status_code=409,
+                detail="Interview cannot be completed before all required questions are answered or skipped.",
+            )
         if state.result is None:
-            state.status = "completed"
-            state.result = self._assessment.evaluate(
-                interview_id=state.interview_id,
-                session_id=state.session_id,
-                original_role_id=state.original_role_id,
-                provider_mode=state.provider_mode,
-                responses=state.responses,
-            )
-            logger.info(
-                "Interview completed: interview_id=%s career=%s mode=%s insufficient=%s",
-                state.interview_id,
-                state.original_role_id,
-                state.provider_mode,
-                state.result.insufficientEvidence,
-            )
+            raise HTTPException(status_code=409, detail="Interview result is unavailable.")
         return state.result
 
     def cancel_interview(
@@ -363,7 +389,15 @@ class InterviewService:
                 status_code=409, detail="Interview is already completed and cannot be cancelled."
             )
         state.status = "cancelled"
-        logger.info("Interview cancelled: interview_id=%s", state.interview_id)
+        # OI-02 / NFR-04: Purge active request caches & unsubmitted answer data on explicit termination
+        state.request_cache.clear()
+        state.responses.clear()
+        stale_keys = [
+            k for k, (_, resp) in self._start_request_cache.items() if resp.interviewId == interview_id
+        ]
+        for k in stale_keys:
+            del self._start_request_cache[k]
+        logger.info("Interview cancelled and caches purged: interview_id=%s", state.interview_id)
         return CancelInterviewResponse(
             interviewId=state.interview_id,
             sessionId=state.session_id,
