@@ -1,0 +1,1584 @@
+
+===== PAGE 1 =====
+ 
+SOFTWARE REQUIREMENTS​
+SPECIFICATION 
+CareerQuest: An AI-Powered Game for Filipino Students to Explore IT Careers 
+Object-Oriented Approach 
+Version 1.0 | December 5, 2026 
+Prepared by Group 2 
+Aaron James Tomaro​
+Jeffrey Valena​
+Joaquin Luis Intal​
+Seth Jeremy Sanglay​
+Tom Taruc 
+Course and Section 
+Application Development and Emerging Technologies​
+ITS120P/CM8 
+Submitted to 
+Mr. Elcid Serrano 
+ 
+
+===== PAGE 2 =====
+CareerQuest / Software Requirements Specification     Group 2 
+I. Introduction 
+A. Purpose and audience 
+This Software Requirements Specification (SRS) defines the first playable version of CareerQuest. It 
+specifies the functions, quality requirements, object-oriented design, and acceptance criteria for the game. 
+Group 2 uses this document to guide development and testing. The instructor uses it to evaluate the 
+project. Student playtesters use it to understand the intended experience. 
+B. Product scope 
+CareerQuest is a 2D career-exploration game for Filipino senior high school and college students who 
+want to learn about information technology (IT) careers. The player enters an office, selects a career 
+booth, and answers a practice interview with a fictional non-player character (NPC). The game presents a 
+skills snapshot, offers career suggestions, and provides a trial mission or mission preview, along with a 
+learning roadmap. The player can explore other booths without creating an account. 
+CareerQuest provides educational practice. It does not make hiring decisions, measure employability, 
+diagnose personality, or guarantee employment. All employers and workplace situations in the game are 
+fictional. 
+Scope item 
+Version 1.0 
+Career booths 
+Software Developer, Cybersecurity Analyst, Data Analyst, Cloud Support 
+Associate, and IT Project Coordinator. 
+Game environment 
+Seven core scenes: Main Menu, Office Entrance, Career Lobby, Interview Room, 
+Results View, Trial Mission, and Career Roadmap. The Welcome Desk is in the 
+lobby. Journal and settings are interface panels, not additional core scenes. 
+Interview 
+Seven main questions per role in the current content; no more than one follow-
+up per main question and two per interview. Text input and Skip are available. 
+Assessment and 
+matching 
+Five core skills and additional rubric-defined skills when evidence supports 
+them. Up to three distinct career suggestions with explanations. The original 
+role remains available. 
+Trial and roadmap 
+One playable IT Project Coordinator mission; four labeled mission previews. 
+One roadmap template uses the selected role and supported skill tags. 
+Progress and data 
+Exploration XP (experience points), three badges, Career Journal, and optional 
+local saving. Guest play requires no account. 
+Platform 
+Unity 2D WebGL client and Python FastAPI backend; desktop browser and 
+mobile-friendly controls. Mobile browser acceptance is subject to testing. 
+Deferred 
+Network Support, additional fully playable missions, voice interviews, large 
+maps, 3D gameplay, character customization, verified course and internship 
+listings, salary data, and a native mobile app. 
+ 
+ITS120P/CM8  |  Version 1.0  |  2 
+
+===== PAGE 3 =====
+CareerQuest / Software Requirements Specification     Group 2 
+I. Introduction (continued) 
+C. Assumptions, dependencies and constraints 
+Type 
+Condition and effect 
+Assumption 
+Players have a laptop or smartphone and a supported browser. The team must 
+verify device availability during the class playtest. 
+Assumption 
+Players can read English and enter short English answers. The team must confirm 
+this with playtesters. Filipino-language content is outside this pilot. 
+Dependency 
+The Unity client and FastAPI backend use versioned content for careers, interviews, 
+rubrics, missions, and roadmaps. Missing or inconsistent identifiers can prevent a 
+role from operating correctly. 
+Dependency 
+Live AI interviews require a configured Gemini service and network access. 
+Demonstration Mode uses local content. Fallback Mode permits continued practice 
+if live requests fail. 
+Dependency 
+A WebGL-capable browser must load the game assets. A local build or hosted site 
+must serve the files with correct content types. The team must verify each target 
+device. 
+Constraint 
+Five student developers and the ITS120P/CM8 submission schedule limit the 
+release to five booths and one fully playable mission. 
+Constraint 
+The game must use a compact 2D environment. It must not require combat, large 
+maps, complex simulation, or a native application. 
+Constraint 
+The game must not require names, email addresses, school IDs, or passwords. The 
+player must be able to decline persistent local saving and external AI use. 
+Constraint 
+Feedback must use practice-based terms and cite actual submitted responses. The 
+system must not claim that a player is qualified for a job. 
+II. Background of the Project 
+A. Company or client profile 
+CareerQuest is a student-led project of Group 2 for Application Development and Emerging Technologies. 
+It has no external commissioning client. The intended users are Filipino senior high school and college 
+students, particularly those in IT or computing programs who have not selected a specialization. The 
+employer NPCs are part of the game and do not represent participating companies. 
+B. Current system 
+The project proposal describes existing career resources such as JobStreet and LinkedIn. A student can 
+search for a role, read job descriptions or requirements, compare openings, and identify skills to learn. For 
+example, a student who searches for a data analyst position can review the listed responsibilities and 
+qualifications. This is an illustrative workflow, not a recorded user observation. These resources support 
+job search and networking; they do not replace practice in a fictional work situation. 
+ 
+ITS120P/CM8  |  Version 1.0  |  3 
+
+===== PAGE 4 =====
+CareerQuest / Software Requirements Specification     Group 2 
+II. Background of the Project (continued) 
+C. Problems 
+Castro (2024) surveyed 754 final-year college students enrolled in internship courses at a Philippine 
+higher education institution. Forty-four percent reported anxiety about the transition to work. The study 
+supports the need for preparation before employment, but it does not establish how many IT students 
+lack career knowledge or prove that CareerQuest reduces anxiety. 
+ID 
+Problem and consequence 
+Basis 
+P-01 
+Students who are familiar with only a few IT roles may 
+have difficulty comparing work responsibilities and 
+choosing a learning path. 
+Group 2 concept proposal, pp. 1–
+2; project problem statement. 
+P-02 
+Students who have not practiced a workplace interview 
+may find it difficult to explain their approach to a work 
+problem or identify strengths in their answers. 
+Concept proposal, pp. 1–3; Castro 
+(2024), transition-to-work 
+context. 
+P-03 
+A student may read job requirements but still need a 
+practical activity and a sequence of learning steps before 
+applying. 
+Concept proposal, pp. 1–3; 
+gameplay plan, pp. 4–6. 
+III. Proposed Solution 
+CareerQuest addresses P-01 via a lobby featuring five IT roles and brief role descriptions. P-02 provides a 
+practice interview and feedback based on the answers. For P-03, it provides a role-specific mission or 
+preview, along with a roadmap. The player can keep the original career or try a suggested career. The 
+guest session retains progress during play; the player controls optional local saving. 
+A. Functional requirements 
+The functional requirements define the observable behavior of Version 1.0. Each requirement has a 
+unique identifier (FR). The following requirements use the current repository design as the release 
+baseline. Requirements also include safeguards that must be verified before release. 
+ID 
+Feature 
+Requirement 
+FR-01 
+Entry and lobby 
+CareerQuest shall start a guest session without registration and 
+display the side-view office entrance. Enter Office opens the top-down 
+lobby with five career booths and a Welcome Desk. The Welcome 
+Desk shall display basic movement, booth, and practice instructions. 
+FR-02 
+Role selection 
+CareerQuest shall display the selected booth’s role name, work 
+description, fictional employer, and practice interview action. 
+FR-03 
+Adaptive follow-up 
+CareerQuest shall offer a relevant follow-up only after a main answer, 
+within the limits in FR-14. In predefined demonstration or fallback 
+turns, an answer of at least five words triggers a follow-up if capacity 
+remains. In Live AI Mode, the provider may propose a relevant follow-
+up; the system shall enforce the same limits. 
+FR-04 
+Skills snapshot 
+CareerQuest shall show all five core skills: communication, teamwork, 
+leadership, problem-solving, and basic technical reasoning. Additional 
+skills defined in the assessment rubric shall appear only when 
+supported by recorded answers. Each supported skill shall cite its 
+response ID and a faithful excerpt or explanation. The rubric uses 
+keyword and phrase indicators rather than a validated measure of 
+competence. 
+ITS120P/CM8  |  Version 1.0  |  4 
+
+===== PAGE 5 =====
+CareerQuest / Software Requirements Specification     Group 2 
+ID 
+Feature 
+Requirement 
+FR-05 
+Career matching 
+CareerQuest shall present no more than three distinct supported 
+career suggestions, each with explanations based on interview 
+evidence. 
+FR-06 
+Playable mission 
+CareerQuest shall present the IT Project Coordinator mission, Sprint 
+Rescue: Two Delayed Tasks, with three choices and trade-off feedback 
+for each choice. 
+FR-07 
+Career roadmap 
+CareerQuest shall generate a roadmap from a single template, using 
+the selected role and supported skill tags. It shall show areas for 
+improvement, practice activities, possible starting roles, and a longer-
+term direction. 
+FR-08 
+Interview fallback 
+CareerQuest shall continue an interview with predefined content if 
+the AI service fails. It shall preserve accepted answers and display 
+Fallback Mode with the assessment source. The displayed mode shall 
+match the provider's actual use. 
+FR-09 
+Saving choice 
+CareerQuest shall allow guest play without a persistent local save. It 
+shall write a versioned local save only after the player opts in. 
+FR-10 
+Interview start 
+CareerQuest shall start a role-specific interview when the player 
+selects Apply for Practice Interview. It shall show the first question, 
+fictional context, and active mode. 
+FR-11 
+Answer validation 
+CareerQuest shall reject empty, whitespace-only, or invalid-length 
+answers without advancing the interview. The valid trimmed length is 
+2–1,500 characters. 
+FR-12 
+Skip question 
+CareerQuest shall record a skipped question without treating it as 
+evidence of an answer. Skip advances to the next main question or 
+completes the interview at the end. 
+FR-13 
+Interview progress 
+CareerQuest shall show the current main question number and total. 
+A follow-up shall retain the number of its main question. 
+FR-14 
+Interview limits 
+CareerQuest shall present seven main questions in the current 
+question banks, with at most one follow-up per main question and 
+two per interview. The last required answer or skip shall complete the 
+interview. A separate completion request shall reject incomplete or 
+canceled interviews and return an existing result for a completed 
+interview. 
+FR-15 
+Keep original role 
+CareerQuest shall retain the original role as the selected role when 
+the player chooses Keep Exploring My Original Role. 
+FR-16 
+Try suggested role 
+CareerQuest shall update the selected role when the player chooses a 
+supported suggestion without changing the original interview role. 
+FR-17 
+Mission previews 
+CareerQuest shall label the four non-coordinator missions as 
+previews, allow roadmap access, and award no mission-completion 
+XP for previews. 
+FR-18 
+Insufficient 
+evidence 
+CareerQuest shall report insufficient evidence when fewer than three 
+non-skipped answers of at least five words each or fewer than two 
+supported skills are available, or when no supported match exists. It 
+shall not invent matches. 
+ITS120P/CM8  |  Version 1.0  |  5 
+
+===== PAGE 6 =====
+CareerQuest / Software Requirements Specification     Group 2 
+ID 
+Feature 
+Requirement 
+FR-19 
+Return to lobby 
+CareerQuest shall permit return to the lobby from results or the 
+roadmap. A new interview shall start with a new question sequence 
+without importing prior answers. 
+FR-20 
+Cancel interview 
+CareerQuest shall allow the player to confirm or cancel the action to 
+leave an active interview. A confirmed cancellation shall not produce 
+completed-interview rewards. 
+FR-21 
+Mode selection 
+CareerQuest shall identify Live AI, Demonstration, or Fallback Mode. 
+The player shall be able to choose local Demonstration Mode without 
+sending answers to Gemini. 
+FR-22 
+Progression 
+CareerQuest shall award Exploration XP once per eligible milestone: 
+first visit to a booth (+10), first interview completion per role (+30), 
+first playable mission completion (+25), and first roadmap opening 
+per role (+10). 
+FR-23 
+Badges 
+CareerQuest shall award First Interview after one completed 
+interview, Career Explorer after three distinct booth visits, and 
+Problem Solver after the playable mission is completed. 
+FR-24 
+Career Journal 
+CareerQuest shall display the guest’s visited booths, completed 
+interviews, suggestions, mission attempts, opened roadmaps, badges, 
+XP, and saving status. 
+FR-25 
+Reset and restore 
+CareerQuest shall restore a valid opt-in save and confirm the reset. It 
+shall handle an invalid or corrupt save without preventing new guest 
+play. 
+III.B. Non-functional requirements 
+The quality requirements specify the conditions for acceptance. The numerical targets are proposed 
+release checks, not measured results. NFR means non-functional requirement. 
+ID 
+Quality 
+Requirement 
+NFR-01 
+Performance 
+After the WebGL assets have loaded, Enter Office shall make the lobby 
+interactive within 3 seconds in at least 9 of 10 trials on a mid-range 
+laptop (8 GB RAM). Measure initial WebGL download separately; it is 
+not subject to this 3-second target. 
+NFR-02 
+Accessibility 
+The essential guest-to-roadmap route shall be operable using 
+keyboard-only controls and touch-only controls. Touch action targets 
+shall be at least 44 by 44 CSS pixels on the target viewport, and 
+keyboard focus shall be visible. 
+NFR-03 
+Compatibility 
+The WebGL build shall display essential controls in a readable format 
+at 1366×768 and 1920×1080 desktop sizes, and at 360×800 and 
+390×844 mobile sizes. Test current stable Chrome, Edge, and Firefox 
+on desktop and Chrome on Android; iOS Safari is an additional mobile 
+release check. 
+ITS120P/CM8  |  Version 1.0  |  6 
+
+===== PAGE 7 =====
+CareerQuest / Software Requirements Specification     Group 2 
+ID 
+Quality 
+Requirement 
+NFR-04 
+Privacy 
+The system shall request no identifying data, require opt-in for 
+persistent local saves, disclose external processing and retention 
+before live AI use, and permit local mode. Raw answers shall not be 
+recorded in persistent application logs. Server interview state and 
+related request caches shall be purged after 30 minutes of inactivity or 
+explicit session termination; completed results may remain available 
+until that limit. Provider retention shall be disclosed separately. The 
+30-minute limit is a proposed release requirement. 
+NFR-05 
+Reliability 
+After an AI failure is detected, the fallback shall appear and resume 
+within 2 seconds. The default timeout is 12 seconds per attempt, with 
+at most one retry. The total elapsed wait from answer submission to 
+visible fallback shall not exceed 26 seconds in the controlled failure 
+test, including retries and recovery. Accepted answers shall remain 
+intact. The total ceiling is a proposed release requirement. 
+NFR-06 
+Feedback quality 
+In 10 test results, every supported skill or match shall refer to at least 
+one real non-skipped response. No result shall invent a quotation, 
+promise employment, state an employability percentage, or treat 
+missing evidence as lack of ability. 
+NFR-07 
+Usability 
+In a supervised playtest with 10 first-time students, at least 8 shall 
+reach the mission or preview and roadmap within 8 minutes after the 
+game is ready, with no more than 1 verbal hint. 
+NFR-08 
+Security 
+The backend shall keep AI keys server-side, validate input length and 
+ownership, prevent duplicate or stale state changes, restrict cross-
+origin requests to configured origins, limit request rates, and render 
+all user and AI text without executable markup. Treat student answers 
+as untrusted data separate from system instructions. Validate provider 
+output against allowed types, lengths, and role context; reject unsafe 
+or malformed output and use fallback. The provider shall have no 
+privileged action or scoring authority. Production traffic shall use 
+HTTPS. 
+NFR-09 
+Visual consistency 
+The seven core scenes listed in Section I.B shall use consistent retro 2D 
+art, legible text, and clear navigation. The lobby shall retain its five-
+booth layout and Welcome Desk. Narrow screens may use camera 
+movement or the quick booth menu. Journal and settings panels shall 
+use the same visual style. 
+External interfaces 
+Interface 
+Inputs, outputs and behavior 
+Player 
+Keyboard, touch, booth selection, text answers, skip/cancel, mission choices, 
+roadmap and save/reset actions. Outputs include questions, mode, progress, 
+skills, suggestions, mission feedback, roadmap, and journal. FR-01–25. 
+Unity client / FastAPI 
+JSON over HTTP for local development and HTTPS in production. GET /api/v1/
+health and /api/v1/careers; POST /api/v1/interviews/start; POST /api/v1/
+interviews/{interview_id}/answer, /skip, /complete, /cancel; 
+GET /api/v1/
+interviews/{interview_id}/result. Session and request IDs identify state and 
+replay. The final turn returns results automatically; /complete is an optional 
+lifecycle request and shall reject premature completion. FR-03, 08, 10–14, 20–
+21. 
+ITS120P/CM8  |  Version 1.0  |  7 
+
+===== PAGE 8 =====
+CareerQuest / Software Requirements Specification     Group 2 
+Interface 
+Inputs, outputs and behavior 
+Gemini service 
+The backend sends role context, the current question, and untrusted answer 
+text for acknowledgment and possible follow-up. Gemini does not score 
+answers or build roadmaps. Validate its output and use predefined content on 
+failure. FR-03, 08, 21; NFR-04–06, 08. 
+Content and local 
+save 
+Versioned JSON supplies roles, question banks, rubric, missions, and roadmap 
+data. An opt-in local save stores permitted guest progress; reset removes saved 
+state. FR-09, 22–25. 
+ 
+ITS120P/CM8  |  Version 1.0  |  8 
+
+===== PAGE 9 =====
+CareerQuest / Software Requirements Specification     Group 2 
+III.C. Proposed System Flow 
+i. UML use case diagram 
+The guest player is the primary actor. Gemini is a supporting service for the live interview only. The 
+fictional employer NPC is part of CareerQuest, not an external actor. 
+ 
+Figure 1. CareerQuest use case diagram. 
+The six use cases cover the player goals. Cancellation, fallback, mode choice, reset and restore are 
+alternate flows of UC-02 or UC-06. Completion of UC-02 and selection of a role are preconditions for later 
+goals; they are not mandatory included use cases. 
+ 
+ITS120P/CM8  |  Version 1.0  |  9 
+
+===== PAGE 10 =====
+CareerQuest / Software Requirements Specification     Group 2 
+III.C.i. Use case descriptions 
+UC-01. Enter and explore the lobby 
+Field 
+Description 
+Actor and trigger 
+Guest selects Play as Guest or returns to the lobby. 
+Precondition 
+Game is ready. 
+Main flow 
+1. Start guest play. 2. Enter the office. 3. Move to or select a booth. 4. Read role 
+information. 
+Alternate flow 
+Open the Welcome Desk for instructions or return to the lobby without starting 
+an interview. 
+Postcondition and 
+IDs 
+Five booths are available; selected booth details are displayed. FR-01, 02, 19. 
+UC-02. Complete practice interview 
+Field 
+Description 
+Actor and trigger 
+Guest selects Apply for Practice Interview. 
+Precondition 
+Role information is open. 
+Main flow 
+1. Show mode and first question. 2. Accept an answer or Skip. 3. Offer an allowed 
+follow-up or advance. 4. Complete after the last turn. 
+Alternate flow 
+Reject invalid text; record skips without evidence; use fallback if AI fails; allow 
+confirmed cancellation. 
+Postcondition and 
+IDs 
+Results are available after completion, or guest returns without completion 
+reward after cancellation. FR-03, 08, 10–14, 20, 21. 
+UC-03. Review results and choose a role 
+Field 
+Description 
+Actor and trigger 
+Guest opens completed interview results. 
+Precondition 
+The interview has completed. 
+Main flow 
+1. Display core skills and evidence. 2. Show up to three supported roles. 3. Guest 
+keeps original or selects a suggestion. 
+Alternate flow 
+If evidence is insufficient, show no unsupported matches. Offer retry, direct 
+access to the original-role starter roadmap without a required trial, or return to 
+the lobby. 
+Postcondition and 
+IDs 
+Selected role is set; original role remains unchanged. FR-04, 05, 15, 16, 18. 
+ 
+ITS120P/CM8  |  Version 1.0  |  10 
+
+===== PAGE 11 =====
+CareerQuest / Software Requirements Specification     Group 2 
+III.C.i. Use case descriptions (continued) 
+UC-04. Try mission or preview 
+Field 
+Description 
+Actor and trigger 
+Guest opens trial for selected role. 
+Precondition 
+A role is selected. 
+Main flow 
+1. Open coordinator mission. 2. Guest selects an action. 3. Display trade-off 
+feedback. 4. Permit retry or roadmap. 
+Alternate flow 
+For another role, show its labeled preview and roadmap action; no mission XP. 
+Postcondition and 
+IDs 
+Mission attempt or preview is recorded; roadmap is available. FR-06, 17. 
+UC-05. Open career roadmap 
+Field 
+Description 
+Actor and trigger 
+Guest opens roadmap. 
+Precondition 
+Selected role is known. 
+Main flow 
+1. Read selected role and supported skill tags. 2. Build roadmap from one 
+template. 3. Display learning steps. 
+Alternate flow 
+If there is no evidence of supported skills, show role-based starter steps without 
+personal claims. 
+Postcondition and 
+IDs 
+Roadmap is visible for selected role. FR-07. 
+UC-06. Manage progress and saving 
+Field 
+Description 
+Actor and trigger 
+Guest reaches a milestone or opens journal/settings. 
+Precondition 
+Guest session exists. 
+Main flow 
+1. Record eligible progress once. 2. Display journal and badges. 3. Guest chooses 
+whether to save. 4. Restore valid saved state only when requested. 
+Alternate flow 
+Decline saving; confirm reset; recover from corrupt save. 
+Postcondition and 
+IDs 
+Progress remains isolated to the guest; a persistent local save is available only 
+with opt-in. FR-09, 22–25. 
+ 
+ITS120P/CM8  |  Version 1.0  |  11 
+
+===== PAGE 12 =====
+CareerQuest / Software Requirements Specification     Group 2 
+III.C. Proposed System Flow 
+ii. UML class diagram 
+Figures 2a–2d show the design-level class model. Client attributes and operations describe required 
+responsibilities rather than verified C# signatures. Backend names use snake_case; interface records use 
+camelCase. Public backend data-record fields are shown as implemented. 
+ 
+Figure 2a. Client session, role content, interview and results. 
+The guest session stores the result and maintains the original and selected role. The content repository 
+holds exactly five role records and supplies the question banks. The state machine uses the backend or 
+local engine and records an eligible completion milestone. 
+ 
+ITS120P/CM8  |  Version 1.0  |  12 
+
+===== PAGE 13 =====
+CareerQuest / Software Requirements Specification     Group 2 
+III.C. Proposed System Flow 
+ii. UML class diagram (continued) 
+ 
+Figure 2b. Backend interview, provider and assessment classes. 
+InterviewService manages interview state and session ownership. Seven main questions and up to two 
+follow-ups produce at most nine turn records. A skip creates a record without answer evidence. Each state 
+can hold one completed result. AssessmentService creates the result; provider subclasses implement 
+process_answer. 
+ITS120P/CM8  |  Version 1.0  |  13 
+
+===== PAGE 14 =====
+CareerQuest / Software Requirements Specification     Group 2 
+ii. UML class diagram (continued) 
+ 
+Figure 2c. Assessment result and evidence records. 
+Each result contains five core skill items and additional rubric-defined supporting skill items only when 
+recorded answer evidence exists. The category identifies a core or supporting skill. Evidence refers to a 
+recorded answer by response ID and question ID. A recommendation refers to a career by career ID and 
+carries supporting response IDs. These references do not imply ownership of the original records. 
+ 
+ITS120P/CM8  |  Version 1.0  |  14 
+
+===== PAGE 15 =====
+CareerQuest / Software Requirements Specification     Group 2 
+III.C. Proposed System Flow 
+ii. UML class diagram (continued) 
+ 
+Figure 2d. Mission, roadmap, progression and local saving. 
+MissionService and RoadmapBuilder use the selected role. The guest session records booth visits; the 
+interview, mission and roadmap record eligible progression milestones. LocalSaveService saves or 
+restores progress only with opt-in. Client attributes and operations describe design responsibilities, not 
+verified C# signatures. 
+ 
+ITS120P/CM8  |  Version 1.0  |  15 
+
+===== PAGE 16 =====
+CareerQuest / Software Requirements Specification     Group 2 
+III.C. Proposed System Flow 
+iii. UML sequence diagram 
+ 
+Figure 3a. UC-02: local demonstration and online routing, including cancellation and completion milestones. 
+ITS120P/CM8  |  Version 1.0  |  16 
+
+===== PAGE 17 =====
+CareerQuest / Software Requirements Specification     Group 2 
+iii. UML sequence diagram (continued) 
+ 
+Figure 3b. UC-02: backend turn processing and automatic completion. 
+Invalid input does not change interview state. A skip records a skipped turn. Valid answers may produce 
+an allowed follow-up; otherwise the main index advances. The final accepted or skipped turn evaluates 
+and stores the result. Cancellation does not produce a result or completion reward. 
+ITS120P/CM8  |  Version 1.0  |  17 
+
+===== PAGE 18 =====
+CareerQuest / Software Requirements Specification     Group 2 
+iii. UML sequence diagram (continued) 
+ 
+Figure 3c. Provider selection and fallback. 
+GeminiProvider permits one retry for retryable failures and uses a 12-second default timeout per attempt. 
+InterviewFallbackService builds the initial predefined fallback turn. Continued use of that same fallback 
+path is a release target, not current verified behavior. The separate POST /complete operation is optional 
+and must reject any requests that are premature or canceled (Section IV.E). 
+Interaction detail 
+Description 
+Trigger and end state 
+Apply starts the interview for the selected role. A final accepted or skipped turn 
+returns the assessment. A separate completion request is optional and shall be 
+rejected for incomplete or canceled states. 
+Alternate path 
+Local demonstration bypasses the backend; backend demo bypasses Gemini 
+only. Invalid text, skip, fallback, and confirmed cancellation are shown in Figures 
+3a–3c. A declined cancellation preserves the current question. 
+Related IDs 
+FR-03, 04, 05, 08, 10–14, 18, 20, 21; NFR-04–06, 08. 
+ 
+ITS120P/CM8  |  Version 1.0  |  18 
+
+===== PAGE 19 =====
+CareerQuest / Software Requirements Specification     Group 2 
+III.C. Proposed System Flow 
+iv. Object-oriented decomposition 
+ 
+Figure 4. Module-to-class decomposition and dependencies. 
+Dashed arrows point from a dependent module to the module it uses. The guest session stores the result; 
+the interview client records completion milestones, and the roadmap reads shared results without 
+contacting Gemini. 
+ 
+ITS120P/CM8  |  Version 1.0  |  19 
+
+===== PAGE 20 =====
+CareerQuest / Software Requirements Specification     Group 2 
+III.C. Proposed System Flow 
+v. Supplementary activity diagram 
+ 
+Figure 5a. Guest workflow: entry, interview and results. 
+The interview supports validation, skip, cancellation, and provider fallback. Connector A leads to the 
+results workflow in Figure 5b. Connector B returns the player to the lobby; Connector C starts another 
+interview for the selected booth. 
+ITS120P/CM8  |  Version 1.0  |  20 
+
+===== PAGE 21 =====
+CareerQuest / Software Requirements Specification     Group 2 
+v. Supplementary activity diagram (continued) 
+ 
+Figure 5b. Guest workflow: role selection, trial, roadmap and session choices. 
+Connector A resumes the workflow after results. Connector B returns the player to the lobby, and 
+connector C starts another interview in Figure 5a. If no supported match exists, the guest can retry or 
+open a starter roadmap for the original role without a required trial. With a selected role, the normal trial 
+route remains available. Journal review and saving are optional. 
+ 
+ITS120P/CM8  |  Version 1.0  |  21 
+
+===== PAGE 22 =====
+CareerQuest / Software Requirements Specification     Group 2 
+IV. Object-Oriented Design Notes 
+A. Key classes and responsibilities 
+The class responsibilities correspond to Figures 2a–2d. Client members are design-level responsibilities. 
+Backend data records and provider operations follow the reviewed schema and service source. 
+Class 
+Main responsibility 
+Collaborator 
+GuestSessionManager 
+Maintains guest state and original/
+selected role IDs. 
+InterviewStateMachine, 
+InterviewAssessmentResult, 
+MissionService, RoadmapBuilder, 
+ProgressionService, LocalSaveService 
+CareerContentRepositor
+y 
+Supplies client role and question 
+content. 
+CareerRole, InterviewStateMachine 
+CareerRole 
+Represents a role and its stable 
+identifier and mission reference. 
+CareerContentRepository, 
+MissionService, RoadmapBuilder 
+InterviewStateMachine 
+Controls client interview turns and 
+state. 
+CareerContentRepository, 
+BackendApiClient, 
+LocalAssessmentEngine, 
+ProgressionService 
+BackendApiClient 
+Exchanges interview requests and 
+results with the backend. 
+InterviewService, 
+InterviewAssessmentResult 
+LocalAssessmentEngine 
+Calculates local skills and 
+suggestions from answers. 
+InterviewAssessmentResult 
+InterviewService 
+Manages backend interview 
+lifecycle and ownership. 
+BackendApiClient, 
+InterviewState, 
+InterviewFallbackService, 
+AssessmentService 
+InterviewState 
+Holds current question, provider 
+mode, follow-up counters, status, 
+responses and result. 
+RecordedAnswer, 
+InterviewAssessmentResult 
+RecordedAnswer 
+Stores turn identity, text and skip 
+status. 
+InterviewState, AssessmentService 
+AssessmentService 
+Computes rubric evidence and 
+career suggestions. 
+RecordedAnswer, 
+InterviewAssessmentResult 
+ 
+ITS120P/CM8  |  Version 1.0  |  22 
+
+===== PAGE 23 =====
+CareerQuest / Software Requirements Specification     Group 2 
+IV.A. Key classes and responsibilities (continued) 
+Class 
+Main responsibility 
+Collaborator 
+InterviewFallbackServic
+e 
+Requests a provider turn or 
+supplies predefined fallback. 
+AIProvider 
+AIProvider 
+Abstract base class that defines the 
+process_answer operation. 
+GeminiProvider, DemoProvider 
+GeminiProvider 
+Obtains acknowledgments and 
+possible follow-ups from Gemini. 
+AIProvider 
+DemoProvider 
+Supplies deterministic 
+demonstration turns. 
+AIProvider 
+InterviewAssessmentRe
+sult 
+Carries assessmentSource, 
+evidence, suggestions, and original 
+role. 
+BackendApiClient, 
+LocalAssessmentEngine, 
+InterviewState, AssessmentService, 
+GuestSessionManager, 
+RoadmapBuilder, 
+SkillAssessmentItem, 
+CareerRecommendationItem 
+MissionService 
+Selects mission or preview and 
+processes choices. 
+CareerRole, ProgressionService 
+RoadmapBuilder 
+Builds learning steps for selected 
+role and evidence. 
+CareerRole, 
+InterviewAssessmentResult, 
+ProgressionService 
+ProgressionService 
+Tracks deduplicated milestones, 
+badges, and journal. 
+GuestSessionManager, 
+InterviewStateMachine, 
+MissionService, RoadmapBuilder, 
+LocalSaveService 
+LocalSaveService 
+Manages opt-in saving, restore, and 
+reset. 
+GuestSessionManager, 
+ProgressionService 
+SkillAssessmentItem 
+Stores 
+the 
+skill 
+category, 
+level, 
+explanation, and evidence collection. 
+InterviewAssessmentResult, 
+SkillEvidenceItem 
+SkillEvidenceItem 
+Links a response ID and question ID to 
+a faithful answer excerpt. 
+SkillAssessmentItem, RecordedAnswer 
+CareerRecommendationIte
+m 
+Stores suggested role, reason, and 
+supporting response IDs. 
+InterviewAssessmentResult, CareerRole 
+B. Object-oriented principles used 
+Principle 
+CareerQuest design 
+Encapsulation 
+InterviewService controls lifecycle changes through start, answer, skip, 
+complete, and cancel. The service checks ownership and the current question 
+state. InterviewState and RecordedAnswer are public data records, not private-
+field examples. 
+Abstraction 
+AssessmentService.evaluate provides a result without exposing the rubric 
+calculation to the caller. The player uses a single roadmap interface across 
+different roles. 
+Inheritance 
+GeminiProvider and DemoProvider inherit from the abstract AIProvider base 
+class and override process_answer. Career booths are role records, not separate 
+subclasses. 
+Polymorphism 
+InterviewFallbackService calls provider turn processing through the common 
+contract. Live and demonstration providers return a compatible turn result. 
+ITS120P/CM8  |  Version 1.0  |  23 
+
+===== PAGE 24 =====
+CareerQuest / Software Requirements Specification     Group 2 
+IV.C. Acceptance criteria 
+Each check defines a pass condition. These checks must be executed on the release build. The prior 
+repository QA report is evidence of earlier testing, not proof that every revised acceptance condition has 
+passed. 
+Check / 
+link 
+Given 
+When 
+Then 
+AC-01​
+FR-01 
+Main menu; no saved 
+session. 
+Select Play as Guest; 
+enter the office; open 
+Welcome Desk. 
+No sign-in appears. All five booths 
+are available; the desk shows 
+movement, booth, and practice 
+instructions. 
+AC-02​
+FR-02 
+Five booths are visible. 
+Open each booth. 
+Each panel identifies the correct role 
+and offers Apply and Return. 
+AC-03​
+FR-03 
+Interview has unused 
+follow-up capacity. 
+Use a predefined-mode 
+fixture with four 
+words, then five words; 
+repeat after the limit. 
+Use a live provider 
+fixture with a relevant 
+follow-up. 
+Four words advance; five words 
+trigger a follow-up when capacity 
+remains. Live fixture may propose a 
+relevant follow-up. No nested or 
+excess follow-up appears. 
+AC-04​
+FR-04 
+Completed interview 
+with evidence of 
+teamwork. 
+Open results; compare 
+evidence with stored 
+non-skipped 
+responses. 
+All five core skills appear, even when 
+evidence is insufficient. Each 
+supporting skill has at least one valid 
+evidence record from a non-skipped 
+response. Each supported skill 
+contains a valid response ID and a 
+faithful excerpt or explanation. 
+Skipped turns are excluded from 
+evidence. 
+AC-05​
+FR-05 
+Completed interview 
+with sufficient evidence. 
+Open career 
+suggestions. 
+At most three unique roles appear; 
+each explanation has supporting 
+evidence. 
+AC-06​
+FR-06 
+Coordinator is the 
+selected role. 
+Try each mission 
+choice in separate 
+attempts. 
+Priorities, team discussion, and 
+moving the deadline each have 
+distinct consequences; retrying 
+works. 
+AC-07​
+FR-07 
+A role is selected; results 
+are available. 
+Open the selected role 
+roadmap. 
+Correct role, skills to improve, 
+practice activities, starting roles, and 
+longer-term direction appear; no 
+invented strengths. 
+AC-08​
+FR-08 
+Active interview with 
+accepted answers. 
+Simulate timeouts, rate 
+limits, invalid 
+responses, or 
+disconnections. 
+Practice continues with a visible 
+fallback notice and prior answers 
+intact. Subsequent turns use the 
+displayed mode. 
+AC-09​
+FR-09 
+Guest has interview and 
+progress data. 
+Decline saving; close 
+and reopen. 
+No prior session is restored. An opt-
+in save is restorable separately. 
+AC-10​
+FR-10 
+Role information panel 
+is open. 
+Select Apply in both 
+local and live test 
+configurations. 
+Question 1 of 7, correct role, fictional 
+employer/practice context, and 
+accurate mode are visible. 
+ITS120P/CM8  |  Version 1.0  |  24 
+
+===== PAGE 25 =====
+CareerQuest / Software Requirements Specification     Group 2 
+Check / 
+link 
+Given 
+When 
+Then 
+AC-11​
+FR-11 
+Question is active. 
+Submit spaces, 1, 2, 
+1,500 and 1,501 
+trimmed characters in 
+fresh fixtures. 
+2 and 1,500 accepted. Spaces, 1 and 
+1,501 rejected; invalid inputs do not 
+advance or add evidence. 
+AC-12​
+FR-12 
+Main question or follow-
+up is active. 
+Select Skip; repeat at 
+final question. 
+Next main question or completed 
+results appear; skipped text 
+contributes no evidence. 
+AC-13​
+FR-13 
+Question 2 of 7 is active. 
+Answer and open a 
+follow-up. 
+Progress remains 2 of 7 until the next 
+main question. 
+AC-14​
+FR-14 
+Fresh interview for each 
+of five roles. 
+Finish all turns; call /
+complete early, after 
+cancellation, and after 
+final turn. 
+Seven main questions, at most two 
+follow-ups, automatic final-turn 
+result. Early or canceled completion 
+rejected; completed request returns 
+the same result. 
+AC-15​
+FR-15 
+Results contain 
+suggestions for other 
+roles. 
+Keep the original role. 
+The trial and roadmap use the 
+original role ID. 
+AC-16​
+FR-16 
+Results suggest IT 
+Project Coordinator from 
+another role. 
+Select Try This Career. 
+Mission and roadmap use 
+coordinator; original interview role 
+is unchanged. 
+AC-17​
+FR-17 
+Each of the four other 
+roles is selected. 
+Open its trial. 
+Correct preview label and roadmap 
+action appear; no completion XP is 
+granted. 
+AC-18​
+FR-18 
+Interview has all skips or 
+sparse answers. 
+Test 2 vs 3 non-
+skipped answers of at 
+least 5 words; 1 vs 2 
+supported skills; no 
+supported match. 
+With fewer than three qualifying 
+answers, fewer than two supported 
+skills, or no supported role, show no 
+matches; the retry, original-role 
+starter roadmap and lobby routes 
+remain available. With exactly three 
+qualifying answers and exactly two 
+supported skills, matching is 
+permitted only if role evidence 
+qualifies. 
+AC-19​
+FR-19 
+Results or roadmap is 
+open. 
+Return to lobby; start 
+another interview. 
+All booths remain available. New 
+interview starts at question 1; 
+session progress remains. 
+AC-20​
+FR-20 
+Active interview. 
+Select Leave Room and 
+confirm; repeat and 
+decline. 
+Confirm returns to the lobby without 
+the completion reward; decline stays 
+in the interview. 
+AC-21​
+FR-21 
+Settings or interview 
+start is available. 
+Choose local mode; 
+start interview. 
+Demonstration label appears; no 
+external AI request is made. 
+AC-22​
+FR-22 
+New guest session. 
+Complete each 
+milestone twice. 
+XP increases only on its first eligible 
+completion; previews earn no 
+mission XP. 
+AC-23​
+FR-23 
+New guest session. 
+Meet each badge 
+condition. 
+The correct badge appears once; no 
+badge for repeat visits or previews. 
+ITS120P/CM8  |  Version 1.0  |  25 
+
+===== PAGE 26 =====
+CareerQuest / Software Requirements Specification     Group 2 
+Check / 
+link 
+Given 
+When 
+Then 
+AC-24​
+FR-24 
+Guest has completed 
+exploration activities. 
+Open Career Journal 
+after each eligible 
+activity and inspect 
+save status. 
+Visited booths, completed 
+interviews, suggestions, mission 
+attempts, opened roadmaps, badges, 
+XP, and saving status match current 
+guest; no other guest records. 
+AC-25​
+FR-25 
+Valid or corrupt local 
+save exists. 
+Continue, reset, or 
+launch with corrupt 
+save. 
+Valid data restores; confirmed reset 
+removes saved state; corrupt save 
+permits new play. 
+AC-26​
+NFR-01 
+Loaded WebGL build; 
+laptop, cold scene 
+transition. 
+Measure 10 Enter 
+Office transitions. 
+At least 9 take 3 seconds or less. 
+Record initial load separately. 
+AC-27​
+NFR-02 
+Desktop and touch-
+capable target device. 
+Complete a full route 
+with each input 
+method; measure 
+targets. 
+Both routes complete, essential 
+targets meet size, and focus is visible. 
+AC-28​
+NFR-03 
+Recorded browser 
+versions and listed 
+viewport sizes. 
+Play through interview, 
+mission, and roadmap. 
+No essential action is clipped or 
+unreadable; record device-specific 
+failures. 
+AC-29​
+NFR-04 
+Guest with distinctive 
+test text; local and live-
+mode configurations. 
+Decline save; end 
+session; inspect 
+records, caches, local 
+storage, logs, and 
+retention. Test 
+inactivity at 29 and 30 
+minutes. 
+No unapproved local save or 
+transcript log. External processing 
+and retention disclosed; inactive 
+records and related caches are gone 
+at 30 minutes or explicit termination. 
+AC-30​
+NFR-05 
+Active interview; two 
+accepted answers. 
+Inject timeouts and 
+retries, rate limits, and 
+malformed output; 
+measure total wait and 
+failure recovery. 
+Fallback appears within 2 seconds of 
+detection and no later than 26 
+seconds from submission in 
+controlled tests. Answers stay intact, 
+and later provider use matches 
+mode. 
+AC-31​
+NFR-06 
+Ten varied interview 
+fixtures including skips, 
+negation, and irrelevant 
+keyword lists. 
+Compare results with 
+stored responses and 
+rubric. 
+All supported claims trace to 
+evidence; zero invented claims or 
+hiring promises. 
+AC-32​
+NFR-07 
+Ten first-time students; 
+game loaded. 
+Observe each player 
+from lobby to roadmap. 
+At least eight satisfy both time and 
+hint limits. 
+AC-33​
+NFR-08 
+Two sessions; 
+configured backend and 
+production host. 
+Test cross-session 
+access, duplicate/stale 
+requests, markup, 
+unauthorized origins, 
+rate limits, and 
+adversarial student 
+instructions. 
+Unauthorized changes fail; duplicates 
+do not mutate state; disallowed 
+origins lack permission; no secret or 
+executable markup. Provider cannot 
+perform privileged actions; unsafe or 
+invalid output uses fallback; HTTPS 
+verified. 
+ITS120P/CM8  |  Version 1.0  |  26 
+
+===== PAGE 27 =====
+CareerQuest / Software Requirements Specification     Group 2 
+Check / 
+link 
+Given 
+When 
+Then 
+AC-34​
+NFR-09 
+WebGL build; desktop 
+and mobile viewports. 
+Inspect seven named 
+core scenes and 
+journal/settings 
+panels; interact with 
+each booth and 
+Welcome Desk. 
+Seven core scenes and panels have 
+consistent art and readable controls; 
+all booths and desk are reachable. 
+ITS120P/CM8  |  Version 1.0  |  27 
+
+===== PAGE 28 =====
+CareerQuest / Software Requirements Specification     Group 2 
+IV.D. Requirements traceability 
+The following matrix links every requirement to its source, use case or figure, acceptance check, and 
+provisional repository identifier. The repository identifiers are retained here for reconciliation, not used 
+as duplicate SRS requirement numbers. 
+Req. ID 
+Source / problem 
+Use case 
+Check 
+Repository mapping 
+FR-01 
+P-01; S-03 
+UC-01 
+AC-01 
+CQ-FR-01–04 
+FR-02 
+P-01; S-03 
+UC-01 
+AC-02 
+CQ-FR-05 
+FR-03 
+P-02; S-03 
+UC-02 
+AC-03 
+CQ-FR-06–07 
+FR-04 
+P-02; S-03 
+UC-03 
+AC-04 
+CQ-FR-08 
+FR-05 
+P-01; S-03 
+UC-03 
+AC-05 
+CQ-FR-09 
+FR-06 
+P-03; S-03 
+UC-04 
+AC-06 
+CQ-FR-10 
+FR-07 
+P-03; S-03 
+UC-05 
+AC-07 
+CQ-FR-12 
+FR-08 
+S-03; S-05 
+UC-02 
+AC-08 
+CQ-FR-07 
+FR-09 
+S-01; S-05 
+UC-06 
+AC-09 
+CQ-FR-14 
+FR-10 
+P-02; S-03 
+UC-02 
+AC-10 
+CQ-FR-06 
+FR-11 
+S-06 
+UC-02 
+AC-11 
+CQ-FR-06 
+FR-12 
+S-03; S-06 
+UC-02 
+AC-12 
+CQ-FR-06 
+FR-13 
+S-03; S-05 
+UC-02 
+AC-13 
+CQ-FR-06 
+FR-14 
+S-03; S-05; S-06 
+UC-02 
+AC-14 
+CQ-FR-06 
+FR-15 
+P-01; S-03 
+UC-03 
+AC-15 
+CQ-FR-09 
+FR-16 
+P-01; S-05 
+UC-03 
+AC-16 
+CQ-FR-09 
+FR-17 
+P-03; S-03 
+UC-04 
+AC-17 
+CQ-FR-11 
+FR-18 
+S-05; S-06 
+UC-03 
+AC-18 
+CQ-FR-09 
+FR-19 
+S-03; S-05 
+UC-01 
+AC-19 
+CQ-FR-03, 13 
+FR-20 
+S-05; S-06 
+UC-02 
+AC-20 
+CQ-FR-06 
+FR-21 
+S-05; S-06 
+UC-02 
+AC-21 
+CQ-FR-07 
+FR-22 
+S-05 
+UC-06 
+AC-22 
+CQ-FR-13 
+FR-23 
+S-05 
+UC-06 
+AC-23 
+CQ-FR-13 
+FR-24 
+S-05 
+UC-06 
+AC-24 
+CQ-FR-13 
+FR-25 
+S-05 
+UC-06 
+AC-25 
+CQ-FR-14 
+NFR-01 
+S-05; RT-01 
+Pilot-wide 
+AC-26 
+CQ-NFR-04 
+NFR-02 
+S-03; RT-01 
+Pilot-wide 
+AC-27 
+CQ-NFR-03 
+NFR-03 
+S-05; RT-01 
+Pilot-wide 
+AC-28 
+CQ-NFR-03 
+NFR-04 
+S-01; S-06; RT-01 
+Pilot-wide 
+AC-29 
+CQ-FR-14; CQ-NFR-02 
+NFR-05 
+S-06; RT-01 
+Pilot-wide 
+AC-30 
+CQ-FR-07 
+NFR-06 
+S-03; S-06; RT-01 
+Pilot-wide 
+AC-31 
+CQ-FR-08–09; CQ-NFR-02 
+NFR-07 
+S-03; RT-01 
+Pilot-wide 
+AC-32 
+CQ-NFR-03 
+NFR-08 
+S-06; RT-01; S-07 
+Pilot-wide 
+AC-33 
+CQ-NFR-02 
+NFR-09 
+S-03; S-05 
+Pilot-wide 
+AC-34 
+CQ-NFR-01 
+ 
+ITS120P/CM8  |  Version 1.0  |  28 
+
+===== PAGE 29 =====
+CareerQuest / Software Requirements Specification     Group 2 
+IV.E. Verification basis and open issues 
+This specification uses the current five-booth gameplay plan and the development branch as its release 
+baseline. Progression and optional local saving are included because the repository documents them as 
+implemented. The original proposal’s six-role list is superseded by the five-booth plan. The current 
+interview limit is two follow-ups in total, not two per question. The numerical quality targets remain 
+acceptance requirements. 
+Source 
+Document or evidence 
+S-01 
+Group 2. CareerQuest: An AI-Powered Career Exploration Game. Concept proposal, 2026, 
+pp. 1–4. 
+S-03 
+Group 2. CareerQuest: Try the role. Discover your path. Concept gameplay document, 
+November 2026, pp. 2–8. 
+S-05 
+TomTaruc/CareerQuest, 
+dev/careerquest-v1: 
+README.md, 
+ARCHITECTURE.md, 
+GAME_DESIGN.md, 
+AI_INTEGRATION.md, 
+REQUIREMENTS_TRACEABILITY.md 
+and 
+QA_REPORT.md. 
+Reviewed 
+December 
+5, 
+2026. 
+https://github.com/TomTaruc/
+CareerQuest/tree/dev/careerquest-v1 
+S-06 
+Same branch, backend/app/main.py, interview_service.py, assessment.py, config.py; 
+backend/providers/base.py, fallback_service.py, demo_provider.py, gemini_provider.py; 
+content rubric.json and interviews.json. Source review December 5, 2026. Also: backend/
+schemas/models.py. Rechecked December 5, 2026. 
+Research 
+Castro, E. A. G. (2024). Employability, career adaptability, and future-oriented emotional 
+responses to the work transition of college-graduating students at a Philippine HEI: Post-
+COVID-19 study. Malaysian Online Journal of Educational Management, 12(3), 54–72. 
+https://doi.org/10.22452/mojem.vol12no3.4 
+S-07 
+OWASP. LLM Prompt Injection Prevention Cheat Sheet. https://cheatsheetseries.owasp.org/
+cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html (accessed December 5, 2026). 
+RT-01 
+Proposed Group 2 release acceptance targets: quantitative performance, accessibility, privacy, 
+reliability, feedback, usability and security conditions in Section III.B. These are design decisions, 
+not measured results or external standards. 
+1. Verification status 
+The repository QA report dated December 3, 2026 records 39 successful automated tests: 25 backend, 10 
+Unity Edit Mode and 4 Unity Play Mode. It also records a WebGL build and HTTP integration checks. This 
+document review did not rerun these tests. Live Gemini, physical mobile browsers, browser performance 
+and the class playtest require separate evidence. 
+The following release checks remain open. The proposed 30-minute expiry and 26-second total wait 
+ceiling require evidence of implementation and testing. The client design has not been independently 
+verified against the complete Unity source. 
+ITS120P/CM8  |  Version 1.0  |  29 
+
+===== PAGE 30 =====
+CareerQuest / Software Requirements Specification     Group 2 
+2. Open issues and risks 
+ID / link 
+Issue and required action 
+Status / proposed owner 
+OI-01 / FR-14 
+Reject /complete before the final 
+required turn; retain automatic 
+completion. 
+Open / backend 
+OI-02 / NFR-04 
+Expire server state and request 
+caches 
+after 
+30 
+minutes 
+of 
+inactivity; 
+clear 
+on 
+explicit 
+termination. 
+Open / backend 
+OI-03 / FR-08, NFR-05 
+Keep actual provider use consistent 
+with the displayed fallback mode; 
+enforce total wait ceiling. 
+Open / backend and client 
+OI-04 / NFR-06 
+Check 
+negated 
+or 
+irrelevant 
+keyword 
+matches 
+and 
+correct 
+misleading evidence. 
+Open / assessment 
+OI-05 / NFR-08 
+Verify instruction isolation, strict 
+provider output types, safe context, 
+and 
+fallback 
+behavior 
+against 
+adversarial inputs. 
+Open / backend and QA 
+OI-06 / 
+NFR-01–03, 
+NFR-07, 
+NFR-09 
+Execute 
+device, 
+browser, 
+performance, accessibility, usability 
+and scene checks on the release 
+build. 
+Open / client and QA 
+IV.F. Terms used in this specification 
+Term 
+Meaning 
+NPC 
+Non-player character; the fictional employer in a practice interview. 
+Skills snapshot 
+Practice feedback based on recorded answer evidence; not a measure of 
+employability. 
+Career match 
+An explanation of a role suggestion for further exploration. 
+Trial mission 
+A short fictional workplace situation with choices and trade-off feedback. 
+Roadmap 
+A role-specific set of possible learning activities and career steps. 
+Demonstration Mode 
+Practice with predefined content without a live AI request. 
+Fallback Mode 
+Continued practice with predefined content after a live service failure. 
+XP 
+Experience points awarded for exploration milestones. 
+Live AI Mode 
+Interview mode in which the backend uses Gemini for acknowledgment and possible 
+follow-up; assessment remains deterministic. 
+Supporting skill 
+An additional skill defined in the assessment rubric that appears in the result only 
+when recorded answers provide evidence for it. 
+ 
+ITS120P/CM8  |  Version 1.0  |  30 
