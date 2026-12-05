@@ -27,10 +27,53 @@ namespace CareerQuest.UI
         public static readonly Color Wood      = Hex("#B88B61");
         public static readonly Color Gold      = Hex("#E0B854");
         public static readonly Color Danger    = Hex("#B34A4A");
+        public static readonly Color Success   = Hex("#1D7A5F");
+        public static readonly Color SelectedBg = Hex("#D6ECE5");
         public static readonly Color TextDark  = Hex("#142430");
         public static readonly Color TextMuted = Hex("#475C6B");
         public static readonly Color TextLight = Hex("#F6F1E5");
-        public static readonly Color Overlay   = new Color(0.078f, 0.141f, 0.188f, 0.72f);
+        public static readonly Color Overlay   = new Color(0.078f, 0.141f, 0.188f, 0.68f);
+
+        // Unified V1.1 Spacing Scale (4, 8, 12, 16, 24, 32)
+        public const float Space4  = 4f;
+        public const float Space8  = 8f;
+        public const float Space12 = 12f;
+        public const float Space16 = 16f;
+        public const float Space24 = 24f;
+        public const float Space32 = 32f;
+
+        // Unified V1.1 Typography Scale (verified after 1280x720 CanvasScaler)
+        public const float TypeHero      = 36f;
+        public const float TypeTitle     = 26f;
+        public const float TypeHeading   = 20f;
+        public const float TypeQuestion  = 19f;
+        public const float TypeBody      = 16f;
+        public const float TypeSecondary = 14f;
+        public const float TypeCaption   = 13f;
+
+        // Touch-friendly minimum target size (>=44 CSS px)
+        public const float MinTouchHeight = 46f;
+
+        /// <summary>
+        /// Optional viewport override used by automated multi-resolution QA captures.
+        /// Null during normal gameplay so live Screen dimensions are used.
+        /// </summary>
+        public static Vector2Int? ViewportOverride;
+
+        public static bool IsPortraitViewport =>
+            ViewportOverride.HasValue
+                ? ViewportOverride.Value.y > ViewportOverride.Value.x
+                : Screen.height > Screen.width;
+
+        /// <summary>
+        /// Clamps modal dimensions safely for narrow mobile portrait viewports (e.g. 360x800 / 390x844)
+        /// while preserving generous desktop proportions.
+        /// </summary>
+        public static Vector2 FitModalSize(float desktopWidth, float desktopHeight)
+        {
+            if (!IsPortraitViewport) return new Vector2(desktopWidth, desktopHeight);
+            return new Vector2(Mathf.Min(desktopWidth, 592f), Mathf.Min(desktopHeight * 1.18f, 920f));
+        }
 
         private static CareerQuestAssetCatalog _cachedCatalog;
 
@@ -182,9 +225,10 @@ namespace CareerQuest.UI
             btn.targetGraphic = img;
             var colors = btn.colors;
             colors.normalColor = Color.white;
-            colors.highlightedColor = new Color(0.92f, 0.96f, 0.95f, 1f);
-            colors.pressedColor = new Color(0.78f, 0.85f, 0.84f, 1f);
-            colors.disabledColor = new Color(0.62f, 0.65f, 0.66f, 0.7f);
+            colors.highlightedColor = new Color(0.92f, 0.97f, 0.95f, 1f);
+            colors.selectedColor = new Color(0.86f, 0.95f, 0.92f, 1f);
+            colors.pressedColor = new Color(0.76f, 0.86f, 0.84f, 1f);
+            colors.disabledColor = new Color(0.62f, 0.65f, 0.66f, 0.65f);
             colors.fadeDuration = 0.08f;
             btn.colors = colors;
 
@@ -198,6 +242,138 @@ namespace CareerQuest.UI
             });
 
             return btn;
+        }
+
+        public static Image CreateStatusPill(
+            Transform parent,
+            string name,
+            string label,
+            Color bgColor,
+            Color? textColor = null,
+            float minWidth = 110f,
+            float minHeight = 28f)
+        {
+            var pill = CreateSolidBox(parent, name, bgColor);
+            var le = pill.gameObject.AddComponent<LayoutElement>();
+            le.minWidth = minWidth;
+            le.preferredWidth = minWidth;
+            le.minHeight = minHeight;
+            le.preferredHeight = minHeight;
+            le.flexibleWidth = 0f;
+            var txt = CreateLabel(pill.transform, "Txt", label, 13f, textColor ?? TextLight, FontStyles.Bold, TextAlignmentOptions.Center);
+            Stretch(txt.rectTransform, 8f, 2f, 8f, 2f);
+            return pill;
+        }
+
+        public static GameObject CreateIcon(Transform parent, string name, Sprite sprite, float size = 28f)
+        {
+            var go = new GameObject(name, typeof(RectTransform));
+            go.transform.SetParent(parent, false);
+            var img = go.AddComponent<Image>();
+            img.sprite = sprite;
+            img.preserveAspect = true;
+            img.enabled = sprite != null;
+            var le = go.AddComponent<LayoutElement>();
+            le.minWidth = size;
+            le.minHeight = size;
+            le.preferredWidth = size;
+            le.preferredHeight = size;
+            le.flexibleWidth = 0f;
+            le.flexibleHeight = 0f;
+            return go;
+        }
+
+        public static GameObject CreateProgressBar(Transform parent, string name, float ratio, Color fillColor, float height = 10f)
+        {
+            var track = CreateSolidBox(parent, name, CreamSh);
+            var le = track.gameObject.AddComponent<LayoutElement>();
+            le.minHeight = height;
+            le.preferredHeight = height;
+            le.flexibleWidth = 1f;
+
+            var fill = CreateSolidBox(track.transform, "Fill", fillColor);
+            var frt = fill.rectTransform;
+            frt.anchorMin = new Vector2(0f, 0f);
+            frt.anchorMax = new Vector2(Mathf.Clamp01(ratio), 1f);
+            frt.offsetMin = Vector2.zero;
+            frt.offsetMax = Vector2.zero;
+            return track.gameObject;
+        }
+
+        public static Button CreateToggleRow(
+            Transform parent,
+            string name,
+            string label,
+            string subtitle,
+            bool initialState,
+            Action<bool> onChanged)
+        {
+            bool state = initialState;
+            var row = CreateSolidBox(parent, name, CreamHi);
+            AddHorizontalLayout(row.gameObject, 12f, 12, TextAnchor.MiddleLeft);
+
+            var txtCol = new GameObject("TextCol", typeof(RectTransform));
+            txtCol.transform.SetParent(row.transform, false);
+            txtCol.AddComponent<LayoutElement>().flexibleWidth = 1f;
+            AddVerticalLayout(txtCol, 2f, 0);
+            CreateLabel(txtCol.transform, "Lbl", label, TypeBody, Navy, FontStyles.Bold);
+            if (!string.IsNullOrEmpty(subtitle))
+            {
+                CreateLabel(txtCol.transform, "Sub", subtitle, TypeCaption, TextMuted);
+            }
+
+            var pill = CreateSolidBox(row.transform, "SwitchPill", state ? Teal : Gray);
+            var ple = pill.gameObject.AddComponent<LayoutElement>();
+            ple.minWidth = 86f;
+            ple.preferredWidth = 86f;
+            ple.minHeight = 36f;
+            ple.preferredHeight = 36f;
+            ple.flexibleWidth = 0f;
+            var pillTxt = CreateLabel(pill.transform, "StateTxt", state ? "ON" : "OFF", 14f, state ? TextLight : Navy, FontStyles.Bold, TextAlignmentOptions.Center);
+            Stretch(pillTxt.rectTransform, 6, 2, 6, 2);
+
+            var btn = row.gameObject.AddComponent<Button>();
+            btn.targetGraphic = row;
+            btn.onClick.AddListener(() =>
+            {
+                state = !state;
+                pill.color = state ? Teal : Gray;
+                pillTxt.text = state ? "ON" : "OFF";
+                pillTxt.color = state ? TextLight : Navy;
+                GuestSessionManager.Instance?.Audio?.PlaySfx("sfx_ui_click", 0.7f);
+                onChanged?.Invoke(state);
+            });
+            return btn;
+        }
+
+        public static (Button toggleBtn, GameObject bodyRoot) CreateCollapsibleSection(
+            Transform parent,
+            string name,
+            string title,
+            bool startExpanded = false)
+        {
+            var container = CreateSolidBox(parent, name, CreamHi);
+            AddVerticalLayout(container.gameObject, 6f, 10);
+
+            bool expanded = startExpanded;
+            TextMeshProUGUI btnLbl = null;
+            GameObject body = null;
+
+            var toggleBtn = CreateButton(container.transform, "ToggleBtn", (expanded ? "[-] " : "[+] ") + title, () =>
+            {
+                expanded = !expanded;
+                if (body != null) body.SetActive(expanded);
+                if (btnLbl != null) btnLbl.text = (expanded ? "[-] " : "[+] ") + title;
+            }, variant: "cream", minHeight: 40f, fontSize: 15f);
+            btnLbl = toggleBtn.GetComponentInChildren<TextMeshProUGUI>();
+            btnLbl.alignment = TextAlignmentOptions.Left;
+
+            body = new GameObject("Body", typeof(RectTransform));
+            body.transform.SetParent(container.transform, false);
+            AddVerticalLayout(body, 6f, 6);
+            body.SetActive(expanded);
+
+            return (toggleBtn, body);
         }
 
         public static (ScrollRect scroll, RectTransform content) CreateScrollView(

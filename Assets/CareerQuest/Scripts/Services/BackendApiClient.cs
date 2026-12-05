@@ -40,6 +40,7 @@ namespace CareerQuest.Services
         public string questionId;
         public string answerText;
         public string requestId;
+        public string answerSource = "custom";
     }
 
     [Serializable]

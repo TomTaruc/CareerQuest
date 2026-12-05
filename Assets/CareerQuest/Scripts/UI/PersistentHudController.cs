@@ -52,57 +52,65 @@ namespace CareerQuest.UI
             _canvas = PixelUITheme.CreateResponsiveCanvas("CareerQuest_HUD", sortOrder: 30);
             _canvas.transform.SetParent(transform, false);
 
-            // Top bar (compact, restrained dark navy frame)
+            bool portrait = PixelUITheme.IsPortraitViewport;
+
+            // Top bar (compact, restrained dark navy frame — adapts cleanly to desktop & mobile portrait)
             var topBar = PixelUITheme.CreatePanel(_canvas.transform, "TopHudBar", dark: true);
             var topRt = topBar.rectTransform;
             topRt.anchorMin = new Vector2(0f, 1f);
             topRt.anchorMax = new Vector2(1f, 1f);
             topRt.pivot = new Vector2(0.5f, 1f);
-            topRt.sizeDelta = new Vector2(0f, 54f);
+            topRt.sizeDelta = new Vector2(0f, portrait ? 62f : 56f);
             topRt.anchoredPosition = Vector2.zero;
 
-            PixelUITheme.AddHorizontalLayout(topBar.gameObject, 10f, 8, TextAnchor.MiddleLeft);
+            PixelUITheme.AddHorizontalLayout(topBar.gameObject, portrait ? 8f : 10f, 8, TextAnchor.MiddleLeft);
 
             // XP Badge
             _xpText = PixelUITheme.CreateLabel(topBar.transform, "XpText", "0 XP", 16f, PixelUITheme.Gold, FontStyles.Bold);
-            _xpText.gameObject.AddComponent<LayoutElement>().minWidth = 86f;
+            _xpText.gameObject.AddComponent<LayoutElement>().minWidth = portrait ? 76f : 86f;
 
             // Milestone Badges count
             _badgeText = PixelUITheme.CreateLabel(topBar.transform, "BadgeText", "Badges: 0/3", 15f, PixelUITheme.Mint, FontStyles.Bold);
-            _badgeText.gameObject.AddComponent<LayoutElement>().minWidth = 108f;
+            _badgeText.gameObject.AddComponent<LayoutElement>().minWidth = portrait ? 104f : 112f;
 
-            // Contextual objective
+            // Contextual objective (shown cleanly on landscape; spacer on narrow portrait to avoid crowding)
             _objectiveText = PixelUITheme.CreateLabel(topBar.transform, "ObjectiveText", "", 14f, PixelUITheme.CreamHi);
-            _objectiveText.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
-
-            if (includeQuickBooths)
+            var objLe = _objectiveText.gameObject.AddComponent<LayoutElement>();
+            objLe.flexibleWidth = 1f;
+            if (portrait)
             {
-                var qbBtn = PixelUITheme.CreateButton(topBar.transform, "QuickBoothsBtn", "Booths", ToggleQuickBoothDrawer, "dark", 36f, 14f);
-                qbBtn.gameObject.AddComponent<LayoutElement>().minWidth = 92f;
+                _objectiveText.text = string.Empty;
             }
 
-            var journalBtn = PixelUITheme.CreateButton(topBar.transform, "JournalBtn", "Journal", OpenJournal, "teal", 36f, 14f);
-            journalBtn.gameObject.AddComponent<LayoutElement>().minWidth = 96f;
+            float btnH = portrait ? 44f : 38f;
+            if (includeQuickBooths)
+            {
+                var qbBtn = PixelUITheme.CreateButton(topBar.transform, "QuickBoothsBtn", "Offices", ToggleQuickBoothDrawer, "dark", btnH, 14f);
+                qbBtn.gameObject.AddComponent<LayoutElement>().minWidth = portrait ? 88f : 96f;
+            }
 
-            var settingsBtn = PixelUITheme.CreateButton(topBar.transform, "SettingsBtn", "Menu", OpenSettings, "cream", 36f, 14f);
-            settingsBtn.gameObject.AddComponent<LayoutElement>().minWidth = 84f;
+            var journalBtn = PixelUITheme.CreateButton(topBar.transform, "JournalBtn", "Journal", OpenJournal, "teal", btnH, 14f);
+            journalBtn.gameObject.AddComponent<LayoutElement>().minWidth = portrait ? 92f : 96f;
 
-            // Contextual bottom interaction button ([E] Enter Office / [E] Talk)
+            var settingsBtn = PixelUITheme.CreateButton(topBar.transform, "SettingsBtn", "Menu", OpenSettings, "cream", btnH, 14f);
+            settingsBtn.gameObject.AddComponent<LayoutElement>().minWidth = portrait ? 80f : 84f;
+
+            // Contextual bottom interaction button ([E] Enter Office / [E] Enter — Role)
             _actionPromptButton = PixelUITheme.CreateButton(
                 _canvas.transform,
                 "ActionPromptBtn",
                 "[E] Interact",
                 () => onActionButtonClicked?.Invoke(),
                 variant: "teal",
-                minHeight: 50f,
-                fontSize: 17f
+                minHeight: portrait ? 58f : 52f,
+                fontSize: portrait ? 18f : 17f
             );
             var actRt = _actionPromptButton.GetComponent<RectTransform>();
             actRt.anchorMin = new Vector2(0.5f, 0f);
             actRt.anchorMax = new Vector2(0.5f, 0f);
             actRt.pivot = new Vector2(0.5f, 0f);
-            actRt.sizeDelta = new Vector2(300f, 50f);
-            actRt.anchoredPosition = new Vector2(0f, 18f);
+            actRt.sizeDelta = new Vector2(portrait ? 340f : 330f, portrait ? 58f : 52f);
+            actRt.anchoredPosition = new Vector2(0f, portrait ? 24f : 18f);
             _actionPromptLabel = _actionPromptButton.GetComponentInChildren<TextMeshProUGUI>();
             _actionPromptButton.gameObject.SetActive(false);
 
@@ -158,11 +166,11 @@ namespace CareerQuest.UI
             drt.anchorMin = new Vector2(1f, 1f);
             drt.anchorMax = new Vector2(1f, 1f);
             drt.pivot = new Vector2(1f, 1f);
-            drt.sizeDelta = new Vector2(270f, 360f);
+            drt.sizeDelta = new Vector2(276f, 388f);
             drt.anchoredPosition = new Vector2(-14f, -64f);
             PixelUITheme.AddVerticalLayout(drawer.gameObject, 8f, 12);
 
-            PixelUITheme.CreateLabel(drawer.transform, "QBHdr", "Quick Booth Select", 16f, PixelUITheme.Navy, FontStyles.Bold);
+            PixelUITheme.CreateLabel(drawer.transform, "QBHdr", "Jump to Career Office", 16f, PixelUITheme.Navy, FontStyles.Bold);
             var mgr = GuestSessionManager.Instance;
             if (mgr != null)
             {
@@ -173,13 +181,13 @@ namespace CareerQuest.UI
                     {
                         _quickBoothDrawer.SetActive(false);
                         _onQuickBoothSelected?.Invoke(cid);
-                    }, variant: "cream", minHeight: 40f, fontSize: 14f);
+                    }, variant: "cream", minHeight: 44f, fontSize: 14f);
                 }
                 PixelUITheme.CreateButton(drawer.transform, "QB_Welcome", "Welcome Desk Guide", () =>
                 {
                     _quickBoothDrawer.SetActive(false);
                     _onQuickBoothSelected?.Invoke("welcome_desk");
-                }, variant: "teal", minHeight: 40f, fontSize: 14f);
+                }, variant: "teal", minHeight: 44f, fontSize: 14f);
             }
 
             _quickBoothDrawer = drawer.gameObject;
@@ -309,7 +317,10 @@ namespace CareerQuest.UI
             var prog = mgr.ActiveSession.progress;
             if (_xpText != null) _xpText.text = $"{prog.explorationXp} XP";
             if (_badgeText != null) _badgeText.text = $"Badges: {prog.unlockedBadgeIds.Count}/3";
-            if (_objectiveText != null) _objectiveText.text = mgr.GetCurrentObjectiveHint(_sceneName);
+            if (_objectiveText != null)
+            {
+                _objectiveText.text = PixelUITheme.IsPortraitViewport ? string.Empty : mgr.GetCurrentObjectiveHint(_sceneName);
+            }
         }
 
         private void HandleXpAwarded(int amount, string reason)

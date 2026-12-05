@@ -9,8 +9,9 @@ using UnityEngine.UI;
 namespace CareerQuest.UI
 {
     /// <summary>
-    /// Reusable pixel-art modal controllers: ConfirmDialog, WelcomeModal, RoleInfoModal,
-    /// CareerJournalModal, and SettingsModal.
+    /// V1.1 Reusable Pixel-Art Modals (Sections 8, 9, 20, 21, 22):
+    /// ConfirmDialog, streamlined 3-step Welcome Desk Guide, concise Role Information screen,
+    /// Achievement-driven Career Journal, and Grouped Toggle Settings & Privacy panel.
     /// </summary>
     public static class CareerQuestModals
     {
@@ -29,34 +30,35 @@ namespace CareerQuest.UI
             var crt = card.rectTransform;
             crt.anchorMin = new Vector2(0.5f, 0.5f);
             crt.anchorMax = new Vector2(0.5f, 0.5f);
-            crt.sizeDelta = new Vector2(520f, 260f);
-            PixelUITheme.AddVerticalLayout(card.gameObject, 14f, 22);
+            crt.sizeDelta = PixelUITheme.FitModalSize(540f, 270f);
+            PixelUITheme.AddVerticalLayout(card.gameObject, PixelUITheme.Space16, 24);
 
-            PixelUITheme.CreateLabel(card.transform, "Title", title, 22f, PixelUITheme.Navy, FontStyles.Bold);
-            var bodyLbl = PixelUITheme.CreateLabel(card.transform, "Body", body, 16f, PixelUITheme.TextDark);
+            PixelUITheme.CreateLabel(card.transform, "Title", title, PixelUITheme.TypeHeading, PixelUITheme.Navy, FontStyles.Bold);
+            var bodyLbl = PixelUITheme.CreateLabel(card.transform, "Body", body, PixelUITheme.TypeBody, PixelUITheme.TextDark);
             bodyLbl.gameObject.AddComponent<LayoutElement>().flexibleHeight = 1f;
 
             var row = new GameObject("Buttons", typeof(RectTransform));
             row.transform.SetParent(card.transform, false);
-            PixelUITheme.AddHorizontalLayout(row, 12f, 0, TextAnchor.MiddleRight);
+            PixelUITheme.AddHorizontalLayout(row, PixelUITheme.Space12, 0, TextAnchor.MiddleRight);
 
             var cancelBtn = PixelUITheme.CreateButton(row.transform, "CancelBtn", cancelLabel, () =>
             {
                 UnityEngine.Object.Destroy(overlay);
                 onCancel?.Invoke();
-            }, variant: "cream", minHeight: 44f);
+            }, variant: "cream", minHeight: PixelUITheme.MinTouchHeight);
             cancelBtn.gameObject.AddComponent<LayoutElement>().minWidth = 140f;
 
             var okBtn = PixelUITheme.CreateButton(row.transform, "ConfirmBtn", confirmLabel, () =>
             {
                 UnityEngine.Object.Destroy(overlay);
                 onConfirm?.Invoke();
-            }, variant: destructive ? "danger" : "teal", minHeight: 44f);
-            okBtn.gameObject.AddComponent<LayoutElement>().minWidth = 170f;
+            }, variant: destructive ? "danger" : "teal", minHeight: PixelUITheme.MinTouchHeight);
+            okBtn.gameObject.AddComponent<LayoutElement>().minWidth = 175f;
 
             return overlay;
         }
 
+        // ---------- Section 8: Streamlined 3-Step Welcome Desk Onboarding ----------
         public static GameObject ShowWelcomeDeskModal(Transform canvasParent, Action onClosed)
         {
             var overlay = CreateOverlay(canvasParent, "WelcomeModalOverlay");
@@ -64,34 +66,36 @@ namespace CareerQuest.UI
             var crt = card.rectTransform;
             crt.anchorMin = new Vector2(0.5f, 0.5f);
             crt.anchorMax = new Vector2(0.5f, 0.5f);
-            crt.sizeDelta = new Vector2(680f, 500f);
-            PixelUITheme.AddVerticalLayout(card.gameObject, 12f, 22);
+            crt.sizeDelta = PixelUITheme.FitModalSize(680f, 500f);
+            PixelUITheme.AddVerticalLayout(card.gameObject, PixelUITheme.Space12, 22);
 
-            // Header bar
             var header = PixelUITheme.CreateSolidBox(card.transform, "Header", PixelUITheme.Navy);
-            header.gameObject.AddComponent<LayoutElement>().minHeight = 48f;
-            var hLbl = PixelUITheme.CreateLabel(header.transform, "Title", "WELCOME TO CAREERQUEST HQ", 20f, PixelUITheme.TextLight, FontStyles.Bold, TextAlignmentOptions.Center);
+            var hle = header.gameObject.AddComponent<LayoutElement>();
+            hle.minHeight = 54f;
+            hle.preferredHeight = 54f;
+            var hLbl = PixelUITheme.CreateLabel(header.transform, "Title", "WELCOME TO CAREERQUEST", 22f, PixelUITheme.TextLight, FontStyles.Bold, TextAlignmentOptions.Center);
             PixelUITheme.Stretch(hLbl.rectTransform, 12, 4, 12, 4);
 
-            var (_, content) = PixelUITheme.CreateScrollView(card.transform, "WelcomeScroll", 10f, 6);
+            var (_, content) = PixelUITheme.CreateScrollView(card.transform, "WelcomeScroll", 10f, 4);
             content.transform.parent.parent.gameObject.AddComponent<LayoutElement>().flexibleHeight = 1f;
 
-            PixelUITheme.CreateLabel(content, "Intro",
-                "CareerQuest lets you try five beginner-friendly IT career paths in one cozy virtual career fair — no registration or job experience required.",
-                16f, PixelUITheme.TextDark);
-            PixelUITheme.CreateLabel(content, "MoveTitle", "How to Move & Interact", 17f, PixelUITheme.Teal, FontStyles.Bold);
-            PixelUITheme.CreateLabel(content, "MoveBody",
-                "• Laptop / Desktop: Walk with WASD or Arrow Keys. Press E near any booth or desk to talk.\n• Mobile / Quick Access: Use the on-screen D-Pad, tap a booth, or open the Quick Booths menu in the top bar.",
-                15f, PixelUITheme.TextDark);
-            PixelUITheme.CreateLabel(content, "IntTitle", "How Practice Interviews Work", 17f, PixelUITheme.Teal, FontStyles.Bold);
-            PixelUITheme.CreateLabel(content, "IntBody",
-                "• Each booth has 7 short situational questions (plus up to 2 brief follow-ups).\n• Answer in your own words — school projects or what you would try both count. You can skip any question.\n• After finishing, you'll see evidence-based skill feedback, up to 3 career suggestions, a trial mission, and a personalized roadmap.",
-                15f, PixelUITheme.TextDark);
-            PixelUITheme.CreateLabel(content, "Notice",
-                "Important Reminder: All employer NPCs, companies, and workplace scenarios are fictional simulations built for student learning and exploration, not real hiring decisions.",
-                14f, PixelUITheme.TextMuted, FontStyles.Italic);
+            AddOnboardingStep(content, "1. Explore", "Walk around the lobby and choose an IT career office.", PixelUITheme.Catalog?.badgeCareerExplorer);
+            AddOnboardingStep(content, "2. Interview", "Answer workplace questions and discover demonstrated skills.", PixelUITheme.Catalog?.badgeFirstInterview);
+            AddOnboardingStep(content, "3. Discover", "Try a workplace challenge and review your career roadmap.", PixelUITheme.Catalog?.badgeProblemSolver);
 
-            var closeBtn = PixelUITheme.CreateButton(card.transform, "CloseBtn", "Got It — Explore the Lobby", () =>
+            // Compact controls strip
+            var ctrlBox = PixelUITheme.CreateSolidBox(content, "ControlsBox", PixelUITheme.SelectedBg);
+            PixelUITheme.AddVerticalLayout(ctrlBox.gameObject, 4f, 12);
+            PixelUITheme.CreateLabel(ctrlBox.transform, "CtrlHdr", "Controls", 15f, PixelUITheme.Navy, FontStyles.Bold);
+            PixelUITheme.CreateLabel(ctrlBox.transform, "CtrlRow",
+                "[WASD / Arrows] Move   ·   [E] Enter Door / Talk   ·   [Touch D-Pad / Tap Office / Offices Menu] Mobile",
+                14f, PixelUITheme.TextDark);
+
+            PixelUITheme.CreateLabel(content, "FictionalNote",
+                "All employers and scenarios are fictional simulations for student career practice.",
+                13f, PixelUITheme.TextMuted, FontStyles.Italic);
+
+            PixelUITheme.CreateButton(card.transform, "StartExploringBtn", "Start Exploring", () =>
             {
                 if (GuestSessionManager.Instance != null)
                 {
@@ -99,101 +103,112 @@ namespace CareerQuest.UI
                 }
                 UnityEngine.Object.Destroy(overlay);
                 onClosed?.Invoke();
-            }, variant: "teal", minHeight: 46f);
+            }, variant: "teal", minHeight: 50f, fontSize: 18f);
 
             return overlay;
         }
 
+        private static void AddOnboardingStep(Transform parent, string title, string desc, Sprite icon)
+        {
+            var row = PixelUITheme.CreateSolidBox(parent, "Step_" + title, PixelUITheme.CreamHi);
+            PixelUITheme.AddHorizontalLayout(row.gameObject, 12f, 12, TextAnchor.MiddleLeft);
+            PixelUITheme.CreateIcon(row.transform, "Icon", icon, 36f);
+
+            var col = new GameObject("Text", typeof(RectTransform));
+            col.transform.SetParent(row.transform, false);
+            col.AddComponent<LayoutElement>().flexibleWidth = 1f;
+            PixelUITheme.AddVerticalLayout(col, 2f, 0);
+            PixelUITheme.CreateLabel(col.transform, "T", title, 17f, PixelUITheme.Teal, FontStyles.Bold);
+            PixelUITheme.CreateLabel(col.transform, "D", desc, 15f, PixelUITheme.TextDark);
+        }
+
+        // ---------- Section 9: Concise Character-Based Career Information Screen ----------
         public static GameObject ShowRoleInfoModal(
             Transform canvasParent,
             CareerRole role,
-            Action onApplyForInterview,
-            Action onOpenRoadmapDirect,
-            Action onClose)
+            Action onStartInterview,
+            Action onViewRoadmap,
+            Action onBackToLobby)
         {
             var overlay = CreateOverlay(canvasParent, "RoleInfoOverlay");
             var card = PixelUITheme.CreatePanel(overlay.transform, "RoleInfoCard", dark: false);
             var crt = card.rectTransform;
             crt.anchorMin = new Vector2(0.5f, 0.5f);
             crt.anchorMax = new Vector2(0.5f, 0.5f);
-            crt.sizeDelta = new Vector2(740f, 560f);
-            PixelUITheme.AddVerticalLayout(card.gameObject, 10f, 20);
+            crt.sizeDelta = PixelUITheme.FitModalSize(720f, 520f);
+            PixelUITheme.AddVerticalLayout(card.gameObject, PixelUITheme.Space12, 20);
 
-            // Role accent header with NPC portrait
+            // Character-led header banner with prominent portrait & role icon
             var banner = PixelUITheme.CreateSolidBox(card.transform, "RoleBanner", PixelUITheme.Hex(role.accentHex));
-            var bannerLe = banner.gameObject.AddComponent<LayoutElement>();
-            bannerLe.minHeight = 76f;
-            bannerLe.preferredHeight = 76f;
-            PixelUITheme.AddHorizontalLayout(banner.gameObject, 14f, 10, TextAnchor.MiddleLeft);
+            var ble = banner.gameObject.AddComponent<LayoutElement>();
+            ble.minHeight = 96f;
+            ble.preferredHeight = 96f;
+            PixelUITheme.AddHorizontalLayout(banner.gameObject, 14f, 12, TextAnchor.MiddleLeft);
 
-            var portraitGo = new GameObject("Portrait", typeof(RectTransform));
-            portraitGo.transform.SetParent(banner.transform, false);
-            var pImg = portraitGo.AddComponent<Image>();
-            pImg.sprite = PixelUITheme.Catalog?.GetPortraitForCareer(role.id);
-            pImg.preserveAspect = true;
-            var ple = portraitGo.AddComponent<LayoutElement>();
-            ple.minWidth = 56f;
-            ple.minHeight = 56f;
-            ple.preferredWidth = 56f;
-            ple.preferredHeight = 56f;
-            ple.flexibleWidth = 0f;
-            ple.flexibleHeight = 0f;
+            PixelUITheme.CreateIcon(banner.transform, "Portrait", PixelUITheme.Catalog?.GetLargeInterviewPortrait(role.id), 72f);
 
             var titleCol = new GameObject("TitleCol", typeof(RectTransform));
             titleCol.transform.SetParent(banner.transform, false);
             titleCol.AddComponent<LayoutElement>().flexibleWidth = 1f;
-            PixelUITheme.AddVerticalLayout(titleCol, 2f, 0);
-            PixelUITheme.CreateLabel(titleCol.transform, "RoleName", role.name, 22f, PixelUITheme.TextLight, FontStyles.Bold);
+            PixelUITheme.AddVerticalLayout(titleCol, 3f, 0);
+            PixelUITheme.CreateLabel(titleCol.transform, "RoleName", role.name, 24f, PixelUITheme.TextLight, FontStyles.Bold);
             PixelUITheme.CreateLabel(titleCol.transform, "NpcMeta",
-                $"{role.npc.name} — {role.npc.title} at {role.npc.company} (Fictional Employer)",
+                $"{role.npc.name}  ·  {role.npc.title} at {role.npc.company}  ·  Fictional employer",
                 14f, PixelUITheme.CreamHi);
 
-            // Scrollable role body
-            var (_, content) = PixelUITheme.CreateScrollView(card.transform, "RoleScroll", 8f, 6);
+            PixelUITheme.CreateIcon(banner.transform, "RoleBadge", PixelUITheme.Catalog?.GetRoleIcon(role.id), 36f);
+
+            // Clean concise body (no redundant greetings or long paragraphs)
+            var (_, content) = PixelUITheme.CreateScrollView(card.transform, "RoleScroll", 10f, 4);
             content.transform.parent.parent.gameObject.AddComponent<LayoutElement>().flexibleHeight = 1f;
 
-            PixelUITheme.CreateLabel(content, "Greeting", $"\"{role.npc.greeting}\"", 15f, PixelUITheme.Navy, FontStyles.Italic);
-            PixelUITheme.CreateLabel(content, "WhatHdr", "What This Role Involves", 16f, PixelUITheme.Teal, FontStyles.Bold);
-            PixelUITheme.CreateLabel(content, "Summary", role.summary, 15f, PixelUITheme.TextDark);
+            PixelUITheme.CreateLabel(content, "Summary", role.summary, PixelUITheme.TypeBody, PixelUITheme.TextDark);
 
-            PixelUITheme.CreateLabel(content, "RespHdr", "Typical Responsibilities", 16f, PixelUITheme.Teal, FontStyles.Bold);
-            PixelUITheme.CreateLabel(content, "RespList", "• " + string.Join("\n• ", role.responsibilities), 14f, PixelUITheme.TextDark);
+            var respBox = PixelUITheme.CreateSolidBox(content, "RespBox", PixelUITheme.CreamHi);
+            PixelUITheme.AddVerticalLayout(respBox.gameObject, 4f, 12);
+            PixelUITheme.CreateLabel(respBox.transform, "RespHdr", "Typical Responsibilities", 16f, PixelUITheme.Teal, FontStyles.Bold);
+            PixelUITheme.CreateLabel(respBox.transform, "RespList", "• " + string.Join("\n• ", role.responsibilities), 15f, PixelUITheme.TextDark);
 
-            PixelUITheme.CreateLabel(content, "SkillHdr", "Examples of Helpful Skills", 16f, PixelUITheme.Teal, FontStyles.Bold);
-            PixelUITheme.CreateLabel(content, "SkillList", string.Join("  |  ", role.skillExamples), 14f, PixelUITheme.TextDark);
+            var skillBox = PixelUITheme.CreateSolidBox(content, "SkillBox", PixelUITheme.SelectedBg);
+            PixelUITheme.AddVerticalLayout(skillBox.gameObject, 4f, 12);
+            PixelUITheme.CreateLabel(skillBox.transform, "SkillHdr", "Relevant Skills", 15f, PixelUITheme.Navy, FontStyles.Bold);
+            PixelUITheme.CreateLabel(skillBox.transform, "SkillTags", string.Join("  ·  ", role.skillExamples), 15f, PixelUITheme.TextDark);
 
-            PixelUITheme.CreateLabel(content, "PracticeHdr", "About This Practice Activity", 16f, PixelUITheme.Teal, FontStyles.Bold);
-            PixelUITheme.CreateLabel(content, "PracticeBody", role.practiceExplanation, 14f, PixelUITheme.TextMuted);
+            PixelUITheme.CreateLabel(content, "PracticeNote",
+                "7 situational questions · Answer with suggested approaches or your own words · Skip anytime.",
+                13f, PixelUITheme.TextMuted);
 
-            // Action buttons
+            // Exact 3 clear actions: Start Interview, View Roadmap, Back to Lobby
             var btnRow = new GameObject("Actions", typeof(RectTransform));
             btnRow.transform.SetParent(card.transform, false);
             PixelUITheme.AddHorizontalLayout(btnRow, 10f, 0, TextAnchor.MiddleRight);
 
-            var backBtn = PixelUITheme.CreateButton(btnRow.transform, "ReturnBtn", "Return to Lobby", () =>
+            bool portrait = PixelUITheme.IsPortraitViewport;
+            var backBtn = PixelUITheme.CreateButton(btnRow.transform, "BackLobbyBtn", "Back to Lobby", () =>
             {
                 UnityEngine.Object.Destroy(overlay);
-                onClose?.Invoke();
-            }, variant: "cream", minHeight: 46f);
-            backBtn.gameObject.AddComponent<LayoutElement>().minWidth = 155f;
+                onBackToLobby?.Invoke();
+            }, variant: "cream", minHeight: PixelUITheme.MinTouchHeight, fontSize: portrait ? 14f : 15f);
+            backBtn.gameObject.AddComponent<LayoutElement>().minWidth = portrait ? 128f : 150f;
 
-            var mapBtn = PixelUITheme.CreateButton(btnRow.transform, "RoadmapBtn", "Preview Roadmap", () =>
+            var mapBtn = PixelUITheme.CreateButton(btnRow.transform, "ViewRoadmapBtn", "View Roadmap", () =>
             {
                 UnityEngine.Object.Destroy(overlay);
-                onOpenRoadmapDirect?.Invoke();
-            }, variant: "dark", minHeight: 46f);
-            mapBtn.gameObject.AddComponent<LayoutElement>().minWidth = 165f;
+                onViewRoadmap?.Invoke();
+            }, variant: "dark", minHeight: PixelUITheme.MinTouchHeight, fontSize: portrait ? 14f : 15f);
+            mapBtn.gameObject.AddComponent<LayoutElement>().minWidth = portrait ? 132f : 160f;
 
-            var applyBtn = PixelUITheme.CreateButton(btnRow.transform, "ApplyBtn", "Apply for Practice Interview", () =>
+            var startBtn = PixelUITheme.CreateButton(btnRow.transform, "StartInterviewBtn", "Start Interview", () =>
             {
                 UnityEngine.Object.Destroy(overlay);
-                onApplyForInterview?.Invoke();
-            }, variant: "teal", minHeight: 46f);
-            applyBtn.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
+                onStartInterview?.Invoke();
+            }, variant: "teal", minHeight: PixelUITheme.MinTouchHeight, fontSize: 17f);
+            startBtn.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
 
             return overlay;
         }
 
+        // ---------- Section 20: Graphical Career Journal & Progression ----------
         public static GameObject ShowCareerJournalModal(Transform canvasParent, Action onClosed)
         {
             var mgr = GuestSessionManager.Instance;
@@ -205,55 +220,77 @@ namespace CareerQuest.UI
             var crt = card.rectTransform;
             crt.anchorMin = new Vector2(0.5f, 0.5f);
             crt.anchorMax = new Vector2(0.5f, 0.5f);
-            crt.sizeDelta = new Vector2(760f, 560f);
-            PixelUITheme.AddVerticalLayout(card.gameObject, 10f, 20);
+            crt.sizeDelta = PixelUITheme.FitModalSize(780f, 580f);
+            PixelUITheme.AddVerticalLayout(card.gameObject, PixelUITheme.Space12, 20);
 
+            // Header bar with XP & Saving status pill
             var header = PixelUITheme.CreateSolidBox(card.transform, "Header", PixelUITheme.Navy);
-            header.gameObject.AddComponent<LayoutElement>().minHeight = 52f;
-            string sessionMode = sess.isSavedSession && mgr.Settings.optInLocalSave
-                ? "Saved Progress (Local Opt-In)"
-                : "Temporary Guest Session";
-            var hTxt = PixelUITheme.CreateLabel(header.transform, "Title",
-                $"CAREER JOURNAL   |   {prog.explorationXp} XP   |   {sessionMode}",
-                18f, PixelUITheme.TextLight, FontStyles.Bold, TextAlignmentOptions.Center);
-            PixelUITheme.Stretch(hTxt.rectTransform, 10, 4, 10, 4);
+            var hle = header.gameObject.AddComponent<LayoutElement>();
+            hle.minHeight = 60f;
+            hle.preferredHeight = 60f;
+            PixelUITheme.AddHorizontalLayout(header.gameObject, 12f, 12, TextAnchor.MiddleLeft);
+            PixelUITheme.CreateIcon(header.transform, "JournalIco", PixelUITheme.Catalog?.iconJournal, 30f);
 
-            var (_, content) = PixelUITheme.CreateScrollView(card.transform, "JournalScroll", 10f, 8);
+            var titleLbl = PixelUITheme.CreateLabel(header.transform, "Title", $"Career Journal   ·   {prog.explorationXp} XP", 20f, PixelUITheme.CreamHi, FontStyles.Bold);
+            titleLbl.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
+
+            bool saved = sess.isSavedSession && mgr.Settings.optInLocalSave;
+            PixelUITheme.CreateStatusPill(header.transform, "SaveStatus", saved ? "Saved on Device" : "Guest Session", saved ? PixelUITheme.Teal : PixelUITheme.NavyMid, minWidth: 150f);
+
+            var (_, content) = PixelUITheme.CreateScrollView(card.transform, "JournalScroll", 12f, 6);
             content.transform.parent.parent.gameObject.AddComponent<LayoutElement>().flexibleHeight = 1f;
 
-            // Badges
-            PixelUITheme.CreateLabel(content, "BadgeHdr", $"Milestones & Badges ({prog.unlockedBadgeIds.Count}/{ProgressionService.AllBadges.Count})", 17f, PixelUITheme.Teal, FontStyles.Bold);
+            // Exploration Overview Bar
+            var overviewBox = PixelUITheme.CreateSolidBox(content, "OverviewBox", PixelUITheme.CreamHi);
+            PixelUITheme.AddVerticalLayout(overviewBox.gameObject, 6f, 12);
+            PixelUITheme.CreateLabel(overviewBox.transform, "ExploredTxt",
+                $"Careers Explored: {prog.visitedBoothIds.Count} / 5   ·   Interviews Completed: {prog.completedInterviews.Count}   ·   Roadmaps Opened: {prog.openedRoadmapCareerIds.Count} / 5",
+                15f, PixelUITheme.Navy, FontStyles.Bold);
+            PixelUITheme.CreateProgressBar(overviewBox.transform, "ExploredBar", prog.visitedBoothIds.Count / 5f, PixelUITheme.Teal, 12f);
+
+            // Graphical Achievement Cards with progress bars (Section 20)
+            PixelUITheme.CreateLabel(content, "AchHdr", $"Badges & Milestones ({prog.unlockedBadgeIds.Count} / {ProgressionService.AllBadges.Count})", 18f, PixelUITheme.Teal, FontStyles.Bold);
+
             foreach (var b in ProgressionService.AllBadges)
             {
                 bool earned = prog.unlockedBadgeIds.Contains(b.id);
-                string status = earned ? "[EARNED]" : "[Locked]";
-                PixelUITheme.CreateLabel(content, "Badge_" + b.id,
-                    $"{status} {b.name} — {b.description}",
-                    14f, earned ? PixelUITheme.Navy : PixelUITheme.TextMuted, earned ? FontStyles.Bold : FontStyles.Normal);
-            }
+                var bCard = PixelUITheme.CreateSolidBox(content, "Badge_" + b.id, earned ? PixelUITheme.SelectedBg : PixelUITheme.CreamHi);
+                PixelUITheme.AddHorizontalLayout(bCard.gameObject, 12f, 10, TextAnchor.MiddleLeft);
 
-            // Visited booths
-            PixelUITheme.CreateLabel(content, "BoothHdr", $"Visited Booths ({prog.visitedBoothIds.Count}/5)", 17f, PixelUITheme.Teal, FontStyles.Bold);
-            if (prog.visitedBoothIds.Count == 0)
-            {
-                PixelUITheme.CreateLabel(content, "NoBooths", "No booths visited yet. Approach any career booth in the lobby!", 14f, PixelUITheme.TextMuted);
-            }
-            else
-            {
-                var names = new List<string>();
-                foreach (var cid in prog.visitedBoothIds)
+                PixelUITheme.CreateIcon(bCard.transform, "Ico", PixelUITheme.Catalog?.GetBadgeIcon(b.id), 40f);
+
+                var bCol = new GameObject("Info", typeof(RectTransform));
+                bCol.transform.SetParent(bCard.transform, false);
+                bCol.AddComponent<LayoutElement>().flexibleWidth = 1f;
+                PixelUITheme.AddVerticalLayout(bCol, 4f, 0);
+
+                string progressText = b.id switch
                 {
-                    var role = mgr.Content.GetCareer(cid);
-                    names.Add(role != null ? role.name : cid);
-                }
-                PixelUITheme.CreateLabel(content, "BoothsList", string.Join("  •  ", names), 14f, PixelUITheme.TextDark);
+                    ProgressionService.BadgeFirstInterview => earned ? "1 / 1 Completed" : "0 / 1 Completed",
+                    ProgressionService.BadgeCareerExplorer => $"{Mathf.Min(3, prog.visitedBoothIds.Count)} / 3 Careers Explored",
+                    ProgressionService.BadgeProblemSolver => earned ? "1 / 1 Mission Completed" : "0 / 1 Mission Completed",
+                    _ => ""
+                };
+                float ratio = b.id switch
+                {
+                    ProgressionService.BadgeFirstInterview => earned ? 1f : 0f,
+                    ProgressionService.BadgeCareerExplorer => Mathf.Clamp01(prog.visitedBoothIds.Count / 3f),
+                    ProgressionService.BadgeProblemSolver => earned ? 1f : 0f,
+                    _ => 0f
+                };
+
+                PixelUITheme.CreateLabel(bCol.transform, "Name", $"{b.name}  ({progressText})", 15f, PixelUITheme.Navy, FontStyles.Bold);
+                PixelUITheme.CreateLabel(bCol.transform, "Desc", b.description, 13f, PixelUITheme.TextMuted);
+                PixelUITheme.CreateProgressBar(bCol.transform, "Bar", ratio, earned ? PixelUITheme.Teal : PixelUITheme.Wood, 8f);
+
+                PixelUITheme.CreateStatusPill(bCard.transform, "State", earned ? "Earned" : "In Progress", earned ? PixelUITheme.Teal : PixelUITheme.Gray, earned ? PixelUITheme.TextLight : PixelUITheme.Navy, minWidth: 105f);
             }
 
-            // Completed interviews
+            // Completed Interviews & Suggestions
             PixelUITheme.CreateLabel(content, "IntHdr", $"Completed Interviews ({prog.completedInterviews.Count})", 17f, PixelUITheme.Teal, FontStyles.Bold);
             if (prog.completedInterviews.Count == 0)
             {
-                PixelUITheme.CreateLabel(content, "NoInt", "No practice interviews completed yet.", 14f, PixelUITheme.TextMuted);
+                PixelUITheme.CreateLabel(content, "NoInt", "No interviews completed yet. Enter any career office to begin.", 14f, PixelUITheme.TextMuted);
             }
             else
             {
@@ -267,19 +304,21 @@ namespace CareerQuest.UI
                         recNames.Add(rr != null ? rr.name : rid);
                     }
                     string recsText = item.insufficientEvidence
-                        ? "Insufficient evidence (no match invented)"
+                        ? "More practice needed"
                         : (recNames.Count > 0 ? string.Join(", ", recNames) : "None");
-                    PixelUITheme.CreateLabel(content, "Int_" + item.interviewId,
-                        $"• {orig?.name ?? item.originalRoleId} ({item.assessmentSource} mode) -> Suggestions: {recsText}",
-                        14f, PixelUITheme.TextDark);
+                    var row = PixelUITheme.CreateSolidBox(content, "Int_" + item.interviewId, PixelUITheme.CreamHi);
+                    PixelUITheme.AddVerticalLayout(row.gameObject, 2f, 10);
+                    PixelUITheme.CreateLabel(row.transform, "Line",
+                        $"{orig?.name ?? item.originalRoleId}  ·  Suggested: {recsText}",
+                        14f, PixelUITheme.TextDark, FontStyles.Bold);
                 }
             }
 
-            // Mission progress
-            PixelUITheme.CreateLabel(content, "MisHdr", $"Trial Mission Activity ({prog.missionResults.Count})", 17f, PixelUITheme.Teal, FontStyles.Bold);
+            // Mission Activity
+            PixelUITheme.CreateLabel(content, "MisHdr", $"Workplace Challenges ({prog.missionResults.Count})", 17f, PixelUITheme.Teal, FontStyles.Bold);
             if (prog.missionResults.Count == 0)
             {
-                PixelUITheme.CreateLabel(content, "NoMis", "No playable trial mission completed yet.", 14f, PixelUITheme.TextMuted);
+                PixelUITheme.CreateLabel(content, "NoMis", "Complete the IT Project Coordinator challenge to record your attempts here.", 14f, PixelUITheme.TextMuted);
             }
             else
             {
@@ -287,37 +326,21 @@ namespace CareerQuest.UI
                 {
                     var def = mgr.Content.GetMissionById(m.missionId);
                     PixelUITheme.CreateLabel(content, "Mis_" + m.missionId,
-                        $"• {def?.title ?? m.missionId}: Completed ({m.selectedChoiceTag}, attempts: {m.attemptCount})",
+                        $"• {def?.title ?? m.missionId}: {m.selectedChoiceTag} (Attempts: {m.attemptCount})",
                         14f, PixelUITheme.TextDark);
                 }
             }
 
-            // Opened Roadmaps
-            PixelUITheme.CreateLabel(content, "MapHdr", $"Opened Career Roadmaps ({prog.openedRoadmapCareerIds.Count}/5)", 17f, PixelUITheme.Teal, FontStyles.Bold);
-            if (prog.openedRoadmapCareerIds.Count == 0)
-            {
-                PixelUITheme.CreateLabel(content, "NoMap", "No roadmaps opened yet.", 14f, PixelUITheme.TextMuted);
-            }
-            else
-            {
-                var rNames = new List<string>();
-                foreach (var cid in prog.openedRoadmapCareerIds)
-                {
-                    var rr = mgr.Content.GetCareer(cid);
-                    rNames.Add(rr != null ? rr.name : cid);
-                }
-                PixelUITheme.CreateLabel(content, "MapsList", string.Join("  •  ", rNames), 14f, PixelUITheme.TextDark);
-            }
-
-            PixelUITheme.CreateButton(card.transform, "CloseBtn", "Close Journal", () =>
+            PixelUITheme.CreateButton(card.transform, "CloseBtn", "Close", () =>
             {
                 UnityEngine.Object.Destroy(overlay);
                 onClosed?.Invoke();
-            }, variant: "teal", minHeight: 46f);
+            }, variant: "teal", minHeight: PixelUITheme.MinTouchHeight);
 
             return overlay;
         }
 
+        // ---------- Section 21: Grouped Settings & Privacy Panel ----------
         public static GameObject ShowSettingsModal(Transform canvasParent, Action onClosed, Action onProgressReset = null)
         {
             var mgr = GuestSessionManager.Instance;
@@ -328,87 +351,68 @@ namespace CareerQuest.UI
             var crt = card.rectTransform;
             crt.anchorMin = new Vector2(0.5f, 0.5f);
             crt.anchorMax = new Vector2(0.5f, 0.5f);
-            crt.sizeDelta = new Vector2(640f, 540f);
-            PixelUITheme.AddVerticalLayout(card.gameObject, 10f, 20);
+            crt.sizeDelta = PixelUITheme.FitModalSize(660f, 560f);
+            PixelUITheme.AddVerticalLayout(card.gameObject, PixelUITheme.Space12, 20);
 
             var header = PixelUITheme.CreateSolidBox(card.transform, "Header", PixelUITheme.Navy);
-            header.gameObject.AddComponent<LayoutElement>().minHeight = 46f;
-            var hTxt = PixelUITheme.CreateLabel(header.transform, "Title", "SETTINGS & PRIVACY", 19f, PixelUITheme.TextLight, FontStyles.Bold, TextAlignmentOptions.Center);
+            var hle = header.gameObject.AddComponent<LayoutElement>();
+            hle.minHeight = 52f;
+            hle.preferredHeight = 52f;
+            var hTxt = PixelUITheme.CreateLabel(header.transform, "Title", "SETTINGS & PRIVACY", 20f, PixelUITheme.TextLight, FontStyles.Bold, TextAlignmentOptions.Center);
             PixelUITheme.Stretch(hTxt.rectTransform, 8, 4, 8, 4);
 
-            var (_, content) = PixelUITheme.CreateScrollView(card.transform, "SettingsScroll", 12f, 6);
+            var (_, content) = PixelUITheme.CreateScrollView(card.transform, "SettingsScroll", 10f, 4);
             content.transform.parent.parent.gameObject.AddComponent<LayoutElement>().flexibleHeight = 1f;
 
-            // Audio toggles (accessible button toggles for clean pixel styling)
-            Button muteBtn = null;
-            muteBtn = PixelUITheme.CreateButton(content, "MuteToggle",
-                copy.muted ? "Audio: MUTED (Click to Unmute)" : "Audio: ON (Click to Mute)",
-                () =>
-                {
-                    copy.muted = !copy.muted;
-                    muteBtn.GetComponentInChildren<TextMeshProUGUI>().text =
-                        copy.muted ? "Audio: MUTED (Click to Unmute)" : "Audio: ON (Click to Mute)";
-                    mgr.ApplySettings(copy);
-                }, variant: "cream", minHeight: 42f);
+            // Group 1: Audio
+            PixelUITheme.CreateLabel(content, "GrpAudio", "AUDIO", 14f, PixelUITheme.Teal, FontStyles.Bold);
+            PixelUITheme.CreateToggleRow(content, "SoundToggle", "Sound", "Background office music and interaction sound effects.", !copy.muted, isOn =>
+            {
+                copy.muted = !isOn;
+                mgr.ApplySettings(copy);
+            });
 
-            Button demoBtn = null;
-            demoBtn = PixelUITheme.CreateButton(content, "DemoToggle",
-                copy.preferDemoMode
-                    ? "AI Interview Mode: Demonstration Mode (Local Only)"
-                    : "AI Interview Mode: Auto (Live Backend if Available, else Fallback)",
-                () =>
-                {
-                    copy.preferDemoMode = !copy.preferDemoMode;
-                    demoBtn.GetComponentInChildren<TextMeshProUGUI>().text = copy.preferDemoMode
-                        ? "AI Interview Mode: Demonstration Mode (Local Only)"
-                        : "AI Interview Mode: Auto (Live Backend if Available, else Fallback)";
-                    mgr.ApplySettings(copy);
-                }, variant: "cream", minHeight: 42f);
+            // Group 2: Accessibility
+            PixelUITheme.CreateLabel(content, "GrpAccess", "ACCESSIBILITY", 14f, PixelUITheme.Teal, FontStyles.Bold);
+            PixelUITheme.CreateToggleRow(content, "ReducedMotionToggle", "Reduced Motion", "Minimize transitions and ambient movement.", copy.reducedMotion, isOn =>
+            {
+                copy.reducedMotion = isOn;
+                mgr.ApplySettings(copy);
+            });
 
-            PixelUITheme.CreateLabel(content, "AiPrivacy",
-                "Privacy note: Live AI mode sends your practice answers to the configured CareerQuest backend server. Choose Demonstration Mode to keep all responses strictly local on your device.",
+            // Group 3: Interview Mode
+            PixelUITheme.CreateLabel(content, "GrpAi", "INTERVIEW MODE", 14f, PixelUITheme.Teal, FontStyles.Bold);
+            PixelUITheme.CreateToggleRow(content, "DemoModeToggle", "Demonstration Mode (Local Only)", "Stay strictly offline on your device without sending answers to an external AI service.", copy.preferDemoMode, isOn =>
+            {
+                copy.preferDemoMode = isOn;
+                mgr.ApplySettings(copy);
+            });
+
+            // Group 4: Progress
+            PixelUITheme.CreateLabel(content, "GrpProg", "PROGRESS", 14f, PixelUITheme.Teal, FontStyles.Bold);
+            PixelUITheme.CreateToggleRow(content, "SaveDeviceToggle", "Save Progress on This Device", "Store XP, badges, and visited career summaries locally.", copy.optInLocalSave, isOn =>
+            {
+                copy.optInLocalSave = isOn;
+                if (!isOn) mgr.SaveService.DeleteSavedProgress();
+                mgr.ApplySettings(copy);
+            });
+
+            // Collapsible Privacy & Simulation Notice
+            var (_, privBody) = PixelUITheme.CreateCollapsibleSection(content, "PrivacyDetails", "Privacy & Simulation Details", startExpanded: false);
+            PixelUITheme.CreateLabel(privBody.transform, "PrivText",
+                "• CareerQuest requires no account, name, email, or school ID.\n" +
+                "• Auto AI mode sends interview answers to the CareerQuest server for practice follow-ups; server interview state expires after 30 minutes of inactivity and raw answers are not logged.\n" +
+                "• Local device saves store only XP, badges, and activity summaries — never API keys.\n" +
+                "• All employers and feedback are fictional educational practice, not hiring evaluations.",
                 13f, PixelUITheme.TextMuted);
 
-            Button motionBtn = null;
-            motionBtn = PixelUITheme.CreateButton(content, "ReducedMotionToggle",
-                copy.reducedMotion ? "Reduced Motion: ON" : "Reduced Motion: OFF",
-                () =>
-                {
-                    copy.reducedMotion = !copy.reducedMotion;
-                    motionBtn.GetComponentInChildren<TextMeshProUGUI>().text =
-                        copy.reducedMotion ? "Reduced Motion: ON" : "Reduced Motion: OFF";
-                    mgr.ApplySettings(copy);
-                }, variant: "cream", minHeight: 42f);
-
-            Button saveBtn = null;
-            saveBtn = PixelUITheme.CreateButton(content, "LocalSaveToggle",
-                copy.optInLocalSave
-                    ? "Optional Local Progress Save: ENABLED"
-                    : "Optional Local Progress Save: OFF (Temporary Guest Session)",
-                () =>
-                {
-                    copy.optInLocalSave = !copy.optInLocalSave;
-                    saveBtn.GetComponentInChildren<TextMeshProUGUI>().text = copy.optInLocalSave
-                        ? "Optional Local Progress Save: ENABLED"
-                        : "Optional Local Progress Save: OFF (Temporary Guest Session)";
-                    if (!copy.optInLocalSave)
-                    {
-                        mgr.SaveService.DeleteSavedProgress();
-                    }
-                    mgr.ApplySettings(copy);
-                }, variant: "cream", minHeight: 42f);
-
-            PixelUITheme.CreateLabel(content, "SaveExplain",
-                "Local save stores only XP, badges, visited booths, and interview/mission summaries on this browser/device — never raw personal interview answers or API keys.",
-                13f, PixelUITheme.TextMuted);
-
-            PixelUITheme.CreateButton(content, "ResetProgressBtn", "Reset Exploration Progress...", () =>
+            PixelUITheme.CreateButton(content, "ResetProgressBtn", "Reset Progress...", () =>
             {
                 ShowConfirmDialog(
                     canvasParent,
-                    "Reset All Progress?",
-                    "This clears your current XP, badges, visited booths, and any saved local progress, and starts a fresh guest session. This cannot be undone.",
-                    "Yes, Reset Progress",
+                    "Reset Progress?",
+                    "This removes your XP, badges, visited booths, and any saved device progress, then starts a fresh guest session.",
+                    "Reset Progress",
                     "Cancel",
                     onConfirm: () =>
                     {
@@ -419,27 +423,27 @@ namespace CareerQuest.UI
                     },
                     destructive: true
                 );
-            }, variant: "danger", minHeight: 44f);
+            }, variant: "danger", minHeight: 44f, fontSize: 15f);
 
-            // Bottom row
+            // Footer
             var footer = new GameObject("Footer", typeof(RectTransform));
             footer.transform.SetParent(card.transform, false);
             PixelUITheme.AddHorizontalLayout(footer, 10f, 0, TextAnchor.MiddleRight);
 
-            var menuBtn = PixelUITheme.CreateButton(footer.transform, "MainMenuBtn", "Return to Main Menu", () =>
+            var menuBtn = PixelUITheme.CreateButton(footer.transform, "MainMenuBtn", "Main Menu", () =>
             {
                 UnityEngine.Object.Destroy(overlay);
                 onClosed?.Invoke();
                 mgr.NavigateTo(SceneNames.MainMenu);
-            }, variant: "dark", minHeight: 44f);
-            menuBtn.gameObject.AddComponent<LayoutElement>().minWidth = 190f;
+            }, variant: "dark", minHeight: PixelUITheme.MinTouchHeight);
+            menuBtn.gameObject.AddComponent<LayoutElement>().minWidth = 150f;
 
-            var closeBtn = PixelUITheme.CreateButton(footer.transform, "CloseBtn", "Save & Close", () =>
+            var closeBtn = PixelUITheme.CreateButton(footer.transform, "CloseBtn", "Done", () =>
             {
                 mgr.ApplySettings(copy);
                 UnityEngine.Object.Destroy(overlay);
                 onClosed?.Invoke();
-            }, variant: "teal", minHeight: 44f);
+            }, variant: "teal", minHeight: PixelUITheme.MinTouchHeight);
             closeBtn.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
 
             return overlay;

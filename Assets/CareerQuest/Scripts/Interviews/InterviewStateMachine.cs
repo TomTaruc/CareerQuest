@@ -121,8 +121,48 @@ namespace CareerQuest.Interviews
         {
             IsUsingOfflineFallback = true;
             ProviderMode = "fallback";
-            ProviderNotice =
-                $"Backend AI unavailable ({reason}). Continuing in Offline Fallback Mode with predefined practice questions — your progress is preserved.";
+            ProviderNotice = "Live AI is unavailable. Continue in practice mode.";
+        }
+
+        public string GetDisplayModeLabel()
+        {
+            return ProviderMode switch
+            {
+                "gemini" => "Live AI",
+                "demo" => "Demonstration",
+                _ => "Fallback"
+            };
+        }
+
+        /// <summary>
+        /// Returns validated role-specific A/B/C assisted options for main questions and
+        /// predefined follow-ups. Returns an empty list for dynamic live-AI follow-ups so
+        /// unrelated canned choices are never shown (V1.1 Section 11).
+        /// </summary>
+        public List<string> GetCurrentAssistedOptions()
+        {
+            var result = new List<string>();
+            if (CurrentQuestion == null || _bank == null || _mainIndex < 0 || _mainIndex >= _bank.questions.Count)
+            {
+                return result;
+            }
+
+            var q = _bank.questions[_mainIndex];
+            if (!CurrentQuestion.isFollowUp)
+            {
+                if (q.options != null) result.AddRange(q.options);
+                return result;
+            }
+
+            // Predefined follow-up (exact match to authored followUpPrompt) -> show authored followUpOptions.
+            // Dynamically generated Live AI follow-up -> return empty so free-text input is used directly.
+            bool matchesPredefined = !string.IsNullOrEmpty(q.followUpPrompt) &&
+                                     string.Equals(CurrentQuestion.prompt?.Trim(), q.followUpPrompt.Trim(), StringComparison.OrdinalIgnoreCase);
+            if (matchesPredefined && q.followUpOptions != null)
+            {
+                result.AddRange(q.followUpOptions);
+            }
+            return result;
         }
 
         public bool TryLockSubmission()
@@ -186,7 +226,8 @@ namespace CareerQuest.Interviews
             string providerNotice,
             bool isCompleted,
             QuestionPayload nextQuestion,
-            InterviewAssessmentResult backendResult)
+            InterviewAssessmentResult backendResult,
+            string answerSource = "custom")
         {
             if (CurrentQuestion != null)
             {
@@ -199,7 +240,8 @@ namespace CareerQuest.Interviews
                     mainQuestionIndex = CurrentQuestion.mainQuestionIndex,
                     isFollowUp = CurrentQuestion.isFollowUp,
                     answerText = isSkipped ? "" : answerText,
-                    isSkipped = isSkipped
+                    isSkipped = isSkipped,
+                    answerSource = isSkipped ? "custom" : (string.IsNullOrEmpty(answerSource) ? "custom" : answerSource)
                 });
             }
 
@@ -226,7 +268,7 @@ namespace CareerQuest.Interviews
         /// Executes one answer step locally (Demo or Offline Fallback mode) while preserving
         /// any answers already submitted earlier in the interview.
         /// </summary>
-        public LocalStepOutcome SubmitAnswerLocally(string sanitizedAnswer, string requestId)
+        public LocalStepOutcome SubmitAnswerLocally(string sanitizedAnswer, string requestId, string answerSource = "custom")
         {
             if (Status != "in_progress" || CurrentQuestion == null)
             {
@@ -254,7 +296,8 @@ namespace CareerQuest.Interviews
                 mainQuestionIndex = cur.mainQuestionIndex,
                 isFollowUp = cur.isFollowUp,
                 answerText = sanitizedAnswer,
-                isSkipped = false
+                isSkipped = false,
+                answerSource = string.IsNullOrEmpty(answerSource) ? "custom" : answerSource
             });
 
             int wordCount = WordRegex.Matches(sanitizedAnswer).Count;

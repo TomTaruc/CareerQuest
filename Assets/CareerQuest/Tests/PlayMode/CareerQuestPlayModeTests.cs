@@ -134,5 +134,63 @@ namespace CareerQuest.Tests.PlayMode
             Assert.IsNotNull(Object.FindFirstObjectByType<RoadmapViewController>());
             Assert.IsTrue(mgr.ActiveSession.progress.openedRoadmapCareerIds.Contains("it_project_coordinator"));
         }
+
+        [UnityTest]
+        public IEnumerator V1_1_AllFiveLobbyOffices_AreIndividuallyAccessible_AndDoorsOpenOnApproach()
+        {
+            var mgr = GuestSessionManager.EnsureExists();
+            mgr.StartFreshGuestSession();
+            mgr.ActiveSession.welcomeDismissed = true;
+
+            yield return SceneManager.LoadSceneAsync(SceneNames.CareerLobby);
+            yield return null;
+
+            var lobby = Object.FindFirstObjectByType<LobbySceneController>();
+            var player = Object.FindFirstObjectByType<TopDownPlayerController>();
+            var interact = Object.FindFirstObjectByType<InteractionController>();
+
+            Assert.IsNotNull(lobby);
+            Assert.AreEqual(5, lobby.careerBooths.Length);
+
+            foreach (var booth in lobby.careerBooths)
+            {
+                Assert.IsNotNull(booth);
+                Assert.IsNotNull(booth.doorRenderer, $"Office door renderer missing on {booth.careerId}");
+                Assert.IsNotNull(booth.doorClosedSprite, $"Closed door sprite missing on {booth.careerId}");
+                Assert.IsNotNull(booth.doorOpenSprite, $"Open door sprite missing on {booth.careerId}");
+
+                player.TeleportTo(booth.InteractionAnchor);
+                yield return null;
+
+                Assert.AreEqual(booth.careerId, interact.CurrentTarget?.InteractableId,
+                    $"Player at anchor could not target office {booth.careerId}");
+                Assert.AreEqual(booth.doorOpenSprite, booth.doorRenderer.sprite,
+                    $"Office door for {booth.careerId} should open when focused");
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator V1_1_InterviewRoom_SelectAssistedOption_PopulatesEditableInputWithoutAutoSubmit()
+        {
+            var mgr = GuestSessionManager.EnsureExists();
+            mgr.StartFreshGuestSession();
+            mgr.Settings.preferDemoMode = true;
+            mgr.SelectBoothForInterview("software_developer");
+
+            yield return SceneManager.LoadSceneAsync(SceneNames.InterviewRoom);
+            yield return new WaitForSecondsRealtime(0.25f);
+
+            var room = Object.FindFirstObjectByType<InterviewRoomController>();
+            Assert.IsNotNull(room);
+            Assert.AreEqual(3, room.AssistedOptionCount, "First interview question should display 3 suggested options");
+
+            room.SelectOption(0);
+            yield return null;
+
+            Assert.Greater(room.CurrentAnswerText.Trim().Length, 15,
+                "Selecting option A must populate editable answer input");
+            Assert.AreEqual(SceneNames.InterviewRoom, SceneManager.GetActiveScene().name,
+                "Selecting an option must NOT auto-submit or leave the interview room");
+        }
     }
 }

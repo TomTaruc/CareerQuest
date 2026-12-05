@@ -294,6 +294,22 @@ namespace CareerQuest.Editor
             catalog.badgeCareerExplorer = LoadSprite("UI/badge_career_explorer.png");
             catalog.badgeProblemSolver = LoadSprite("UI/badge_problem_solver.png");
 
+            // V1.1 Role & Skill Icons + Office Doors + Large Interview Portraits
+            catalog.iconRoleSoftware = LoadSprite("UI/icon_role_software.png");
+            catalog.iconRoleCyber = LoadSprite("UI/icon_role_cyber.png");
+            catalog.iconRoleData = LoadSprite("UI/icon_role_data.png");
+            catalog.iconRoleCloud = LoadSprite("UI/icon_role_cloud.png");
+            catalog.iconRoleProject = LoadSprite("UI/icon_role_project.png");
+            catalog.iconSkillCommunication = LoadSprite("UI/icon_skill_communication.png");
+            catalog.iconSkillTeamwork = LoadSprite("UI/icon_skill_teamwork.png");
+            catalog.iconSkillLeadership = LoadSprite("UI/icon_skill_leadership.png");
+            catalog.iconSkillProblemSolving = LoadSprite("UI/icon_skill_problem_solving.png");
+            catalog.iconSkillTechnical = LoadSprite("UI/icon_skill_technical.png");
+            catalog.iconSkillSupporting = LoadSprite("UI/icon_skill_supporting.png");
+
+            catalog.officeDoorClosed = LoadSprite("Props/office_door_closed.png");
+            catalog.officeDoorOpen = LoadSprite("Props/office_door_open.png");
+
             catalog.portraitPlayer = LoadSprite("Characters/portrait_player.png");
             catalog.portraitMarco = LoadSprite("NPCs/portrait_marco.png");
             catalog.portraitAna = LoadSprite("NPCs/portrait_ana.png");
@@ -301,6 +317,13 @@ namespace CareerQuest.Editor
             catalog.portraitBea = LoadSprite("NPCs/portrait_bea.png");
             catalog.portraitJoy = LoadSprite("NPCs/portrait_joy.png");
             catalog.portraitWelcome = LoadSprite("NPCs/portrait_welcome.png");
+
+            catalog.interviewPlayerRight = LoadSprite("Characters/interview_player_right.png");
+            catalog.interviewNpcMarco = LoadSprite("NPCs/interview_npc_marco.png");
+            catalog.interviewNpcAna = LoadSprite("NPCs/interview_npc_ana.png");
+            catalog.interviewNpcPaolo = LoadSprite("NPCs/interview_npc_paolo.png");
+            catalog.interviewNpcBea = LoadSprite("NPCs/interview_npc_bea.png");
+            catalog.interviewNpcJoy = LoadSprite("NPCs/interview_npc_joy.png");
 
             catalog.sideviewHqBackdrop = LoadSprite("Environment/sideview_hq_backdrop.png");
             catalog.doorOpenOverlay = LoadSprite("Environment/door_open_overlay.png");
@@ -334,8 +357,9 @@ namespace CareerQuest.Editor
         private static void BuildOfficeEntranceScene(CareerQuestAssetCatalog catalog)
         {
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-            // 480x270 at 32 PPU -> PixelPerfectCamera with pixelSnapping fills 16:9 edge-to-edge cleanly!
-            CreateOrthoCamera(new Color(0.80f, 0.90f, 0.87f, 1f), 4.21875f, pixelPerfect: true, refX: 480, refY: 270);
+            // V1.1 Framed side-view so CareerQuest HQ roof sign, glass doors, sidewalk, and student all fit cleanly below HUD
+            var cam = CreateOrthoCamera(new Color(0.80f, 0.90f, 0.87f, 1f), 4.25f, pixelPerfect: false);
+            cam.transform.position = new Vector3(0f, 0.25f, -10f);
 
             // Side-view CareerQuest HQ Backdrop
             var bgGo = new GameObject("CareerQuest_HQ_Backdrop");
@@ -514,43 +538,48 @@ namespace CareerQuest.Editor
             welcomeInteract.highlightBorder = wdHighlight.GetComponent<SpriteRenderer>();
             PrefabUtility.SaveAsPrefabAsset(welcomeRoot, PrefabsDir + "/WelcomeDesk.prefab");
 
-            // 3. FIVE CAREER BOOTHS matching the exact Gameplay Plan mockup arrangement!
+            // 3. FIVE CAREER OFFICES with interactive doors, role icons, and role wall equipment (V1.1 Section 7)
             var booths = new List<CareerBooth>
             {
                 // Top-Left: Software Developer
                 BuildCareerBooth(
+                    catalog,
                     "software_developer", "Software Developer", "SOFTWARE", "#577F9C",
-                    new Vector3(-4.7f, 2.0f, 0f), new Vector2(4.4f, 2.0f),
-                    "Props/booth_desk_software.png", "NPCs/npc_marco_sheet.png",
-                    anchorOffset: new Vector3(0f, -1.25f, 0f)
+                    new Vector3(-4.7f, 2.0f, 0f), new Vector2(4.4f, 2.05f),
+                    "Props/booth_desk_software.png", "Props/wall_bug_board.png", "NPCs/npc_marco_sheet.png",
+                    anchorOffset: new Vector3(0f, -1.32f, 0f), doorOnBottom: true
                 ),
                 // Top-Right: Cybersecurity Analyst
                 BuildCareerBooth(
+                    catalog,
                     "cybersecurity_analyst", "Cybersecurity Analyst", "CYBERSECURITY", "#648F80",
-                    new Vector3(4.5f, 2.0f, 0f), new Vector2(4.4f, 2.0f),
-                    "Props/booth_desk_cyber.png", "NPCs/npc_ana_sheet.png",
-                    anchorOffset: new Vector3(0f, -1.25f, 0f)
+                    new Vector3(4.5f, 2.0f, 0f), new Vector2(4.4f, 2.05f),
+                    "Props/booth_desk_cyber.png", "Props/wall_alert_panel.png", "NPCs/npc_ana_sheet.png",
+                    anchorOffset: new Vector3(0f, -1.32f, 0f), doorOnBottom: true
                 ),
                 // Bottom-Left: Data Analyst
                 BuildCareerBooth(
+                    catalog,
                     "data_analyst", "Data Analyst", "DATA ANALYTICS", "#B88B61",
-                    new Vector3(-4.9f, -1.9f, 0f), new Vector2(4.0f, 1.95f),
-                    "Props/booth_desk_data.png", "NPCs/npc_paolo_sheet.png",
-                    anchorOffset: new Vector3(0f, 1.25f, 0f)
+                    new Vector3(-4.9f, -1.9f, 0f), new Vector2(4.0f, 2.0f),
+                    "Props/booth_desk_data.png", "Props/wall_chart_screen.png", "NPCs/npc_paolo_sheet.png",
+                    anchorOffset: new Vector3(0f, 1.32f, 0f), doorOnBottom: false
                 ),
                 // Bottom-Center: Cloud Support Associate
                 BuildCareerBooth(
+                    catalog,
                     "cloud_support_associate", "Cloud Support Associate", "CLOUD", "#6F7AA8",
-                    new Vector3(-0.15f, -1.9f, 0f), new Vector2(3.6f, 1.95f),
-                    "Props/booth_desk_cloud.png", "NPCs/npc_bea_sheet.png",
-                    anchorOffset: new Vector3(0f, 1.25f, 0f)
+                    new Vector3(-0.15f, -1.9f, 0f), new Vector2(3.6f, 2.0f),
+                    "Props/booth_desk_cloud.png", "Props/wall_server_rack.png", "NPCs/npc_bea_sheet.png",
+                    anchorOffset: new Vector3(0f, 1.32f, 0f), doorOnBottom: false
                 ),
                 // Bottom-Right: IT Project Coordinator
                 BuildCareerBooth(
+                    catalog,
                     "it_project_coordinator", "IT Project Coordinator", "PROJECT MGMT", "#91758D",
-                    new Vector3(4.65f, -1.9f, 0f), new Vector2(4.1f, 1.95f),
-                    "Props/booth_desk_project.png", "NPCs/npc_joy_sheet.png",
-                    anchorOffset: new Vector3(0f, 1.25f, 0f)
+                    new Vector3(4.65f, -1.9f, 0f), new Vector2(4.1f, 2.0f),
+                    "Props/booth_desk_project.png", "Props/wall_kanban_board.png", "NPCs/npc_joy_sheet.png",
+                    anchorOffset: new Vector3(0f, 1.32f, 0f), doorOnBottom: false
                 )
             };
 
@@ -613,6 +642,7 @@ namespace CareerQuest.Editor
         }
 
         private static CareerBooth BuildCareerBooth(
+            CareerQuestAssetCatalog catalog,
             string careerId,
             string displayName,
             string signLabel,
@@ -620,46 +650,83 @@ namespace CareerQuest.Editor
             Vector3 center,
             Vector2 size,
             string deskSpritePath,
+            string wallPropPath,
             string npcSheetPath,
-            Vector3 anchorOffset)
+            Vector3 anchorOffset,
+            bool doorOnBottom)
         {
             var root = new GameObject("Booth_" + careerId);
             root.transform.position = center;
 
-            // Crisp dark-navy booth outline frame (matches mockup booth borders!)
-            CreateSolidSpriteObject("FrameOuter", Vector3.zero, new Vector2(size.x + 0.14f, size.y + 0.14f), PixelUITheme.Navy, 1, root.transform);
-            Color softFill = Color.Lerp(PixelUITheme.CreamHi, PixelUITheme.Hex(accentHex), 0.10f);
+            // Crisp dark-navy mini-office walls
+            CreateSolidSpriteObject("FrameOuter", Vector3.zero, new Vector2(size.x + 0.16f, size.y + 0.16f), PixelUITheme.Navy, 1, root.transform);
+            Color softFill = Color.Lerp(PixelUITheme.CreamHi, PixelUITheme.Hex(accentHex), 0.11f);
             CreateSolidSpriteObject("FrameInner", Vector3.zero, size, softFill, 2, root.transform);
 
-            // Colored top header sign inside booth (matches SOFTWARE / CYBERSECURITY / DATA ANALYTICS / CLOUD / PROJECT MGMT)
-            float headerH = 0.50f;
+            // Colored office header fascia + role icon + readable sign
+            float headerH = 0.52f;
             Vector3 headerPos = new Vector3(0f, size.y * 0.5f - headerH * 0.5f, 0f);
             CreateSolidSpriteObject("SignBar", headerPos, new Vector2(size.x, headerH), PixelUITheme.Hex(accentHex), 3, root.transform);
-            CreateWorldText("SignLabel", signLabel, headerPos, 1.95f, PixelUITheme.CreamHi, 6, root.transform);
 
-            // Proximity highlight glow
-            var hiGo = CreateSolidSpriteObject("HighlightBorder", Vector3.zero, new Vector2(size.x + 0.28f, size.y + 0.28f), new Color(0.031f, 0.498f, 0.471f, 0.45f), 0, root.transform);
+            Sprite roleIcon = catalog.GetRoleIcon(careerId);
+            if (roleIcon != null)
+            {
+                var iconGo = new GameObject("RoleIcon");
+                iconGo.transform.SetParent(root.transform, false);
+                iconGo.transform.localPosition = new Vector3(-size.x * 0.5f + 0.34f, headerPos.y, 0f);
+                iconGo.transform.localScale = new Vector3(0.55f, 0.55f, 1f);
+                var isr = iconGo.AddComponent<SpriteRenderer>();
+                isr.sprite = roleIcon;
+                isr.sortingOrder = 7;
+            }
+            CreateWorldText("SignLabel", signLabel, new Vector3(doorOnBottom ? 0.14f : -0.18f, headerPos.y, 0f), 1.85f, PixelUITheme.CreamHi, 7, root.transform);
+
+            // Proximity highlight glow around mini-office
+            var hiGo = CreateSolidSpriteObject("HighlightBorder", Vector3.zero, new Vector2(size.x + 0.30f, size.y + 0.30f), new Color(0.031f, 0.498f, 0.471f, 0.55f), 0, root.transform);
             hiGo.GetComponent<SpriteRenderer>().enabled = false;
 
-            // Role-specific desk prop on left side of booth
+            // Decorative role-specific wall board inside office (Section 7)
+            if (!string.IsNullOrEmpty(wallPropPath))
+            {
+                var wallGo = new GameObject("RoleWallDisplay");
+                wallGo.transform.SetParent(root.transform, false);
+                wallGo.transform.localPosition = new Vector3(-size.x * 0.22f, 0.24f, 0f);
+                wallGo.transform.localScale = new Vector3(0.75f, 0.75f, 1f);
+                var wsr = wallGo.AddComponent<SpriteRenderer>();
+                wsr.sprite = LoadSprite(wallPropPath);
+                wsr.sortingOrder = 4;
+            }
+
+            // Role-specific workstation desk
             var deskGo = new GameObject("BoothDesk");
             deskGo.transform.SetParent(root.transform, false);
-            deskGo.transform.localPosition = new Vector3(-size.x * 0.21f, -0.22f, 0f);
+            deskGo.transform.localPosition = new Vector3(-size.x * 0.21f, -0.34f, 0f);
             var deskSr = deskGo.AddComponent<SpriteRenderer>();
             deskSr.sprite = LoadSprite(deskSpritePath);
             deskSr.sortingOrder = 5;
 
-            // Distinct animated employer NPC on right side of booth
-            CreateNpcSprite("EmployerNPC", npcSheetPath, new Vector3(size.x * 0.26f, -0.18f, 0f), 6, root.transform);
+            // Visible employer NPC inside office
+            CreateNpcSprite("EmployerNPC", npcSheetPath, new Vector3(size.x * 0.27f, -0.22f, 0f), 6, root.transform);
 
-            // Visited indicator badge (top-right corner of booth header)
-            var visitedGo = CreateSolidSpriteObject("VisitedTag", new Vector3(size.x * 0.5f - 0.30f, size.y * 0.5f - 0.25f, 0f), new Vector2(0.42f, 0.34f), PixelUITheme.Gold, 7, root.transform);
+            // Interactive Office Entrance Door along walkway wall (Section 7 — never overlaps sign text)
+            var doorGo = new GameObject("OfficeDoor");
+            doorGo.transform.SetParent(root.transform, false);
+            float doorX = doorOnBottom ? 0.18f : (size.x * 0.5f - 0.62f);
+            float doorY = doorOnBottom ? (-size.y * 0.5f + 0.04f) : (size.y * 0.5f - 0.04f);
+            doorGo.transform.localPosition = new Vector3(doorX, doorY, 0f);
+            doorGo.transform.localScale = new Vector3(0.74f, 0.68f, 1f);
+            var doorSr = doorGo.AddComponent<SpriteRenderer>();
+            doorSr.sprite = catalog.officeDoorClosed;
+            doorSr.sortingOrder = 8;
+
+            // Visited indicator badge (bottom-right corner so it never collides with top-wall door)
+            var visitedGo = CreateSolidSpriteObject("VisitedTag", new Vector3(size.x * 0.5f - 0.30f, doorOnBottom ? headerPos.y : (-size.y * 0.5f + 0.24f), 0f), new Vector2(0.42f, 0.34f), PixelUITheme.Gold, 7, root.transform);
             CreateWorldText("Ok", "OK", Vector3.zero, 1.3f, PixelUITheme.Navy, 8, visitedGo.transform);
             visitedGo.SetActive(false);
 
-            // Solid booth collider (keeps player from walking through desks/NPCs, while tap raycast also hits cleanly)
+            // Clean non-trapping room collider
             var col = root.AddComponent<BoxCollider2D>();
-            col.size = new Vector2(size.x - 0.08f, size.y - 0.12f);
+            col.size = new Vector2(size.x - 0.12f, size.y - 0.16f);
 
             var anchor = new GameObject("InteractionAnchor");
             anchor.transform.SetParent(root.transform, false);
@@ -670,6 +737,9 @@ namespace CareerQuest.Editor
             booth.displayName = displayName;
             booth.interactionAnchor = anchor.transform;
             booth.highlightBorder = hiGo.GetComponent<SpriteRenderer>();
+            booth.doorRenderer = doorSr;
+            booth.doorClosedSprite = catalog.officeDoorClosed;
+            booth.doorOpenSprite = catalog.officeDoorOpen;
             booth.visitedCheckIndicator = visitedGo;
 
             return booth;

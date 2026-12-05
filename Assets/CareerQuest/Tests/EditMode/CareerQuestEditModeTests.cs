@@ -253,5 +253,99 @@ namespace CareerQuest.Tests.EditMode
             save.DeleteSavedProgress();
             Assert.IsFalse(save.HasValidSave());
         }
+
+        [Test]
+        public void V1_1_Content_All35QuestionsHave3AssistedOptions_AndAll5RoadmapsHave4Stages()
+        {
+            var careers = _content.GetAllCareersOrdered();
+            Assert.AreEqual(5, careers.Count);
+
+            int totalMainQuestions = 0;
+            foreach (var c in careers)
+            {
+                var bank = _content.GetInterviewBank(c.id);
+                Assert.AreEqual(7, bank.questions.Count);
+                foreach (var q in bank.questions)
+                {
+                    totalMainQuestions++;
+                    Assert.IsNotNull(q.options, $"Missing assisted options on {q.id}");
+                    Assert.AreEqual(3, q.options.Count, $"Expected 3 assisted options on {q.id}");
+                    Assert.IsNotNull(q.followUpOptions, $"Missing follow-up options on {q.id}");
+                    Assert.AreEqual(3, q.followUpOptions.Count, $"Expected 3 follow-up options on {q.id}");
+                    foreach (var opt in q.options)
+                    {
+                        Assert.Greater(opt.Trim().Length, 15, $"Assisted option too short on {q.id}");
+                    }
+                }
+
+                var roadmap = _content.GetRoadmapForCareer(c.id);
+                Assert.IsNotNull(roadmap.stages, $"Missing V1.1 stages on roadmap {c.id}");
+                Assert.AreEqual(4, roadmap.stages.Count, $"Expected 4 learning stages on roadmap {c.id}");
+                foreach (var st in roadmap.stages)
+                {
+                    Assert.IsNotEmpty(st.title);
+                    Assert.IsNotEmpty(st.objective);
+                    Assert.IsNotEmpty(st.tools, $"Stage {st.stageNumber} on {c.id} missing tools");
+                    Assert.IsNotEmpty(st.exercise);
+                }
+            }
+            Assert.AreEqual(35, totalMainQuestions);
+        }
+
+        [Test]
+        public void V1_1_InterviewStateMachine_ReturnsAssistedOptionsForBankQuestions_AndEmptyForDynamicAiFollowUp()
+        {
+            var sm = new InterviewStateMachine(_content, _assessment);
+            sm.BeginNew("guest_opt", "software_developer", preferDemo: true);
+
+            var mainOpts = sm.GetCurrentAssistedOptions();
+            Assert.AreEqual(3, mainOpts.Count, "Main question should expose 3 authored assisted options");
+
+            // Simulate dynamic Live AI follow-up whose prompt does not match the predefined bank followUpPrompt
+            sm.SyncFromBackendStart("ai_1", "gemini", "Live AI active", new QuestionPayload
+            {
+                questionId = "sd_q1_ai_fu",
+                mainQuestionIndex = 1,
+                totalMainQuestions = 7,
+                isFollowUp = true,
+                prompt = "Can you describe what specific log message you checked first?"
+            });
+            var dynamicOpts = sm.GetCurrentAssistedOptions();
+            Assert.AreEqual(0, dynamicOpts.Count, "Dynamic Live AI follow-up must not display unrelated canned choices");
+        }
+
+        [Test]
+        public void V1_1_Assessment_OI04_NegationAwareAndTracksAnswerSourceProvenance()
+        {
+            var responses = new List<InterviewResponseRecord>
+            {
+                new InterviewResponseRecord
+                {
+                    responseId = "neg_1",
+                    questionId = "sd_q1",
+                    mainQuestionIndex = 1,
+                    answerSource = "custom",
+                    answerText = "I hate teamwork and I avoid collaborating with classmates or teammates."
+                },
+                new InterviewResponseRecord
+                {
+                    responseId = "pos_1",
+                    questionId = "sd_q2",
+                    mainQuestionIndex = 2,
+                    answerSource = "preset_edited",
+                    answerText = "I don't guess randomly, instead I inspect the logs and debug step by step."
+                }
+            };
+
+            var res = _assessment.Evaluate("int_oi04", "sess_oi04", "software_developer", "demo", responses);
+            var teamwork = res.skills.Find(s => s.skillId == "teamwork");
+            Assert.IsNotNull(teamwork);
+            Assert.AreEqual("insufficient", teamwork.level, "Negated teamwork mentions must not award positive credit");
+
+            var problemSolving = res.skills.Find(s => s.skillId == "problem_solving");
+            Assert.IsNotNull(problemSolving);
+            Assert.AreNotEqual("insufficient", problemSolving.level, "Clause after 'instead' should still count");
+            Assert.IsTrue(problemSolving.evidence.Exists(e => e.answerSource == "preset_edited"), "Evidence must preserve answerSource provenance");
+        }
     }
 }

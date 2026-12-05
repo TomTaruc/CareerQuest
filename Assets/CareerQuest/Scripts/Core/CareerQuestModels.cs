@@ -77,7 +77,9 @@ namespace CareerQuest.Core
         public int index;
         public string prompt;
         public List<string> primarySkills = new List<string>();
+        public List<string> options = new List<string>();
         public string followUpPrompt;
+        public List<string> followUpOptions = new List<string>();
     }
 
     [Serializable]
@@ -124,6 +126,8 @@ namespace CareerQuest.Core
         public string introDialogue;
         public string objective;
         public string scenarioSummary;
+        public List<string> responsibilities = new List<string>();
+        public List<string> skillsInvolved = new List<string>();
         public List<string> previewChoices = new List<string>();
         public List<MissionTaskItem> taskBoard = new List<MissionTaskItem>();
         public List<MissionChoice> choices = new List<MissionChoice>();
@@ -165,12 +169,24 @@ namespace CareerQuest.Core
     }
 
     [Serializable]
+    public class RoadmapStageData
+    {
+        public int stageNumber;
+        public string title;
+        public string explanation;
+        public string objective;
+        public string tools;
+        public string exercise;
+    }
+
+    [Serializable]
     public class CareerRoadmapData
     {
         public string careerId;
         public string careerName;
         public string overview;
         public List<string> keySkills = new List<string>();
+        public List<RoadmapStageData> stages = new List<RoadmapStageData>();
         public List<string> skillsToDevelop = new List<string>();
         public List<string> practiceActivities = new List<string>();
         public List<string> suggestedProjects = new List<string>();
@@ -202,6 +218,7 @@ namespace CareerQuest.Core
         public bool isFollowUp;
         public string answerText;
         public bool isSkipped;
+        public string answerSource = "custom"; // preset, preset_edited, custom
     }
 
     [Serializable]
@@ -212,6 +229,7 @@ namespace CareerQuest.Core
         public int questionIndex;
         public List<string> matchedIndicators = new List<string>();
         public string answerExcerpt;
+        public string answerSource = "custom";
     }
 
     [Serializable]

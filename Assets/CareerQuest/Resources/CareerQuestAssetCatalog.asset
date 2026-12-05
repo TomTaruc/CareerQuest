@@ -24,6 +24,19 @@ MonoBehaviour:
   badgeFirstInterview: {fileID: 21300000, guid: 82a18a38b0f598d4aaa2c69d19c2abd4, type: 3}
   badgeCareerExplorer: {fileID: 21300000, guid: e941ff7e5e5d6f0498db91c32aff3a31, type: 3}
   badgeProblemSolver: {fileID: 21300000, guid: 8e323874a2f7d7e4c805bbf438097e20, type: 3}
+  iconRoleSoftware: {fileID: 21300000, guid: 825cd139c53522a47a1bd2c1a87d3601, type: 3}
+  iconRoleCyber: {fileID: 21300000, guid: a176336d22bd40e4e97a14eae465ce68, type: 3}
+  iconRoleData: {fileID: 21300000, guid: 4846ac57be05aa440a84c2e2f42369b6, type: 3}
+  iconRoleCloud: {fileID: 21300000, guid: fcc6ee16a8585a046aca8764ca0fefa6, type: 3}
+  iconRoleProject: {fileID: 21300000, guid: f33ea4926a4b9be43a3049bd98a93dc1, type: 3}
+  iconSkillCommunication: {fileID: 21300000, guid: c340ecaf08c1bce4182dcd0d62de9fe7, type: 3}
+  iconSkillTeamwork: {fileID: 21300000, guid: f67ef8eac5f8d0f4192b621c2e0c8c43, type: 3}
+  iconSkillLeadership: {fileID: 21300000, guid: 01767be6b2a2e954ebaafdb15cc8b959, type: 3}
+  iconSkillProblemSolving: {fileID: 21300000, guid: b4801c6e393b8e840bb43ed962ad008d, type: 3}
+  iconSkillTechnical: {fileID: 21300000, guid: 78a61da44a21f4c4393fdca6413441dd, type: 3}
+  iconSkillSupporting: {fileID: 21300000, guid: b3db4878a21a59c4cbc82888897acc2a, type: 3}
+  officeDoorClosed: {fileID: 21300000, guid: fa834aa6c3eef2e4ba97a5263a214e06, type: 3}
+  officeDoorOpen: {fileID: 21300000, guid: fdaa15474adddaf40b38ca528e136a96, type: 3}
   portraitPlayer: {fileID: 21300000, guid: a4efea3ac99ebf646b69174bb201d4bd, type: 3}
   portraitMarco: {fileID: 21300000, guid: b4322ee68790c274da475a6b84a0fd46, type: 3}
   portraitAna: {fileID: 21300000, guid: ad13e28f77c67b34cb5515e0985154a4, type: 3}
@@ -31,6 +44,12 @@ MonoBehaviour:
   portraitBea: {fileID: 21300000, guid: a73e6f01187ad47408c5a0f6ef8e0f9a, type: 3}
   portraitJoy: {fileID: 21300000, guid: bbaa2bd37427a8b4a8d1238dae40778f, type: 3}
   portraitWelcome: {fileID: 21300000, guid: a4b9b321a8f0c0e48a322287af70ea10, type: 3}
+  interviewPlayerRight: {fileID: 21300000, guid: 0fdf570962eae3547a37f5c775ec7d65, type: 3}
+  interviewNpcMarco: {fileID: 21300000, guid: 5e7aee093b4054648bde8526d143e15b, type: 3}
+  interviewNpcAna: {fileID: 21300000, guid: aa0a47eddd178474cba9836db8c6b299, type: 3}
+  interviewNpcPaolo: {fileID: 21300000, guid: 112d59142c9ff8744a3bfc5469206b40, type: 3}
+  interviewNpcBea: {fileID: 21300000, guid: becaea245bc854a4f8d0d3b023b21f3c, type: 3}
+  interviewNpcJoy: {fileID: 21300000, guid: 5bacadc3b02907446b1c26e37c6af720, type: 3}
   sideviewHqBackdrop: {fileID: 21300000, guid: 8da131efaacb8364ba3993d55fa4e4b3, type: 3}
   doorOpenOverlay: {fileID: 21300000, guid: ddfc314060f64764b81bc3b6f68a1555, type: 3}
   cloudSmall: {fileID: 21300000, guid: 8e0a7aa1401e38e439681ba53c33f668, type: 3}

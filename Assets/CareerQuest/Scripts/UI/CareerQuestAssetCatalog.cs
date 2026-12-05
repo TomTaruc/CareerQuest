@@ -26,7 +26,24 @@ namespace CareerQuest.Core
         public Sprite badgeCareerExplorer;
         public Sprite badgeProblemSolver;
 
-        [Header("Portraits")]
+        [Header("V1.1 Role & Skill Icons")]
+        public Sprite iconRoleSoftware;
+        public Sprite iconRoleCyber;
+        public Sprite iconRoleData;
+        public Sprite iconRoleCloud;
+        public Sprite iconRoleProject;
+        public Sprite iconSkillCommunication;
+        public Sprite iconSkillTeamwork;
+        public Sprite iconSkillLeadership;
+        public Sprite iconSkillProblemSolving;
+        public Sprite iconSkillTechnical;
+        public Sprite iconSkillSupporting;
+
+        [Header("V1.1 Office Doors")]
+        public Sprite officeDoorClosed;
+        public Sprite officeDoorOpen;
+
+        [Header("Portraits (64x64)")]
         public Sprite portraitPlayer;
         public Sprite portraitMarco;
         public Sprite portraitAna;
@@ -34,6 +51,14 @@ namespace CareerQuest.Core
         public Sprite portraitBea;
         public Sprite portraitJoy;
         public Sprite portraitWelcome;
+
+        [Header("V1.1 Large Opposing Interview Portraits (96x96)")]
+        public Sprite interviewPlayerRight;
+        public Sprite interviewNpcMarco;
+        public Sprite interviewNpcAna;
+        public Sprite interviewNpcPaolo;
+        public Sprite interviewNpcBea;
+        public Sprite interviewNpcJoy;
 
         [Header("Environments")]
         public Sprite sideviewHqBackdrop;
@@ -52,6 +77,45 @@ namespace CareerQuest.Core
                 "cloud_support_associate" => portraitBea,
                 "it_project_coordinator" => portraitJoy,
                 _ => portraitWelcome
+            };
+        }
+
+        public Sprite GetLargeInterviewPortrait(string careerId)
+        {
+            return careerId switch
+            {
+                "software_developer" => interviewNpcMarco != null ? interviewNpcMarco : portraitMarco,
+                "cybersecurity_analyst" => interviewNpcAna != null ? interviewNpcAna : portraitAna,
+                "data_analyst" => interviewNpcPaolo != null ? interviewNpcPaolo : portraitPaolo,
+                "cloud_support_associate" => interviewNpcBea != null ? interviewNpcBea : portraitBea,
+                "it_project_coordinator" => interviewNpcJoy != null ? interviewNpcJoy : portraitJoy,
+                _ => portraitWelcome
+            };
+        }
+
+        public Sprite GetRoleIcon(string careerId)
+        {
+            return careerId switch
+            {
+                "software_developer" => iconRoleSoftware,
+                "cybersecurity_analyst" => iconRoleCyber,
+                "data_analyst" => iconRoleData,
+                "cloud_support_associate" => iconRoleCloud,
+                "it_project_coordinator" => iconRoleProject,
+                _ => iconXpStar
+            };
+        }
+
+        public Sprite GetSkillIcon(string skillId)
+        {
+            return skillId switch
+            {
+                "communication" => iconSkillCommunication,
+                "teamwork" => iconSkillTeamwork,
+                "leadership" => iconSkillLeadership,
+                "problem_solving" => iconSkillProblemSolving,
+                "technical_reasoning" => iconSkillTechnical,
+                _ => iconSkillSupporting
             };
         }
 

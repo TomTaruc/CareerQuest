@@ -11,6 +11,7 @@ namespace CareerQuest.Roadmaps
         public string Overview;
         public string Disclaimer;
         public bool PersonalizedFromInterview;
+        public List<RoadmapStageData> Stages = new List<RoadmapStageData>();
         public List<string> DemonstratedStrengths = new List<string>();
         public List<string> SkillsToDevelop = new List<string>();
         public List<string> PracticeActivities = new List<string>();
@@ -46,6 +47,7 @@ namespace CareerQuest.Roadmaps
                 AccentHex = role.accentHex,
                 Overview = template.overview,
                 Disclaimer = _content.RoadmapsCatalog.disclaimer,
+                Stages = template.stages != null ? new List<RoadmapStageData>(template.stages) : new List<RoadmapStageData>(),
                 PracticeActivities = new List<string>(template.practiceActivities),
                 SuggestedProjects = new List<string>(template.suggestedProjects),
                 EntryLevelRoles = new List<string>(template.entryLevelRoles),

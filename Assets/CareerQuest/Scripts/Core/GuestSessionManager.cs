@@ -214,21 +214,21 @@ namespace CareerQuest.Core
             switch (sceneName)
             {
                 case SceneNames.OfficeEntrance:
-                    return "Walk to CareerQuest HQ and press E or Enter Office";
+                    return "Walk to CareerQuest HQ and press [E] Enter Office";
                 case SceneNames.CareerLobby:
                     if (ActiveSession.progress.completedInterviews.Count == 0)
-                        return "Visit any of the 5 career booths or the Welcome Desk";
+                        return "Enter any of the 5 career offices or visit the Welcome Desk";
                     if (ActiveSession.progress.missionResults.Count == 0)
-                        return "Try a trial mission or explore another career booth";
-                    return "Explore more booths or review your Career Journal";
+                        return "Try a workplace challenge or explore another career office";
+                    return "Explore more career offices or review your Career Journal";
                 case SceneNames.InterviewRoom:
-                    return "Answer in your own words — or skip any question";
+                    return "Pick an approach or write your own answer — skip anytime";
                 case SceneNames.ResultsView:
-                    return "Review your demonstrated skills and choose a path to explore";
+                    return "Review your demonstrated skills and choose a career path";
                 case SceneNames.TrialMission:
-                    return "Inspect the scenario and weigh your response";
+                    return "Review the scenario and choose your best next move";
                 case SceneNames.CareerRoadmap:
-                    return "Review your practical next steps, then return to the lobby";
+                    return "Explore the 4 technical learning stages, then return to the lobby";
                 default:
                     return "Try the role. Discover your path.";
             }

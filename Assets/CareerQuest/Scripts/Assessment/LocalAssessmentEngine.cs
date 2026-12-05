@@ -13,6 +13,17 @@ namespace CareerQuest.Assessment
     public class LocalAssessmentEngine
     {
         private static readonly Regex WordRegex = new Regex("[a-z0-9']+", RegexOptions.Compiled);
+        private static readonly Regex ClauseSplitRegex = new Regex(@"[.!?;,\n]+", RegexOptions.Compiled);
+        private static readonly HashSet<string> NegationCues = new HashSet<string>
+        {
+            "not", "never", "no", "dont", "don't", "didnt", "didn't",
+            "wont", "won't", "wouldnt", "wouldn't", "cant", "can't",
+            "cannot", "without", "avoid", "hate", "dislike", "refuse", "neither", "nor"
+        };
+        private static readonly HashSet<string> ContrastResets = new HashSet<string>
+        {
+            "but", "however", "instead", "though", "although", "yet"
+        };
 
         private static readonly Dictionary<string, string> RoleExplanations = new Dictionary<string, string>
         {
@@ -100,7 +111,8 @@ namespace CareerQuest.Assessment
                             questionId = entry.rec.questionId,
                             questionIndex = entry.rec.mainQuestionIndex,
                             matchedIndicators = topHits,
-                            answerExcerpt = MakeExcerpt(entry.rec.answerText)
+                            answerExcerpt = MakeExcerpt(entry.rec.answerText),
+                            answerSource = string.IsNullOrEmpty(entry.rec.answerSource) ? "custom" : entry.rec.answerSource
                         });
                     }
                 }
@@ -279,20 +291,60 @@ namespace CareerQuest.Assessment
 
         private static List<string> MatchKeywords(string lowered, HashSet<string> words, List<string> keywords)
         {
+            var clauses = new List<List<string>>();
+            foreach (string rawClause in ClauseSplitRegex.Split(lowered))
+            {
+                var tokens = new List<string>();
+                foreach (Match m in WordRegex.Matches(rawClause))
+                {
+                    tokens.Add(m.Value);
+                }
+                if (tokens.Count > 0) clauses.Add(tokens);
+            }
+
             var matched = new List<string>();
             foreach (var kw in keywords)
             {
-                string k = kw.ToLowerInvariant();
-                if (k.Contains(" "))
+                var kwTokens = new List<string>();
+                foreach (Match m in WordRegex.Matches(kw.ToLowerInvariant()))
                 {
-                    if (lowered.Contains(k)) matched.Add(kw);
+                    kwTokens.Add(m.Value);
                 }
-                else if (words.Contains(k))
+                if (kwTokens.Count == 0) continue;
+
+                bool foundPositive = false;
+                foreach (var clause in clauses)
                 {
-                    matched.Add(kw);
+                    int n = kwTokens.Count;
+                    for (int i = 0; i <= clause.Count - n; i++)
+                    {
+                        bool eq = true;
+                        for (int j = 0; j < n; j++)
+                        {
+                            if (clause[i + j] != kwTokens[j]) { eq = false; break; }
+                        }
+                        if (eq && !IsNegatedInClause(clause, i))
+                        {
+                            foundPositive = true;
+                            break;
+                        }
+                    }
+                    if (foundPositive) break;
                 }
+                if (foundPositive) matched.Add(kw);
             }
             return matched;
+        }
+
+        private static bool IsNegatedInClause(List<string> tokens, int matchIdx)
+        {
+            bool negated = false;
+            for (int i = 0; i < matchIdx; i++)
+            {
+                if (NegationCues.Contains(tokens[i])) negated = true;
+                else if (ContrastResets.Contains(tokens[i])) negated = false;
+            }
+            return negated;
         }
 
         private static (string level, int score, string label) ClassifyLevel(int evidenceCount, int totalHits)

@@ -7,10 +7,10 @@ using UnityEngine.UI;
 namespace CareerQuest.UI
 {
     /// <summary>
-    /// Displays Core Feature 2 (Evidence-Based Skill Assessment) and
-    /// Core Feature 3 (Explainable Career Matching) with honest source labeling,
-    /// responseId-referenced excerpts, insufficient-evidence handling, and separate
-    /// originalRoleId vs selectedRoleId navigation.
+    /// CareerQuest V1.1 Results Screen (Sections 14, 15, 16, 22).
+    /// Organized into three clear sections: 1. Your Skills (cards with icons & expandable View Evidence),
+    /// 2. Careers to Explore (<=3 recommendation cards or constructive More Practice Needed),
+    /// and 3. Next Steps.
     /// </summary>
     public class ResultsViewController : MonoBehaviour
     {
@@ -31,21 +31,22 @@ namespace CareerQuest.UI
         private void BuildUi(GuestSessionManager mgr, InterviewAssessmentResult result)
         {
             _canvas = PixelUITheme.CreateResponsiveCanvas("ResultsCanvas", sortOrder: 15);
+            bool compact = PixelUITheme.IsPortraitViewport;
 
             var bg = PixelUITheme.CreateSolidBox(_canvas.transform, "Bg", PixelUITheme.Navy);
             PixelUITheme.Stretch(bg.rectTransform);
 
             var frame = PixelUITheme.CreatePanel(_canvas.transform, "ResultsFrame", dark: false);
-            PixelUITheme.Stretch(frame.rectTransform, 24f, 16f, 24f, 66f);
-            PixelUITheme.AddVerticalLayout(frame.gameObject, 10f, 18);
+            PixelUITheme.Stretch(frame.rectTransform, compact ? 10f : 24f, 14f, compact ? 10f : 24f, 64f);
+            PixelUITheme.AddVerticalLayout(frame.gameObject, PixelUITheme.Space12, compact ? 12 : 18);
 
             if (result == null)
             {
-                PixelUITheme.CreateLabel(frame.transform, "EmptyHdr", "No Interview Results Available", 22f, PixelUITheme.Navy, FontStyles.Bold);
+                PixelUITheme.CreateLabel(frame.transform, "EmptyHdr", "No Interview Results Yet", PixelUITheme.TypeTitle, PixelUITheme.Navy, FontStyles.Bold);
                 PixelUITheme.CreateLabel(frame.transform, "EmptyBody",
-                    "Visit any of the five booths in the Career Fair Lobby and complete a practice interview to see your skills snapshot and career suggestions.",
-                    16f, PixelUITheme.TextDark);
-                PixelUITheme.CreateButton(frame.transform, "BackBtn", "Return to Lobby", () => mgr.NavigateTo(SceneNames.CareerLobby), "teal", 46f);
+                    "Enter any career office in the lobby and finish a practice interview to see your skills and career suggestions.",
+                    PixelUITheme.TypeBody, PixelUITheme.TextDark);
+                PixelUITheme.CreateButton(frame.transform, "BackBtn", "Back to Lobby", () => mgr.NavigateTo(SceneNames.CareerLobby), "teal", PixelUITheme.MinTouchHeight);
                 return;
             }
 
@@ -54,166 +55,229 @@ namespace CareerQuest.UI
 
             // Header bar
             var header = PixelUITheme.CreateSolidBox(frame.transform, "Header", PixelUITheme.Navy);
-            header.gameObject.AddComponent<LayoutElement>().minHeight = 68f;
-            PixelUITheme.AddVerticalLayout(header.gameObject, 3f, 10);
-            PixelUITheme.CreateLabel(header.transform, "Title",
-                $"PRACTICE INTERVIEW RESULTS — {origName.ToUpperInvariant()}",
-                20f, PixelUITheme.CreamHi, FontStyles.Bold);
-            PixelUITheme.CreateLabel(header.transform, "SourceMeta",
-                $"Assessment Source: {result.assessmentSourceLabel}   |   Answered: {result.answeredMainQuestions}/7   |   Skipped: {result.skippedMainQuestions}",
+            var hle = header.gameObject.AddComponent<LayoutElement>();
+            hle.minHeight = 68f;
+            hle.preferredHeight = 68f;
+            PixelUITheme.AddHorizontalLayout(header.gameObject, 12f, 12, TextAnchor.MiddleLeft);
+
+            PixelUITheme.CreateIcon(header.transform, "RoleIco", PixelUITheme.Catalog?.GetRoleIcon(result.originalRoleId), 40f);
+
+            var hCol = new GameObject("HeaderText", typeof(RectTransform));
+            hCol.transform.SetParent(header.transform, false);
+            hCol.AddComponent<LayoutElement>().flexibleWidth = 1f;
+            PixelUITheme.AddVerticalLayout(hCol, 2f, 0);
+            PixelUITheme.CreateLabel(hCol.transform, "Title", $"Interview Results — {origName}", compact ? 18f : 22f, PixelUITheme.CreamHi, FontStyles.Bold);
+            string modeLabel = result.assessmentSource switch
+            {
+                "gemini" => "Live AI",
+                "demo" => "Demonstration",
+                _ => "Fallback"
+            };
+            PixelUITheme.CreateLabel(hCol.transform, "Meta",
+                $"Mode: {modeLabel}   ·   Answered {result.answeredMainQuestions} of 7   ·   Practice feedback only",
                 13f, PixelUITheme.Mint);
 
-            // Scrollable results body
-            var (scroll, content) = PixelUITheme.CreateScrollView(frame.transform, "ResultsScroll", 12f, 6);
+            var (scroll, content) = PixelUITheme.CreateScrollView(frame.transform, "ResultsScroll", 14f, 6);
             scroll.gameObject.AddComponent<LayoutElement>().flexibleHeight = 1f;
 
-            // Closing NPC note + Educational Disclaimer
-            PixelUITheme.CreateLabel(content, "Closing", $"\"{result.closingDialogue}\"", 15f, PixelUITheme.Navy, FontStyles.Italic);
-            PixelUITheme.CreateLabel(content, "Disclaimer",
-                "Note: CareerQuest is a fictional career exploration experience. Its feedback is intended for practice and learning, not official hiring, psychological assessment, or professional certification.",
-                13f, PixelUITheme.TextMuted);
-
-            // ---------- Section 1: Evidence-Based Skill Assessment ----------
-            PixelUITheme.CreateLabel(content, "SkillsHdr", "1. PRACTICE SKILLS SNAPSHOT (EVIDENCE-BASED)", 18f, PixelUITheme.Teal, FontStyles.Bold);
-
-            foreach (var skill in result.skills)
+            // When evidence is insufficient, show the encouraging More Practice Needed guidance FIRST at the top
+            if (result.insufficientEvidence)
             {
-                var sCard = PixelUITheme.CreateSolidBox(content, "Skill_" + skill.skillId, PixelUITheme.CreamHi);
-                PixelUITheme.AddVerticalLayout(sCard.gameObject, 4f, 12);
+                BuildInsufficientEvidenceCard(content, mgr, origName);
+            }
 
-                var topRow = new GameObject("TopRow", typeof(RectTransform));
-                topRow.transform.SetParent(sCard.transform, false);
-                PixelUITheme.AddHorizontalLayout(topRow, 10f, 0, TextAnchor.MiddleLeft);
+            // ==================== SECTION 1: YOUR SKILLS ====================
+            PixelUITheme.CreateLabel(content, "SkillsSectionHdr", "1. Your Skills", PixelUITheme.TypeHeading, PixelUITheme.Teal, FontStyles.Bold);
+            PixelUITheme.CreateLabel(content, "SkillsNote",
+                "Based on the responses you shared in this practice interview — not a formal test or employability score.",
+                PixelUITheme.TypeSecondary, PixelUITheme.TextMuted);
 
-                var nameLbl = PixelUITheme.CreateLabel(topRow.transform, "Name", skill.skillName, 16f, PixelUITheme.Navy, FontStyles.Bold);
-                nameLbl.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
+            var coreSkills = new List<SkillAssessmentItem>();
+            var supportingSkills = new List<SkillAssessmentItem>();
+            foreach (var sk in result.skills)
+            {
+                if (sk.category == "supporting") supportingSkills.Add(sk);
+                else coreSkills.Add(sk);
+            }
 
-                Color lvlColor = skill.level switch
+            foreach (var skill in coreSkills)
+            {
+                BuildSkillCard(content, skill);
+            }
+
+            if (supportingSkills.Count > 0)
+            {
+                PixelUITheme.CreateLabel(content, "SuppHdr", "Additional Skills Highlighted", 17f, PixelUITheme.Navy, FontStyles.Bold);
+                foreach (var skill in supportingSkills)
                 {
-                    "strongly_demonstrated" => PixelUITheme.Teal,
-                    "demonstrated" => PixelUITheme.Hex("#577F9C"),
-                    "emerging" => PixelUITheme.Wood,
-                    _ => PixelUITheme.TextMuted
-                };
-                var badgeBox = PixelUITheme.CreateSolidBox(topRow.transform, "LvlPill", lvlColor);
-                var ble = badgeBox.gameObject.AddComponent<LayoutElement>();
-                ble.minWidth = 175f;
-                ble.minHeight = 28f;
-                var bTxt = PixelUITheme.CreateLabel(badgeBox.transform, "Txt", skill.levelLabel, 13f, PixelUITheme.TextLight, FontStyles.Bold, TextAlignmentOptions.Center);
-                PixelUITheme.Stretch(bTxt.rectTransform, 6, 2, 6, 2);
+                    BuildSkillCard(content, skill);
+                }
+            }
 
-                PixelUITheme.CreateLabel(sCard.transform, "Exp", skill.explanation, 14f, PixelUITheme.TextDark);
+            // ==================== SECTION 2: CAREERS TO EXPLORE ====================
+            if (!result.insufficientEvidence)
+            {
+                PixelUITheme.CreateLabel(content, "MatchSectionHdr", "2. Careers to Explore", PixelUITheme.TypeHeading, PixelUITheme.Teal, FontStyles.Bold);
 
-                // Cite actual submitted answers (never invented quotes, richText disabled!)
-                if (skill.evidence != null && skill.evidence.Count > 0)
+                if (result.recommendations == null || result.recommendations.Count == 0)
                 {
-                    int showCount = Mathf.Min(2, skill.evidence.Count);
-                    for (int i = 0; i < showCount; i++)
+                    BuildInsufficientEvidenceCard(content, mgr, origName);
+                }
+                else
+                {
+                    foreach (var rec in result.recommendations)
                     {
-                        var ev = skill.evidence[i];
-                        PixelUITheme.CreateLabel(
-                            sCard.transform,
-                            $"Ev_{i}",
-                            $"  From Q{ev.questionIndex} ({ev.responseId}): \"{ev.answerExcerpt}\"",
-                            13f,
-                            PixelUITheme.TextMuted,
-                            FontStyles.Italic,
-                            TextAlignmentOptions.Left,
-                            allowRichText: false
-                        );
+                        BuildRecommendationCard(content, mgr, rec);
                     }
                 }
             }
 
-            // ---------- Section 2: Explainable Career Matching ----------
-            PixelUITheme.CreateLabel(content, "MatchHdr", "2. EXPLAINED CAREER SUGGESTIONS (UP TO 3)", 18f, PixelUITheme.Teal, FontStyles.Bold);
+            // ==================== SECTION 3: NEXT STEPS ====================
+            PixelUITheme.CreateLabel(content, "NextSectionHdr", "3. Next Steps", PixelUITheme.TypeHeading, PixelUITheme.Teal, FontStyles.Bold);
+            PixelUITheme.CreateLabel(content, "NextHint",
+                "You can try any suggested career above, keep exploring your original choice, or return to the lobby anytime.",
+                14f, PixelUITheme.TextMuted);
 
-            if (result.insufficientEvidence || result.recommendations == null || result.recommendations.Count == 0)
-            {
-                var warnCard = PixelUITheme.CreateSolidBox(content, "InsufficientCard", new Color(0.95f, 0.90f, 0.80f, 1f));
-                PixelUITheme.AddVerticalLayout(warnCard.gameObject, 8f, 14);
-                PixelUITheme.CreateLabel(warnCard.transform, "WarnTitle", "More Information Needed for Career Suggestions", 16f, PixelUITheme.Navy, FontStyles.Bold);
-                PixelUITheme.CreateLabel(warnCard.transform, "WarnBody",
-                    string.IsNullOrEmpty(result.insufficientEvidenceMessage)
-                        ? "Not enough answers were provided to suggest career matches safely. CareerQuest will not invent unsupported recommendations."
-                        : result.insufficientEvidenceMessage,
-                    14f, PixelUITheme.TextDark);
-
-                var optRow = new GameObject("InsufficientActions", typeof(RectTransform));
-                optRow.transform.SetParent(warnCard.transform, false);
-                PixelUITheme.AddHorizontalLayout(optRow, 10f, 0, TextAnchor.MiddleLeft);
-
-                var retryBtn = PixelUITheme.CreateButton(optRow.transform, "RetryIntBtn", "Retry Interview", () =>
-                {
-                    mgr.KeepOriginalCareer();
-                    mgr.NavigateTo(SceneNames.InterviewRoom);
-                }, "teal", 42f, 14f);
-                retryBtn.gameObject.AddComponent<LayoutElement>().minWidth = 160f;
-
-                var origBtn = PixelUITheme.CreateButton(optRow.transform, "ExploreOrigBtn", $"Keep Exploring {origName}", () =>
-                {
-                    mgr.KeepOriginalCareer();
-                    mgr.NavigateTo(SceneNames.TrialMission);
-                }, "dark", 42f, 14f);
-                origBtn.gameObject.AddComponent<LayoutElement>().minWidth = 220f;
-            }
-            else
-            {
-                foreach (var rec in result.recommendations)
-                {
-                    var roleDef = mgr.Content.GetCareer(rec.careerId);
-                    var rCard = PixelUITheme.CreateSolidBox(content, "Rec_" + rec.careerId, PixelUITheme.CreamHi);
-                    PixelUITheme.AddVerticalLayout(rCard.gameObject, 6f, 14);
-
-                    var stripe = PixelUITheme.CreateSolidBox(rCard.transform, "Stripe",
-                        roleDef != null ? PixelUITheme.Hex(roleDef.accentHex) : PixelUITheme.Teal);
-                    stripe.gameObject.AddComponent<LayoutElement>().minHeight = 36f;
-                    string tag = rec.isOriginalRole ? " (Your Original Booth)" : " (Recommended Discovery)";
-                    var stLbl = PixelUITheme.CreateLabel(stripe.transform, "Name", rec.careerName + tag, 16f, PixelUITheme.TextLight, FontStyles.Bold, TextAlignmentOptions.Left);
-                    PixelUITheme.Stretch(stLbl.rectTransform, 10, 4, 10, 4);
-
-                    PixelUITheme.CreateLabel(rCard.transform, "Reason", "Why suggested: " + rec.reason, 14f, PixelUITheme.TextDark);
-                    PixelUITheme.CreateLabel(rCard.transform, "Desc", rec.shortDescription, 13f, PixelUITheme.TextMuted);
-
-                    if (rec.supportingResponseIds != null && rec.supportingResponseIds.Count > 0)
-                    {
-                        PixelUITheme.CreateLabel(rCard.transform, "Refs",
-                            "Supporting response IDs: " + string.Join(", ", rec.supportingResponseIds),
-                            12f, PixelUITheme.TextMuted);
-                    }
-
-                    string targetId = rec.careerId;
-                    var missionDef = mgr.Content.GetMissionForCareer(targetId);
-                    string tryLabel = missionDef != null && missionDef.isPlayable
-                        ? $"Try This Career — Play Mission ({rec.careerName})"
-                        : $"Try This Career — Preview Mission & Roadmap ({rec.careerName})";
-
-                    var tryBtn = PixelUITheme.CreateButton(rCard.transform, "Try_" + targetId, tryLabel, () =>
-                    {
-                        // Updates selectedRoleId while preserving originalRoleId!
-                        mgr.SetSelectedCareer(targetId);
-                        mgr.NavigateTo(SceneNames.TrialMission);
-                    }, "teal", 44f, 15f);
-                }
-            }
-
-            // Bottom persistent choice footer
             var footer = new GameObject("FooterRow", typeof(RectTransform));
             footer.transform.SetParent(frame.transform, false);
             PixelUITheme.AddHorizontalLayout(footer, 10f, 0, TextAnchor.MiddleRight);
 
-            var keepBtn = PixelUITheme.CreateButton(footer.transform, "KeepOriginalBtn", $"Keep Exploring My Original Role ({origName})", () =>
+            var keepBtn = PixelUITheme.CreateButton(footer.transform, "KeepOriginalBtn", $"Keep My Original Role ({origName})", () =>
             {
                 mgr.KeepOriginalCareer();
-                mgr.NavigateTo(SceneNames.TrialMission);
-            }, "dark", 46f, 15f);
+                mgr.NavigateTo(result.insufficientEvidence ? SceneNames.CareerRoadmap : SceneNames.TrialMission);
+            }, "dark", PixelUITheme.MinTouchHeight, compact ? 14f : 15f);
             keepBtn.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
 
-            var lobbyBtn = PixelUITheme.CreateButton(footer.transform, "ReturnLobbyBtn", "Return to Lobby", () =>
+            var lobbyBtn = PixelUITheme.CreateButton(footer.transform, "BackLobbyBtn", "Back to Lobby", () =>
             {
                 mgr.NavigateTo(SceneNames.CareerLobby);
-            }, "cream", 46f, 15f);
-            lobbyBtn.gameObject.AddComponent<LayoutElement>().minWidth = 175f;
+            }, "cream", PixelUITheme.MinTouchHeight, 15f);
+            lobbyBtn.gameObject.AddComponent<LayoutElement>().minWidth = compact ? 130f : 165f;
+        }
+
+        private static void BuildSkillCard(Transform parent, SkillAssessmentItem skill)
+        {
+            bool hasEvidence = skill.level != "insufficient" && skill.evidence != null && skill.evidence.Count > 0;
+            var card = PixelUITheme.CreateSolidBox(parent, "Skill_" + skill.skillId, PixelUITheme.CreamHi);
+            PixelUITheme.AddVerticalLayout(card.gameObject, 6f, 12);
+
+            var topRow = new GameObject("TopRow", typeof(RectTransform));
+            topRow.transform.SetParent(card.transform, false);
+            PixelUITheme.AddHorizontalLayout(topRow, 10f, 0, TextAnchor.MiddleLeft);
+
+            PixelUITheme.CreateIcon(topRow.transform, "Icon", PixelUITheme.Catalog?.GetSkillIcon(skill.skillId), 30f);
+
+            var nameLbl = PixelUITheme.CreateLabel(topRow.transform, "Name", skill.skillName, 17f, PixelUITheme.Navy, FontStyles.Bold);
+            nameLbl.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
+
+            string levelText = hasEvidence ? skill.levelLabel : "Not enough evidence yet.";
+            Color pillCol = skill.level switch
+            {
+                "strongly_demonstrated" => PixelUITheme.Teal,
+                "demonstrated" => PixelUITheme.Hex("#577F9C"),
+                "emerging" => PixelUITheme.Wood,
+                _ => PixelUITheme.Gray
+            };
+            Color pillTxtCol = hasEvidence ? PixelUITheme.TextLight : PixelUITheme.Navy;
+            PixelUITheme.CreateStatusPill(topRow.transform, "LevelPill", levelText, pillCol, pillTxtCol, minWidth: 195f);
+
+            string shortExplain = hasEvidence
+                ? skill.explanation
+                : "Not enough evidence yet in your responses. Missing evidence does not mean you lack this skill.";
+            PixelUITheme.CreateLabel(card.transform, "Explain", shortExplain, 15f, PixelUITheme.TextDark);
+
+            // Expandable View Evidence action (Section 14 — hides internal IDs while preserving excerpts)
+            if (hasEvidence)
+            {
+                var (_, evBody) = PixelUITheme.CreateCollapsibleSection(card.transform, "EvidenceToggle", $"View Evidence ({skill.evidence.Count})", startExpanded: false);
+                foreach (var ev in skill.evidence)
+                {
+                    string srcTag = ev.answerSource switch
+                    {
+                        "preset" => "Selected approach",
+                        "preset_edited" => "Edited approach",
+                        _ => "Your response"
+                    };
+                    PixelUITheme.CreateLabel(
+                        evBody.transform,
+                        "Ev_" + ev.responseId,
+                        $"Question {ev.questionIndex} ({srcTag}): \"{ev.answerExcerpt}\"",
+                        14f,
+                        PixelUITheme.TextMuted,
+                        FontStyles.Italic,
+                        TextAlignmentOptions.Left,
+                        allowRichText: false
+                    );
+                }
+            }
+        }
+
+        private static void BuildRecommendationCard(Transform parent, GuestSessionManager mgr, CareerRecommendation rec)
+        {
+            var roleDef = mgr.Content.GetCareer(rec.careerId);
+            var card = PixelUITheme.CreateSolidBox(parent, "Rec_" + rec.careerId, PixelUITheme.CreamHi);
+            PixelUITheme.AddVerticalLayout(card.gameObject, 8f, 14);
+
+            var stripe = PixelUITheme.CreateSolidBox(card.transform, "Stripe",
+                roleDef != null ? PixelUITheme.Hex(roleDef.accentHex) : PixelUITheme.Teal);
+            var sle = stripe.gameObject.AddComponent<LayoutElement>();
+            sle.minHeight = 46f;
+            sle.preferredHeight = 46f;
+            PixelUITheme.AddHorizontalLayout(stripe.gameObject, 10f, 8, TextAnchor.MiddleLeft);
+
+            PixelUITheme.CreateIcon(stripe.transform, "RoleIcon", PixelUITheme.Catalog?.GetRoleIcon(rec.careerId), 28f);
+            string badgeSuffix = rec.isOriginalRole ? "  (Your Original Role)" : "  (Suggested Discovery)";
+            var titleLbl = PixelUITheme.CreateLabel(stripe.transform, "Title", rec.careerName + badgeSuffix, 17f, PixelUITheme.TextLight, FontStyles.Bold);
+            titleLbl.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
+
+            PixelUITheme.CreateLabel(card.transform, "ShortDesc", rec.shortDescription, 14f, PixelUITheme.TextMuted);
+            PixelUITheme.CreateLabel(card.transform, "WhyHdr", "Why explore this role?", 15f, PixelUITheme.Teal, FontStyles.Bold);
+            PixelUITheme.CreateLabel(card.transform, "Reason", rec.reason, 15f, PixelUITheme.TextDark);
+
+            if (rec.demonstratedSkills != null && rec.demonstratedSkills.Count > 0)
+            {
+                PixelUITheme.CreateLabel(card.transform, "SkillsRow",
+                    "Related demonstrated skills: " + string.Join("  ·  ", rec.demonstratedSkills),
+                    13f, PixelUITheme.Navy, FontStyles.Bold);
+            }
+
+            string targetId = rec.careerId;
+            PixelUITheme.CreateButton(card.transform, "Try_" + targetId, $"Try This Career ({rec.careerName})", () =>
+            {
+                // Preserves originalRoleId while updating selectedRoleId!
+                mgr.SetSelectedCareer(targetId);
+                mgr.NavigateTo(SceneNames.TrialMission);
+            }, "teal", PixelUITheme.MinTouchHeight, 16f);
+        }
+
+        private static void BuildInsufficientEvidenceCard(Transform parent, GuestSessionManager mgr, string origName)
+        {
+            var card = PixelUITheme.CreateSolidBox(parent, "MorePracticeCard", new Color(0.96f, 0.92f, 0.84f, 1f));
+            PixelUITheme.AddVerticalLayout(card.gameObject, 10f, 16);
+
+            PixelUITheme.CreateLabel(card.transform, "Hdr", "More Practice Needed", 20f, PixelUITheme.Navy, FontStyles.Bold);
+            PixelUITheme.CreateLabel(card.transform, "Msg",
+                "We need more information before suggesting careers. Try answering a few more scenarios in detail, or open a starter roadmap for your original career.",
+                PixelUITheme.TypeBody, PixelUITheme.TextDark);
+
+            var row = new GameObject("Actions", typeof(RectTransform));
+            row.transform.SetParent(card.transform, false);
+            PixelUITheme.AddHorizontalLayout(row, 10f, 0, TextAnchor.MiddleLeft);
+
+            var retryBtn = PixelUITheme.CreateButton(row.transform, "RetryBtn", "Retry Interview", () =>
+            {
+                mgr.KeepOriginalCareer();
+                mgr.NavigateTo(SceneNames.InterviewRoom);
+            }, "teal", PixelUITheme.MinTouchHeight, 15f);
+            retryBtn.gameObject.AddComponent<LayoutElement>().minWidth = 160f;
+
+            var origBtn = PixelUITheme.CreateButton(row.transform, "ExploreOrigBtn", $"Explore Original Career ({origName})", () =>
+            {
+                mgr.KeepOriginalCareer();
+                mgr.NavigateTo(SceneNames.CareerRoadmap);
+            }, "dark", PixelUITheme.MinTouchHeight, 15f);
+            origBtn.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
         }
     }
 }

@@ -186,21 +186,21 @@ namespace CareerQuest.UI
             CareerQuestModals.ShowRoleInfoModal(
                 _hud.Canvas.transform,
                 role,
-                onApplyForInterview: () =>
+                onStartInterview: () =>
                 {
                     _modalOpen = false;
                     _hud.NotifyModalClosed();
                     mgr.SelectBoothForInterview(careerId);
                     mgr.NavigateTo(SceneNames.InterviewRoom);
                 },
-                onOpenRoadmapDirect: () =>
+                onViewRoadmap: () =>
                 {
                     _modalOpen = false;
                     _hud.NotifyModalClosed();
                     mgr.SetSelectedCareer(careerId);
                     mgr.NavigateTo(SceneNames.CareerRoadmap);
                 },
-                onClose: () =>
+                onBackToLobby: () =>
                 {
                     _modalOpen = false;
                     _hud.NotifyModalClosed();
